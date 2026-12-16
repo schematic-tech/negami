@@ -1,0 +1,222 @@
+\section{Transfers across two exposed contacts}\label{sec:wings}
+
+Some short faces in Section~\ref{sec:openings} receive a
+credit against their costs. For each such credit we look
+across the two contacts at the ends of the low run. The
+two faces seen there, called its \emph{wings}, must together
+pay enough. Testing the two separately would lose the
+information that their observations come from the same
+non-low owner.
+
+\subsection{Credits and debits}
+
+Use the four nonnegative tables \(\mathsf W,\mathsf Z,
+\mathsf Y,\mathsf X\) in \file{wings.txt}, with denominator
+\(D_1=28\,800\,000\) and zero for a missing price.
+The first two have keys in \file{tt.txt}, the last two
+in \file{exterior.txt}. The sans serif letters refer only to
+these tables. A centre is a face receiving a credit.
+\begin{itemize}
+\item A triangle with positions \(S,S,N\) receives
+\(\mathsf W\), and also \(\mathsf Y\) if \(N\) is in \(E\).
+A quadrangle with positions \(S,S,S,E\) receives
+\(\mathsf Y\). Its middle low turn is unique, even if
+the outer positions have the same owner.
+\item At a triangle with positions \(S,S,N\) each exposed
+low slot pays \(\mathsf Z\) on the triangle side. When
+facing \(E\) it also pays \(\mathsf X\) with the record at
+\(E\) facing the other low, in the paying frame.
+\item At a triangle with positions \(S,N,N\) both slots
+at \(S\) pay \(\mathsf Z\). Each facing \(E\) also pays
+\(\mathsf X\) using the observation specified below.
+\item At a triangle with positions \(S,O,N\) only the
+\(S\)-to-\(N\) slot pays. Use \(\mathsf Z\) with the
+singleton key at the turn of \(S\), repeating the bit
+of \(N\) at both positions. For \(E\) add \(\mathsf X\)
+with the unspecified observation.
+\end{itemize}
+All other terms are zero. Charge each debit even in the
+absence of a credit across its contact. On each low run
+\(R\) let \(F_R\) be the sum of the \(\mathsf Z,\mathsf X\)
+debits less the \(\mathsf W,\mathsf Y\) credits.
+
+\begin{lemma}\label{lem:wings-sum}
+With the actual occurrences counted separately,
+\[
+ \sum\mathsf W\leq \sum\mathsf Z,\qquad
+ \sum\mathsf Y\leq \sum\mathsf X,\qquad \sum_R F_R\geq 0 .
+\]
+\end{lemma}
+
+\begin{proof}
+We give the side conventions, the complete sets of wing
+choices to be tested, and the two numerical comparisons.
+At a low slot \(u\) the sign \(+1\) means after \(u\) in
+its native order and \(-1\) means before. The wing is on
+the opposite sign at the same slot. For \(\mathsf Z\)
+use the side number \(2u\) for \(+\) or \(2u+1\) for
+\(-\), followed by the face data. For \(\mathsf X\) use the slot,
+sign \(+1\) or \(-1\), and observation. The unspecified
+observation is a record of six blanks. Use bit 0 for
+\(H\) and 1 for \(E\).
+
+\paragraph{Face data.}
+Rows and absolute slots start at zero. The contact
+indices of Section~\ref{sec:closed} start at one. The
+three keys, written as integer lists, are as follows.
+\begin{enumerate}
+\item For a singleton turn \(i\) of row \(r\) use
+\([73,r,i,h,0]\), with mask \(h\) having its low bit
+at slot \(i\) and the next bit at its successor.
+The two signs are \(+,-\) in this order.
+The substitution at \(S,O,N\) uses \(h=0\) or \(3\)
+and charges only the actual exposure at \(S\).
+\item For a triangular pair use \([80,k,i,j,h]\),
+where the raw contact \(k\) has slots \(s,t\), in that
+order, and chart \(g\) taking the second frame to the
+first. Here \(h=0\) or \(3\) according to the common
+\(N\). Keep both actual turns \(i,j\), even when a
+different table identifies the two sides of this contact.
+The side after \(s\) gives \(i=s\) and exposes its successor
+with sign \(-\). The side before \(s\) gives \(i\) equal
+to its predecessor and exposes that predecessor with
+sign \(+\). At \(t\) use the same rule with the side
+interchanged for direct \(g\) and unchanged otherwise.
+\item For the quadrangle use \([87,i,p,q,1]\), with
+marked middle turn \(i\) and directed contacts \(p,q\)
+out of \(i\) and its successor. Each directed code is
+twice the raw index plus the reversal bit, zero on a
+fixed reversal. Write \(a,b\) for the charts from the
+two outer positions into the middle frame. At the first
+outer position the internal side is before for direct
+\(a\) and after otherwise. At the second it is after
+for direct \(b\) and before otherwise. Obtain the two
+exposures as for a pair. The chart from the second outer
+frame to the first is \(g=a^{-1}b\).
+\end{enumerate}
+In \file{tt.txt} the letters \(\mathtt I,\mathtt P\)
+stand for the initial numbers \(73,80\), respectively,
+and the terminal zero at a singleton is implicit. In
+\file{exterior.txt} the bracketed list gives the
+\(\mathsf Y\) key. In each file the integer following
+the table letter links the key to the price.
+These rules follow by going around the face, using the
+fixed frames of Section~\ref{sec:domain}. In particular
+the chart in a comparison uses the given occurrences,
+including their chosen starting slots.
+
+\paragraph{The wing choices.}
+At each positive centre verify that both opposite signs
+are unmarked turns. By Lemma~\ref{lem:contact-map} both
+wings are then triangles. For a \(\mathsf W\) credit
+include both singleton masks consistent with the known
+bit at the paying slot, with no further record. For
+\(\mathsf Y\) always include the unspecified observation.
+These choices include the mixed \(S,O,N\) rule, which
+requires no information at \(O\).
+
+For each eligible \(S,S\) contact take each unmarked side
+and use each of its two exposed slots as the paying slot
+in turn. Add the resulting pair key with the known bit
+repeated. If \(v\) is the other exposure of this triangle
+and \(g'\) maps its frame to the paying frame, add the
+record \(X(g'e_v)\) to this choice. It is precisely the
+record at the common \(N\) toward the other \(S\), by
+Lemma~\ref{lem:contact-records}. For an \(E\) exposure
+use this record also as a possible \(\mathsf X\) observation.
+
+The remaining specified observations for \(\mathsf X\)
+come from singleton wings with neighbours \(E,H\).
+At the slot \(u\) facing \(E\) let the paying sign be
+\(s\). The slot \(v\) facing \(H\) is the successor of
+\(u\) for \(s=+\) and its predecessor otherwise.
+By Lemma~\ref{lem:levels-single} a specified observation
+requires \(v\) to occur as a low slot in \file{levels.txt}.
+For each such \(v\) take every high slot \(w\) and chart
+\(a\) with \(a e_w=Xe_v\). Take \(w'\) next to \(w\),
+the successor in the native high frame if
+\(s=\sigma(a)\) and the predecessor otherwise.
+Indeed, for \(s=+\) the triangle is before \(v\), hence
+after \(w\) in the paying frame. For \(s=-\) both
+sides reverse. The record at \(E\) toward \(H\) is
+therefore \(X(ae_{w'})\). Include every such record,
+checking its presence in \file{reach.bin} and checking
+that index zero there is the unspecified record.
+Two exterior neighbours give the unspecified observation
+at both ends.
+
+\paragraph{Compatibility.}
+Let the centre have exposed slots \(u,v\), in the order
+used for its key, and relative chart \(g\) as above. In
+the first frame the two records at the common non-low
+owner are \(c=Xe_u,\ d=X(ge_v)\). If the choices at the
+wings give further records \(l,r\) in the respective paying
+frames, use \(l,gr\) in this comparison.
+
+For \(\mathsf W\), examine all known words in the first
+triples of \(c,d,l,gr\). Reject only if two different
+words use the same ordered pair of rim labels. Such a
+pair is available at most once at an owner. Multiple
+observations of the very same word are allowed.
+
+For \(\mathsf Y\), take the list \(l,c,d,gr\), omitting
+unspecified end records. Reverse the list when the centre
+is after \(u\). The result consists of consecutive records
+at \(E\). Indeed a centre after \(u\) lies before its
+opposite slot in this frame, so the slot with record \(d\)
+immediately precedes that with record \(c\). The two wings
+use their other sides. The order reverses for a centre
+before \(u\).
+
+Read the middle word of the first triple of each record
+in order, adding the preceding word of the first record
+and following word of the last when known. This gives at
+most six consecutive words. For distinct slot positions,
+expand to ordered pairs, require no repeated pair, and
+require that the first coordinates occur as a cyclic
+interval in the leaf order with widths of some scaffold.
+All targets used must be available there. Try every cut,
+including those inside a leaf interval. To allow a repeat
+of the same slot, also try every period from four up to
+one less than the number of words. Require the words to
+repeat with that period and the first period to pass
+the same test using the complete circuit of leaf widths.
+These alternatives cover every degree by
+Lemma~\ref{lem:contact-map}.
+
+\paragraph{Verification.}
+The program \file{check.rs} in
+\file{checks/wings} uses the two registers
+\file{wide.rows}, \file{high.txt}, the contact and selection
+files \file{wide.edges}, \file{selected.txt},
+\file{selected.mask}, and the five files named above for
+prices, keys and observations. It checks exchange at all
+\(1\,159\,587\) eligible \(S,S\) contacts. The positive
+entries number \(90,25\,912,835,48\,101\) for
+\(\mathsf W,\mathsf Z,\mathsf Y,\mathsf X\), respectively.
+There are \(169\) different queries for \(\mathsf W\)
+including the bit and \(1\,122\) for \(\mathsf Y\).
+Of the latter, \(756\) have the required slot in
+\file{levels.txt}, giving \(828\,117\) high matches over
+all charts. The interval test uses all \(4\,096\) scaffolds.
+Taking the Cartesian product of the two wing lists at
+each positive centre gives the following counts. The last
+column is the minimum sum of the two debits less the
+credit among retained pairs, in numerator units.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Credit & Pairs & Excluded & Minimum\\
+\midrule
+\(\mathsf W\) & \(348\,687\) & \(148\,155\) & \(986\,349\,920\)\\
+\(\mathsf Y\) & \(357\,635\) & \(227\,833\) & \(651\,274\,360\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every actual pair is retained. Within either account,
+a paying side has just one opposite side and that side
+belongs to at most one centre. Even if a face supplies
+both wings, they use separate occurrences. The two
+accounts use separate debits, including at a face that
+also receives both credits. Summing gives the result.
+\end{proof}

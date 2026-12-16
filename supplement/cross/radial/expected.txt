@@ -1,0 +1,28 @@
+Largest absolute V, v and J numerators [3069697215286560, 1302507713337520, 3069697215286560]
+Largest conditional numerator 1286821216778120
+Bounds before maximization in i64 and i128 units 8713036864129360 4153712047316589773636640
+Presentation names 1751410 double literal keys 18 with unequal prices 0
+O before specific and wildcard, after specific and wildcard [29148, 7364, 29551, 7364]
+Distinct reach records including the unspecified record 132772
+Distinct V addresses 1857521 specific Q 68340 I 517 synthetic 563803
+Marked HH requests 1285490 repeated sorted keys 609 increased rows 1120532 increased keys 1120532
+Two valid name orders 1252 differing records 1218 gains with equal records 33 gains with differing records 0
+Q support none, before, after, both [654149, 10, 14, 734]
+Two-sided matches 3231270 applicable Q pairs 257920 crossings 2662 named 0 changed by clipping 0
+Exact positive payments 2662 reflected 1129 peak numerator 596089094318800
+Raw contact 2530519 before, chart 95 exposed positive slots 10116 24942 owners 1966 4602
+Low records [397, 952, 805, 493, 8, 214] [620, 1125, 402, 1228, 741, 832] S observation [462, 1228, 741, 42, 479, 301]
+After prices by record [('J', [462, 1228, 741, 42, 479, 301], -481891195592440), ('V', [462, 1228, 741, 42, 479, 301], -467840361404040), ('V', [1296, 1296, 1296, 1296, 1296, 1296], -278969225163160)]
+X 4905213 Z 4272586588897687866/179625600000 slack minimum 182375122200/2395008 omega 4993631
+Allowance branches 18501436800000 -6256191694087800000 in Lambda units
+Direct signed bound -6011110773820096560 margin 5520828 in twice Lambda units
+Expected separate mixed triangle observations 413818 absent marked H exposures 6
+radial.iq rows 7658277 impossible 539986 peak absolute finite numerator 704343098530917956880
+radial.hh rows 97724 impossible 1484 peak absolute finite numerator 257357771604467470080
+radial.pwb rows 23257725 impossible 12567177 peak absolute finite numerator 57110241323308219200
+Selected W Cartesian products and distinct valid rows 10055267
+H disabled and E nonzero 170 I turns touched 335 also H enabled 20
+O singleton masks omitted with zero applicable levels 2214183 scalar-only E comparisons 27863
+Checked marked P sides 6908629 triangular P with both H levels disabled 18597661 touching disabled nonzero E 19106
+Enabled P with missing high minimum 4669870 all excluded by common H matching
+Radial cross-checks PASS

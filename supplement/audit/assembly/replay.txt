@@ -1,0 +1,7 @@
+constant, 5, 6 and increment [4310113397990400000000, 193670729866800000, 246096839622124800000, 400192256436220800000]
+owners 104290 slots 654907 residual zero 14004 maximum 179625000000
+largest absolute default price touching a mark 11558373
+710 99 740 [before unmarked, after unmarked] [160, 125] 600 315 outside selected 8 e37 nonzeros 64314
+all-zero unselected marked turns 34088
+fallback (marked, present-mask bits) {(false, 0): 519379, (false, 14): 315, (true, 0): 34088}
+PASS

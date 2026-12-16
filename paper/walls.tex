@@ -1,0 +1,381 @@
+\section{Quadrangles with three low positions}\label{sec:walls}
+
+A quadrangle with three low positions has a single run \(R\) of type
+\(W\). Its fourth corner serves both ends of the run. In particular,
+when that corner is high, the two choices of a high row and slot
+cannot be made independently. We describe the common-corner test
+and the amount of the face allowance used at an exterior corner.
+We specify this latter amount even when the run needs no extra
+payment, since Appendix~\ref{sec:potentials} uses what remains.
+
+\subsection{The two directed arms}\label{ssec:walls-arms}
+
+Use the low and high lists of Lemma~\ref{lem:roster-lists}, in their
+fixed readings. At the middle low turn \(i\), call the contact
+through \(i\) the first arm and the contact through
+\(\operatorname{next}(i)\) the second arm. A raw low--low
+contact \(k\) of Section~\ref{sec:closed} gives code \(2k\) when
+traversed from its first end, and \(2k+1\) from its second.
+Use the inverse chart in the second case. When the two slots
+have the same index and the chart is its own inverse, use only
+\(2k\). Retain the side of the contact that lies on the quadrangle.
+The name of the run is \((i,p,q)\), with \(p,q\) the first and
+second directed codes.
+
+Let \(j,j'\) be the slots at the outer lows on these two
+contacts, with charts \(g,h\) from their respective frames into
+the middle frame. Write \(u,v\) for their exposed slots facing
+the non-low and \(k_1,k_2\) for their turn indices. Explicitly,
+\[
+\begin{array}{c|cc}
+ &\text{direct chart}&\text{reflected chart}\\ \hline
+ (u,k_1)\text{ using }g&
+ (\operatorname{prev}(j),\operatorname{prev}(j))&
+ (\operatorname{next}(j),j)\\
+ (v,k_2)\text{ using }h&
+ (\operatorname{next}(j'),j')&
+ (\operatorname{prev}(j'),\operatorname{prev}(j'))
+\end{array}
+\]
+Indeed the quadrangle is after the first contact and before the
+second at the middle owner. On crossing to an outer low the side
+switches precisely for a direct chart. The exposed sides at \(u,v\)
+therefore have signs \(\chi=\sigma(g)\), \(\chi'=-\sigma(h)\).
+In computing \(X_R,Z_R\) both internal fees have to be taken in
+the raw order. Define \(\tau(c)=1\) for an even code or a reflected
+chart, and \(\tau(c)=-1\) otherwise. The signs are \(\tau(p)\)
+and \(-\tau(q)\) on the respective fees. This follows from the
+same side switch. In a fixed direct reversal the signed fees are
+zero. All three turns are marked, so use the default low costs
+at \(i,k_1,k_2\).
+
+Use \(X\) on a record for exchange of the two triples, as in
+Lemma~\ref{lem:contact-records}. In the middle frame put
+\[
+         a=X(g e_u),\qquad b=h e_v .
+\]
+Starting with the first outer low, the four steps in succession are
+\begin{equation}\label{eq:walls-steps}
+ (a,Xe_i),\quad (Xe_i,e_{\operatorname{next}(i)}),\quad
+ (e_{\operatorname{next}(i)},b),\quad (b,a).
+\end{equation}
+In particular the records at the fourth position occur in
+the order \(Xb,a\). This order is used in the high and exterior
+tests alike.
+
+To generate the domain, take both directions of each eligible
+contact as above. For a directed code starting at slot \(s\)
+insert it in the first list of turn \(s\) when that turn is marked,
+and in the second list of turn \(\operatorname{prev}(s)\) when
+that turn is marked. At each \(i\) take the full product of the
+two lists. The actual two sides necessarily occur in the product,
+including when one or both outer occurrences lie at an owner
+already encountered. This gives \(13\,811\,017\) arms and
+\(1\,444\,721\,040\) names. Write \(SSS\) when all three low
+positions are in \(S\). This accounts for \(10\,055\,267\)
+names. We keep the other \(1\,434\,665\,773\), each having at
+least one position in \(O\), in the same conventions.
+
+\subsection{The high allowance}\label{ssec:walls-high}
+
+Suppose the fourth position is at a high owner. Its ordinary
+corner amount \(h'\) is taken at the actual turn, as in
+Lemma~\ref{lem:gains-elig}. Recall the notation of
+\eqref{eq:donors-wall},
+\[
+ A_0=K+\min\{h',Q_0+X_R-\lfloor b(F)\rfloor\},\qquad
+ c_*=\left\lceil\frac{X_{k_1}^{+}}{2}\right\rceil+
+   \left\lceil\frac{X_{k_2}^{+}}{2}\right\rceil ,
+\]
+replacing \(c_*\) by zero on high row \(199323\).
+By \eqref{eq:marked-W}, \(h'+12r_F/U\ge Q_0+X_R\).
+Thus either entry of the minimum gives
+\[
+                    b(F)+A_0-X_R\ \ge\ K+Q_0 .
+\]
+This uses \(b(F)\ge12r_F/U\) from Lemma~\ref{lem:ledger-local}.
+The payment already includes the opposite grant \(K\).
+
+Call the run specified when \((i,p,q)\) occurs in the last three
+fields of a quadrangular request of \file{active.req} in
+Section~\ref{sec:donors}. Use the first field \(j_*\) and the
+fifth field \(s_*\) of this request, including signs. Membership
+is by triple, even if several triples use the same first field
+or the duty is zero. There are \(145\,980\) triples and \(2\,434\)
+different first fields.
+
+On an unspecified run, \eqref{eq:donors-wall} allows
+\(\max\{A_0,Q_0+c_*\}\). An extra amount above \(K+Q_0\)
+after subtracting \(X_R\) is therefore
+\begin{equation}\label{eq:walls-extra}
+ \begin{split}
+ d_H&=\max\{0,Q_0+c_*-A_0\}\\
+    &=\max\{0,\ Q_0+c_*-K-h',\
+                \lfloor b(F)\rfloor-X_R-K+c_*\}.
+ \end{split}
+\end{equation}
+On a specified run use the payment
+\(K+Q_0+X_R-\lfloor b(F)\rfloor+s_*+B[j_*]\)
+in \eqref{eq:donors-wall}. It gives the signed extra
+\(s_*+B[j_*]\), since the fractional part of \(b(F)\)
+is nonnegative. The unspecified extra is then omitted.
+
+Here is how we obtain the lower bound \(s_R\) on the extra.
+On a specified run use \(s_*+B[j_*]\) directly. Otherwise take
+the minimum of \eqref{eq:walls-extra} over the high matches
+described next. In comparisons needing no positive extra, zero
+suffices for the unspecified case.
+
+\paragraph{Matching the high turn.}
+For a prescribed exposed low slot enumerate all high slots
+whose records exchange with its record under a chart. One may
+index by the least image under the \(96\) charts. Fix a map to
+that image for the query and keep every minimizing map for the
+stored slot. Composing with the inverse query map recovers every
+possible alignment. Apply the contact tests of the ledger,
+including the requirements on the other side of the contact.
+Among \(39\,990\,767\) low--high exchanges with a marked flank,
+\(34\,511\,406\) pass.
+
+For each arm compose its high-to-outer chart with the
+outer-to-middle chart. If the resulting chart is direct, the
+first arm meets the \emph{second} of the two consecutive slots at
+the high turn, by \eqref{eq:walls-steps}. Thus for a match at
+slot \(l\) the turn starts at \(\operatorname{prev}(l)\).
+For a reflected chart it starts at \(l\). On the second arm
+interchange these two choices. Intersect the lists on the
+absolute high turn and the entire composite chart. These are
+necessary equalities since the two arms reach the same corner
+with a single reading. In particular any true match is retained.
+
+For \(SSS\) one may equivalently match the two consecutive
+records together against all high marked turns, interchanging
+their order on reflection, and test all four contacts. The
+same minimizing-map argument applies to the pair. Here
+\file{wall.rules} records the minimum in the unspecified
+calculation, keyed by \((i,p,q)\). Among \(2\,323\,376\)
+keys with a matching step there are \(94\,672\,221\) matches
+before testing eligibility. Of the keys, \(165\,416\) have
+no eligible match (entry \(-1\)), \(132\,997\) have minimum
+zero and \(2\,024\,963\) have positive minimum. Missing keys
+have no matching step. A specified charge is used in place of
+the minimum for its triple.
+
+For the arithmetic write \(t_s\) for the side field
+\eqref{eq:ledger-raw} and \(G_s=12r_{e(s)}\).
+The value used in \eqref{eq:walls-extra} can be computed as
+\[
+  \lfloor b(F)\rfloor-X_R
+     =\left\lfloor\frac{\sum_s(G_s-2t_s)}{2U}\right\rfloor-X_R.
+\]
+This uses all four contacts. The implementation can subtract
+\(2U\) times each outer low cost with its signed fee in the
+corresponding arm, before division, and subtract \(X_i\)
+afterwards. All these low costs are integers, so the result
+is the same with floor division even at negative numerators.
+
+\subsection{The exterior allowance}\label{ssec:walls-ext}
+
+Suppose the fourth position is at an exterior owner \(w\).
+Let \(e,f\) denote the two internal low--low contacts, counted
+on their respective sides of the run. With \(\alpha_w\) as in
+\eqref{eq:exterior-rate} we construct a nonnegative integer
+\(\omega_R\) satisfying
+\begin{equation}\label{eq:walls-exterior}
+    \omega_R \ \le\
+        \frac{12r_F+6r_e+6r_f}{U}+\alpha_w .
+\end{equation}
+The two radial contacts contribute none of their contact slack
+to this estimate. In particular the remainder in
+\eqref{eq:potentials-residual} uses the very same \(\omega_R\).
+
+The outside owner has two consecutive records \(Xb,a\).
+Its four-word interval must have the pattern
+\[
+                       b[3],\ b[4],\ a[1],\ a[2] .
+\]
+The first and last entries may be blank. Use the
+\(\operatorname{Fit}_4\) list of Section~\ref{sec:domain},
+allowing erasure of either or both outer words, in all charts.
+Indeed the four slots from the predecessor of the first
+record to the successor of the second are distinct, since
+the degree is at least four. A blank leaves that position
+unspecified. The list of least images including the erasures
+has \(262\,761\) patterns.
+
+At the exterior step always try cold status. Also try active
+status if this step occurs up to the chart action among the
+\(231\) active exterior declarations of
+Lemma~\ref{lem:roster-lists}. Keep status and step together,
+minimizing the integer part of the exterior rate over all
+matching explicit exterior turns and the default \(15\,849\,001\).
+Write \(g_\epsilon\) for this minimum at status \(\epsilon\).
+There are \(63\,692\) keys from the explicit list.
+Using the default even when a turn is listed is safe. An
+unlisted exterior supplies at least the default by
+Lemma~\ref{lem:roster-lists}. In particular the actual
+status is tried and its \(g_\epsilon\) is at most
+\(\alpha_w\).
+
+In the middle frame compute the four marked step charges
+\eqref{eq:ledger-step} and the four marked side charges
+\eqref{eq:ledger-sides}, using \eqref{eq:walls-steps} with
+the actual low activity bits and the trial fourth bit.
+At a join of \((z,u_0),(u_0,v_0)\) always use the initial
+marked root at \((u_0,v_0,z)\). Add the supplementary root
+exactly when both steps are active. Let \(r(\epsilon)\) be \(Q\)
+less this sum. Put
+\begin{equation}\label{eq:walls-floor}
+ \omega_R=\min\left\{2^{31}-1,\
+     \left\lfloor\frac{
+        6(r_e+r_f)+\min_\epsilon
+                \big(12r(\epsilon)^+ + U g_\epsilon\big)
+                          }{U}\right\rfloor\right\}.
+\end{equation}
+For the actual bit \(r(\epsilon)=r_F\ge0\), proving
+\eqref{eq:walls-exterior}. In particular replacing a
+negative value for a trial by zero cannot exclude any
+actual face. The array grants used for \(e,f\) are \(12r_e\)
+and \(12r_f\), and the two side fields are checked against
+\eqref{eq:ledger-raw}.
+
+For \(SSS\) the array \file{e4exact.bin} gives this bound,
+in the order of the directed arm products. A row consists
+of four signed little-endian \(32\)-bit integers
+\(i,p,q,\omega_R\). The generator may return zero without
+further calculation on a failed complete four-word test.
+The comparisons with blank flanks still use the physical
+pattern test. On the full register, for a fixed \(i\),
+group each arm by the record it prescribes at the outside
+step and its outer low's activity bit. A pair of groups fixes
+the pattern and all choices at the fourth step and its
+two incident joins. The other costs and the two internal
+contact grants are retained for each actual pair of arms.
+
+\subsection{Coverage of the comparisons}
+
+In the notation of \eqref{eq:openings-test}, let \(\Omega_R\)
+sum the two direct half payments \(\Omega(u,\chi)\) and
+\(\Omega(v,\chi')\). Use \(P_R=0\) and let \(C_R\) bound the
+signed levels as in \eqref{eq:openings-W}. The alternative levels
+and compensation on quadrangles with two lows do not apply here.
+Write \(F_R\) and \(A_R\) for the signed transfer costs of
+Appendices~\ref{sec:wings} and~\ref{sec:potentials}, respectively.
+
+\begin{lemma}\label{lem:walls-bound}
+Every \(W\) satisfies the run inequality with the allowance
+\eqref{eq:openings-W}. More precisely,
+\[
+ Z_R+C_R+F_R+A_R\ \le\
+ \Omega_R+
+ \begin{cases}
+       K+Q_0+s_R & (H),\\
+       K+E_0+174\,166-X_R+\omega_R & (E).
+ \end{cases}
+\]
+In the high case the run allowance on the right is covered
+after subtracting \(X_R\) by the high payment and \(b(F)\).
+In the exterior case it uses \eqref{eq:walls-exterior},
+the exterior payment \(E_0\), the separate \(174166\)
+of Lemma~\ref{lem:exterior-budget}, and one opposite \(K\).
+\end{lemma}
+
+\begin{proof}
+Availability follows from the preceding calculations and the
+payment bounds of Sections~\ref{sec:donors} and~\ref{sec:exterior}.
+We describe the exhaustive comparisons. All costs are counted
+by occurrence, with scale \(2\Lambda=359\,251\,200\,000\) per
+part per billion.
+
+For \(SSS\) use the common high maximum from
+Lemma~\ref{lem:levels-common}. For an exterior use the signed
+sum of the levels at the two exposed slots, with the exact
+charges on their respective sides. The transfer \(F_R\) here
+can include a receipt from the two triangular wings of the
+quadrangle, as proved in Appendix~\ref{sec:wings}. The exterior
+fee uses the exact triple \((i,p,q)\) at each leg.
+Every finite high query has either a specified payment or a
+valid ordinary entry. Direct evaluation of the displayed
+difference, right side less left, gives
+\[
+\begin{array}{lrrr}
+\toprule
+  &\text{distinct keys tested}&\text{zero or negative}
+      &\text{minimum in scaled units}\\
+\midrule
+ H&2\,157\,960&0&56\,138\,914\,342\,392\\
+ E&3\,785\,596&0&152\,414\,997\,452\,812\\
+\bottomrule
+\end{array}
+\]
+The exterior keys are all products passing the four-word
+test. There are \(3\,800\,280\) entries with repetitions in
+the observation file. Among the finite high cases \(2243\)
+use a specified payment, including eleven negative duties.
+
+For a run with at least one \(O\) use the two individual
+signed upper bounds of Section~\ref{sec:levels} at \(H\).
+Specifically put \(f=g^{-1}h\) in the notation of the arms.
+At \(u,v\) the two required observations are \(fXe_v\)
+and \(f^{-1}Xe_u\) by the common fourth step. Use the
+corresponding side maxima in \file{bands.txt}, falling back
+to that side's overall maximum. A missing-case sentinel
+excludes an actual presentation, and a disabled slot has
+level zero. Both bounds hold on the same actual reading.
+At \(E\) use the two signed scalar levels and the two fees
+for \((i,p,q)\) from Appendix~\ref{sec:potentials}.
+For both kinds of fourth corner \(F_R=0\).
+
+Move the two direct amounts and \(K\) to the left of the
+comparison. At \(H\) also subtract \(Q_0\) and, on a specified
+case, the signed extra. At \(E\) subtract
+\(E_0+174166-X_R\). This is the remaining demand computed
+in the arm comparisons. A nonpositive demand is covered.
+At positive demand use the following tests.
+\begin{itemize}
+\item At \(H\) a specified run must have no matching high
+      completion. In the other cases compare the demand
+      to \eqref{eq:walls-extra} at every match. The minimum
+      search may stop at zero since all these extras are
+      nonnegative. Of \(238\,301\,536\) positive demands,
+      \(1\,003\,735\) have a common high completion.
+      The search makes \(25\,552\,096\) comparisons,
+      with no failure.
+\item At \(E\) the \(87\,963\,888\) pairs of arm groups
+      over the full domain allow the window test to be
+      done first. It excludes \(1\,175\,244\,484\) literal
+      pairs. Of the passing pairs, \(3\,785\,596\) are
+      \(SSS\) and \(265\,690\,960\) have at least one \(O\).
+      Among the latter, \(11\,077\) demands in \(3\,774\)
+      group pairs are positive. Each is at most
+      \eqref{eq:walls-floor} for its own arms.
+\end{itemize}
+This proves the comparison at every run of the stated type.
+\end{proof}
+
+\paragraph{Finite checks.}
+The following directories lie under \file{supplement}.
+\begin{itemize}
+\raggedright
+\item The selected products use \file{marked.rs} in
+      \file{generators/paths}.
+      Their high and exterior tables use \file{wall.rs} and
+      \file{e4exact.inc} in
+      \file{checks/grants}.
+\item The selected comparisons use the mixed checker of
+      Section~\ref{sec:openings}. The other products use
+      \file{lib/openings/WPrices.rs} with \file{high.rs}
+      and \file{exterior.inc} in \file{checks/three-low}.
+      The latter directory also contains \file{marks.rs},
+      which generates the full list of arms.
+\item The verifier in \file{cross/all-gains} reconstructs
+      the arm products and tests both fees at every admitted
+      exterior triple.
+\end{itemize}
+The file \file{w248.arms} consists of the sorted triples of
+unsigned little-endian \(32\)-bit integers giving the middle
+slot, the directed code and the arm number (\(0\) first,
+\(1\) second). Each code together with its arm number fixes
+the middle slot. Thus storing arm terms once and adding the
+terms depending on the pair at lookup preserves the full
+comparison.

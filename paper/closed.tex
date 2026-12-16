@@ -1,0 +1,312 @@
+\section{Low owners and closed low faces}\label{sec:closed}
+
+Consider first the part of the comparison in which no payments
+from other classes are available. A price at a turn can increase
+the balance of a low owner at the expense of the face using the
+turn. A signed price at a contact can redistribute this expense
+between the two incident sides. We check the resulting inequalities
+by enumerating walks of lengths three and four, keeping the changes
+of frame along the walk.
+
+\begin{proposition}\label{prop:closed-comparisons}
+The low prices of the certificate satisfy
+\begin{align}
+ a(v)+\sum_{i\text{ at }v}(X_i+y_i)&\ge 0
+       &&\text{at every low owner }v,\label{eq:closed-owner}\\
+ X(F)+Z(F)&\le b(F)
+       &&\text{on every short all-low face }F.\label{eq:closed-face}
+\end{align}
+Both signed contact prices \(p_D,p\) give the same charge on
+a side from either endpoint, and give opposite charges on
+the two sides.
+\end{proposition}
+
+\subsection{Contact register and signs}\label{subsec:closed-contacts}
+
+Use the \(104\,290\) low declarations of Appendix~\ref{sec:roster}.
+Number their \(654\,907\) slots from zero in list order, then
+in the native cyclic order within each declaration. Turn \(i\)
+is the turn after slot \(i\), with the successor and predecessor
+taken within its declaration. A slot number can occur many times
+in the map. Each occurrence keeps the frame chosen at its owner.
+
+For the boundary tables let \(S\) consist of the \(14\,004\)
+low rows listed in \file{selected.txt}, numbered from zero
+in the declaration list, and \(O\) of the remaining \(90\,286\).
+A slot inherits membership from its row, giving \(87\,243\)
+slots in \(S\). This partition affects table lookups only.
+Both classes enter all the comparisons of this section.
+
+A directed contact \((i,j,g)\) has opposite slots \(i,j\)
+and a chart \(g\) from the second frame to the first. By
+Lemma~\ref{lem:contact-records} its records satisfy
+\(g e_j=X e_i\). Call any solution a \emph{raw contact}.
+Retain the lesser of \((i,j,g)\) and \((j,i,g^{-1})\),
+in lexicographic order, retaining one copy in case of equality.
+Sort these representatives and give them consecutive indices
+\(k\) starting at one, before any further tests.
+In a tie choose one physical end as first for that contact,
+and use it consistently on both sides. Each of the side
+charges is independent of this choice by the reversal rule.
+
+Here is an exhaustive way to generate the solutions. Group all
+\(e_j\) by their least chart image, keeping every chart that
+attains it. For \(Xe_i\) choose any one chart \(f\) attaining
+its least image. In the corresponding group each chart \(h\)
+at \(j\) gives \(g=f^{-1}h\). Every solution occurs since
+\(fg\) attains that image. Within each of the two senses,
+the positions of the blanks are fixed, so it suffices to try
+the relabellings minimizing the first nonblank word. Ties are
+essential in this procedure.
+
+For each triangular side of a raw contact test all three
+windows of Lemma~\ref{lem:contact-records}. The two ends
+determine the face triple on that side using their flanking
+records. In cyclic order, at every successive pair \(u,v\)
+of the triple use the test on \(u[3],u[4],u[5],v[2]\), with
+the indicated rule for a missing flank and no further test
+when both flanks are blank. Call a contact passing these tests
+\emph{eligible}. A mark imposes no such test on its own side.
+In particular every actual low-low contact is eligible.
+Of \(28\,997\,078\) raw representatives, \(19\,354\,374\)
+are eligible.
+
+For a side \(s\) put \(\chi_s=+1\) after \(i\) and
+\(\chi_s=-1\) before \(i\). Its native sign at \(j\) is
+\(-\sigma(g)\chi_s\). For each of \(P=p_D\) and \(P=p\)
+read the supplied price on the representative and extend it by
+\begin{equation}\label{eq:closed-reversal}
+         P(j,i,g^{-1})=-\sigma(g)P(i,j,g).
+\end{equation}
+Then the price \(\chi_s P(i,j,g)\) belongs to the side, independently
+of which end describes it. It is charged once. At a fixed
+reversal, \(i=j\) and \(g=g^{-1}\). If \(g\) is direct the
+two prices are checked to vanish. If \(g\) is reflected the
+after side at one end is the after side at the other and
+the price may be nonzero. There are \(13\,076\) fixed direct
+and \(1\,552\) fixed reflected eligible representatives. This
+gives \(38\,694\,120\) directed readings.
+
+Two index conventions used later distinguish a direction from
+a face side. For a directed reading use \(2k\) at the first
+end and \(2k+1\) at the second, using \(2k\) at both if the
+reversal is fixed. For a \emph{side} use \(2k+b\), where
+\(b=0\) after the representative's first slot and \(b=1\)
+before it. Some triangular payment tables use \(2k\) for
+both sides of a fixed \emph{direct} reversal. The two readings
+then exchange the two endpoint roles. This convention does
+not identify the physical incidences.
+
+\subsection{Integer comparisons}\label{subsec:closed-amounts}
+
+The first field of \file{slots.txt} at \(i\) gives \(X_i\).
+A row of \file{pairs.txt} gives \(i,j,g,p_D\) and a label.
+Missing pair entries give zeros. The label is shared by the
+two endpoints and is zero on a contact with a non-low end.
+For later use at a mixed triangle, take the labels of the two
+slots at a low turn \(i\) in native order. If either is
+positive, the entry of \file{gamma.txt} keyed by \(i\) and
+these two labels gives \(X_i^*\). Otherwise \(X_i^*=X_i\).
+At a mixed triangle at most one of these slots can have
+a positive label. Section~\ref{sec:domain-check} verifies
+the availability of all \(52\,277\) required keys.
+This lookup is used for certain payments in
+Section~\ref{sec:donors} and Appendix~\ref{sec:gains}. The price
+\(p_D\) here is separate from the signed price \(\pi\)
+already included in \eqref{eq:ledger-sides}.
+
+The rational prices in \file{closed.txt} have denominator
+\(\Lambda=179\,625\,600\,000\). An entry \(\mathtt y,i,n\)
+sets \(y_i=n/\Lambda\), and \(\mathtt p,k,n\) sets \(p=n/\Lambda\)
+at representative \(k\), with zero for omitted entries. There
+are \(654\,907\) nonzero turn prices and \(4\,277\,590\)
+nonzero contact prices. All named contacts are checked for
+eligibility.
+
+For \eqref{eq:closed-owner} use the default \(X_i\) at every
+turn, including a turn whose label can affect a later mixed
+payment. By \eqref{eq:ledger-units} the tested integer is
+\[
+   75\,000\,(12 S'(v))+\Lambda\Bigl(209\,000\,c(v)
+                      +\sum_{i\text{ at }v}(X_i+y_i)\Bigr).
+\]
+Here \(\Lambda/U=75\,000\), and \(12S'\) is the first field
+of the declaration. The minimum over all rows is zero and
+the maximum is \(179\,625\,000\,000\). Exactly \(14\,004\)
+rows attain the minimum. The calculation tests all rows.
+
+For \eqref{eq:closed-face}, let \(A_s\) be the integer
+side field \eqref{eq:ledger-raw}, with separate contact field
+\(12r_e\). Let \(l,r\) be the two incident turns on this
+side in their own native orders. For instance, on the after
+side of the first slot \(i\), the near turn is \(i\) and
+the far turn is the predecessor of \(j\) for direct \(g\),
+or \(j\) for reflected \(g\). Use the integer
+\begin{equation}\label{eq:closed-side}
+ D_s=\frac{\Lambda}{U}(2A_s-12r_e)
+   +\Lambda\bigl(X_l+y_l+X_r+y_r+2\chi_s(p_D+p)\bigr).
+\end{equation}
+For fixed direct reversals the verifier also checks equality
+of the two \(D_s\). At a short all-low face each turn occurs
+at two side ends and \(\sum A_s=-12r_F\). Consequently
+\begin{equation}\label{eq:closed-sum}
+     \sum_{s\text{ on }F} D_s
+       =2\Lambda\bigl(X(F)+Z(F)-b(F)\bigr).
+\end{equation}
+In particular the coefficient of \(r_e\) takes just half
+the contact allowance for this visit. All occurrences are
+kept if a face visits a vertex or a contact again.
+
+\subsection{Testing the walks}\label{subsec:closed-walks}
+
+Every tested position is a turn, so it has two distinct
+slots. Its \emph{first} slot is the one it follows. Root the
+walk at turn \(i\) and take eligible readings at \(i\) and
+its successor, with opposite slots \(j,l\) and charts \(g,h\)
+into the root frame. The two side costs are for the after
+side of the first spoke and the before side of the second.
+In the following table \(u,v\) are the turns at the two
+neighbours. The last column gives the unused slot of the
+same turn. Offsets are cyclic.
+\[
+\begin{array}{cccc}
+\toprule
+ \text{Opposite slot}&\text{Chart}&\text{Turn}&\text{Unused slot}\\
+\midrule
+ j&g\text{ direct}&u=j-1&j-1\\
+ j&g\text{ reflected}&u=j&j+1\\
+ l&h\text{ direct}&v=l&l+1\\
+ l&h\text{ reflected}&v=l-1&l-1\\
+\bottomrule
+\end{array}
+\]
+Indeed a direct chart switches the native side of the
+spoke and a reflection preserves it.
+
+\paragraph{Triangles.}
+At an unmarked root the two unused slots must be joined
+by an eligible contact with chart \(g^{-1}h\) from the
+second neighbour to the first. Its face side in the
+first neighbour's frame is after the unused slot for
+direct \(g\), before it for reflected \(g\). This specifies
+the third cost. The calculation can require \(i\le u,v\),
+since a least native turn occurs on every triangle. It keeps
+ties. Within a root it merges triples having the same multiset
+of signed side indices, retaining repetitions within the
+triple. Such triples have equal sums in \eqref{eq:closed-sum}.
+
+\paragraph{Quadrangles.}
+At a marked root record the sum of the two side costs.
+This two-edge path is a half of a possible quadrangle.
+The opposite half meets the same two turn occurrences
+at their unused slots. The two possible readings of
+the diagonal are
+\[
+          d=(u,v,g^{-1}h),\qquad d'=(v,u,h^{-1}g).
+\]
+This diagonal specifies a change of frame, with no assumption
+of an edge between its endpoints. Use \(\min(d,d')\) as key.
+The opposite root gives the same key, since transporting
+through either root gives the same relative chart.
+
+For the chosen order store one bit indicating whether the
+root uses the first slot at the first endpoint of the
+diagonal. By the table this bit is
+\[
+    [g\text{ reflected}]\quad\text{in order }d,\qquad
+    [h\text{ direct}]\quad\text{in order }d'.
+\]
+For example, if \(g\) is direct the opposite slot \(j\)
+is the second slot at \(u=j-1\), so the bit is zero in
+order \(d\). The two halves use complementary slots, so their bits
+are opposite in any common order. If \(d=d'\), then \(u=v\)
+and the diagonal chart is self-inverse. For a reflected
+diagonal the formulas give the same bit. For a direct
+diagonal they give both bits, and the verifier places the
+half in both lists. This tie rule permits a half to join
+even a copy of itself.
+
+Equal signed pairs within a list have equal costs and can
+be merged. Group by the full key and keep the largest two-edge sum
+for each bit. Adding these two maxima bounds every match
+in the group. Some formal matches may be impossible, which
+can only increase this upper bound. In particular the
+argument allows parallel contacts, repeated owners and
+repeated declaration labels.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Enumeration & Count\\
+\midrule
+Triangle visits & \(66\,855\,559\)\\
+Distinct signed triples within roots & \(66\,831\,018\)\\
+Marked halves before grouping & \(1\,444\,721\,040\)\\
+Diagonal groups admitting a join & \(2\,890\,008\)\\
+Half entries in those groups & \(84\,276\,243\)\\
+Pairs of entries represented & \(568\,022\,592\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The maximum of \eqref{eq:closed-sum} over these formal walks
+is zero for each length. Together with the
+owner comparisons and \eqref{eq:closed-reversal}, this
+proves Proposition~\ref{prop:closed-comparisons}.
+
+\subsection{Certificate and cross-check}\label{subsec:closed-replay}
+
+\begingroup\raggedright
+Under \file{supplement/}, the file
+\file{certificate/closed/low.cols.zst} gives the prices
+for the verifier \file{checks/closed/check.rs}. In the work
+directory the verifier reads the decoded prices from
+\file{d/closed.txt} and the low declarations from \file{d/below},
+an identical copy of \file{d/low.txt}.
+The default tables come from \file{certificate/defaults}.
+The verifier uses the routines in \file{ledger.rs} of
+\file{lib/ledger} to evaluate
+\eqref{eq:ledger-raw}. The program \file{generators/owners.rs} generates
+\file{selected.txt} by taking the rows with equality in
+the low owner balance for these prices.
+\par\endgroup
+
+The verifier writes the full register
+\file{wide.edges} with fields \(i,j,8g+b'\) for each
+representative. The summands \(1,2\) of the flag \(b'\)
+record marks before and after \(i\), respectively, and
+\(4\) records a fixed direct reversal. The two entries
+of \file{wide.sides} are the side fields in after, before
+order, with \(2^{63}-1\) in the first field for ineligible
+contacts. This odd sentinel is distinct from every field
+in \eqref{eq:ledger-raw}, since \(w_s\) is half-integral,
+the step charges are integral and \(Q\) is even.
+The separate allowance is in \file{wide.grants}.
+The program \file{render.rs} writes the dense numerators
+\file{prices.Y} and \file{prices.P}, and the restriction
+\file{selected.mask} to the \(1\,159\,587\) eligible contacts
+with both ends in \(S\). This mask is used in the later
+boundary tests.
+
+\begingroup\raggedright
+The second verifier, in
+\file{audit/closed},
+uses the same side routine and an independent traversal.
+\par\endgroup
+\noindent
+From a root it starts in both
+directions. Each step toggles the direction exactly when
+the relative chart reflects, and composes the chart back
+to the root. For a triangle join a two-step path to a
+one-step path from the other direction. For a quadrangle
+join two two-step paths. Require the same final turn
+and the same chart into the root frame. The two starts
+then give complementary arrival slots. Taking the maximum
+over the first list at each reached state suffices for
+the quadrangle test. This gives the same triangle counts
+and \(1\,134\,916\,871\) rooted quadrangle pairs with
+multiplicity, and again both maxima are zero. The local
+check in \file{checks/symmetry} tests
+the diagonal bit rule over all \(96^3\) choices of the two
+charts and the change of root frame, for each ordering
+of the two turn indices including equality.

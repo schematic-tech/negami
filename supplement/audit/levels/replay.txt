@@ -1,0 +1,4 @@
+Selected 87243, passive 7364, aliases 18, denominator 28800000
+D rejected, passive, primary, interval, midpoint, QQ, bands, admitted [15327958, 2079477, 2583779, 25295460, 0, 2662, 3554080, 29958716]
+Admitted aliases 18
+PASS

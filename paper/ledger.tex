@@ -1,0 +1,262 @@
+\section{Balancing the owners and faces}\label{sec:ledger}
+
+We derive the identity that will give the contradiction. It separates a
+charge at each owner, computed from that owner's list alone, from a
+nonnegative allowance on each face. The sum of the two accounts is
+strictly negative. A correction to the owner charges can therefore rule
+out a cover if it makes them all nonnegative and costs no more in total
+than the face allowances. Long faces give some additional room.
+
+\subsection{The contribution from the sphere}
+
+Use the contact map of a connected cover, with \(n\) owners, \(e\)
+contacts and \(f_k\) faces of length \(k\). A turn is a corner between
+successive slots at an owner. Mark precisely the turns on faces of
+length at least four. At an owner \(v\) of degree \(d\) with \(m\)
+marks put
+\[
+                     c(v)=12-2d-m .
+\]
+This is zero both at a degree-six owner surrounded by triangles and at
+a degree-four owner surrounded by quadrangles. More generally, the
+coefficient of the mark makes both lengths disappear in the sum.
+Indeed, \(2e=\sum_v d(v)=\sum_{k\ge3} k f_k\) and
+\(n-e+\sum_{k\ge3}f_k=2\) give
+\begin{equation}\label{eq:ledger-euler}
+ \sum_v c(v)=12n-4e-\sum_{k\ge4} k f_k
+            =24+3\sum_{k\ge5}(k-4)f_k .
+\end{equation}
+We use \(-D_0 c(v)\) as the initial owner charge. The local prices
+below distribute part of this negative sum into an allowance on each
+face, while preserving an exact account of all changes.
+
+\subsection{Local data and their units}
+
+Use the following integers for the initial tables, including the
+angular table called D4 in the supplement.
+\[
+\begin{array}{lll}
+ D_0=199584000000000,& T=45737200000,&Q=87041200000,\\
+ L_0=2782000000,&t=38D_0/1000,&b_0=85D_0/1000,\\
+ C_5=389897680506708,&
+ \multicolumn{2}{l}{C_k=9D_0k/16\quad(k\ge6).}
+\end{array}
+\]
+We work first in the integer units of these tables. The conversion
+to parts per billion will multiply by \(12/U\), where
+\(U=12D_0/10^9=2395008\).
+
+Here we specify the interface to the finite checks.
+Appendix~\ref{sec:initial} defines the initial price functions and the
+D4 rule assigning an owner either a tag (active) or no tag (cold).
+This rule precedes all later divisions into classes. Fix one reading
+of each owner throughout, using its actual slot order in that reading.
+Appendix~\ref{sec:roster} verifies the coverage of the lists used with
+these scores. In particular an owner's activity and tag are fixed
+across all its turns. All sums count occurrences, even when a face
+visits an owner or a contact more than once.
+
+Use the slot records \(e_i\) and operations \(X,I,R\) of
+Lemma~\ref{lem:contact-records}. At opposite ends of a contact
+express the records in a common frame, in which they are related
+by \(X\). Use the four records
+\[
+       (\ell,u,v,r)=(e_{i-1},Xe_i,e_{i+1},e_{i+2})
+\]
+at the turn following \(i\), with indices cyclic at the owner.
+The step at this turn is \((u,v)\). With the arguments of the step
+functions understood, its charge is
+\begin{equation}\label{eq:ledger-step}
+ \alpha=
+ \begin{cases}
+ A-\delta+H(\text{tag},\ell,u,v,r)&\text{active, triangular},\\
+ A-\delta-Y'&\text{cold, triangular},\\
+ B+N&\text{active, marked},\\
+ B-t-h_0&\text{cold, marked}.
+ \end{cases}
+\end{equation}
+Here \(\delta\) uses the full key \((\ell,u,v,r)\).
+The letters \(A,B,H,N,Y',h_0\) in this formula denote prices.
+
+At a contact, take the first side to follow its slot at the first
+end. In a common orientation the same side precedes the opposite
+slot. Read each end key as the central record followed by its
+predecessor and successor. The two end keys and the two side keys are
+\begin{align*}
+ K&=(Xu,\ell,v),& K'&=(u,Xw,b),\\
+ J&=(u,v,w,\ell,b),& J^\circ&=(Xu,b,X\ell,Xw,v).
+\end{align*}
+Indeed, the two successive steps along the first side are
+\((w,u),(u,v)\), and those along the other are
+\((X\ell,Xu),(Xu,b)\). One uses \(J^\circ\) to write the
+formula for the second end with that end first.
+
+Define the end deduction \(\nu(K)\) to be zero unless both sides
+are marked. In the latter case it is
+\[
+ \nu(K)=
+ \begin{cases}
+ V(u,v,\ell)+V(RXu,RX\ell,Iv)+L_0/2 &\text{active end},\\
+ 2d_0(Xu)&\text{cold end}.
+ \end{cases}
+\]
+The first \(V\) comes from the following turn and the second from
+the preceding turn read in reverse. These are precisely the two
+deductions at this slot, since \(V\) and \(d_0\) on marked turns
+are supported at slots between two marks. The net end amount is
+\begin{equation}\label{eq:ledger-ends}
+           \kappa(K)=P(K)+q(Xu)+E(Xu)-\nu(K).
+\end{equation}
+The two prices \(q,E\) are skew under \(X\), so each cancels between
+the two ends.
+
+Let \(h\) count the slots between two marks at an active owner,
+and put \(h=0\) at a cold owner. The owner scores before and after
+deducting the local shares of the allowances are
+\begin{equation}\label{eq:ledger-owner}
+ \begin{aligned}
+ S(v)&=-D_0 c(v)+\sum_{\text{ends at }v}\kappa
+               +\sum_{\text{turns at }v}\alpha+L_0h/2,\\
+ S'(v)&=S(v)-T(d-m)/3-Qm/4-L_0h/2 .
+ \end{aligned}
+\end{equation}
+Thus the active end pays \(L_0/2\) in \(S'\) whenever both its
+turns are marked, regardless of the status of the opposite end.
+The number \(12S'\) is integral. It is the score stored in the
+owner registers.
+
+\subsection{From two ends to two sides}
+
+At a contact write \(W(J),W(J^\circ)\) for the two initial side
+prices of Appendix~\ref{sec:initial}. Set
+\[
+       \beta=W(J)+W(J^\circ)-P(K)-P(K').
+\]
+Let \(z(J)\) be the supplementary price at a marked side when
+both ends are active, and zero otherwise. Let \(\pi(J)\) be the
+signed D4 price at a contact with two triangular sides and two
+active ends, zero otherwise. It satisfies
+\(\pi(J^\circ)=-\pi(J)\). Use the following amount on a side
+\(s\) with key \(J\).
+\begin{equation}\label{eq:ledger-sides}
+ w_s=
+ \begin{cases}
+ W(J)+z(J)&\text{marked},\\
+ W(J)-\beta/2-\pi(J)&\text{both sides triangular},\\
+ W(J)-\beta-z(J^\circ)&\text{triangular, other side marked}.
+ \end{cases}
+\end{equation}
+Thus a contact with one triangular side assigns its whole
+\(\beta\) to that side. With two triangular sides it uses exact
+halves.
+
+For a contact \(e\) with two marked sides put
+\begin{equation}\label{eq:ledger-contact}
+     r_e=\beta+z(J)+z(J^\circ)+\nu(K)+\nu(K'),
+\end{equation}
+and put \(r_e=0\) otherwise. For its two sides \(s,s'\) we have
+\begin{equation}\label{eq:ledger-incidence}
+                w_s+w_{s'}=\kappa(K)+\kappa(K')+r_e .
+\end{equation}
+For two triangular sides the two signed prices cancel. For just
+one triangular side the marked price \(z\) cancels. Both cases
+leave \(P(K)+P(K')\), since neither end has a deduction. For two
+marked sides the claim follows by inserting the definition of
+\(r_e\).
+
+For a face \(F\) of length \(k\), subtract the sum of its turn
+and side amounts from its allowance.
+\begin{equation}\label{eq:ledger-face}
+ r_F=
+ \begin{cases}
+ T&k=3,\\
+ Q&k=4,\\
+ C_k+(t+b_0)k&k\ge5
+ \end{cases}
+ \quad -\sum_{\text{turns on }F}\alpha-\sum_{s\text{ on }F}w_s .
+\end{equation}
+
+\begin{lemma}\label{lem:ledger-local}
+For the supplied prices every actual contact has \(r_e\ge0\),
+and every actual face has \(r_F\ge0\).
+\end{lemma}
+\begin{proof}
+The contact and triangle checks are
+Lemmas~\ref{lem:initial-contacts} and~\ref{lem:initial-triangles}.
+Appendix~\ref{sec:marked} proves the bounds for all marked faces,
+including the uniform estimate for lengths at least six.
+These checks use the local data in
+\eqref{eq:ledger-step}--\eqref{eq:ledger-face} and the physical
+requirements of Section~\ref{sec:domain}.
+\end{proof}
+
+Each face receives half of the slack \(r_e\) for each side of
+\(e\) it contains. In parts per billion put
+\begin{equation}\label{eq:ledger-units}
+ a(v)=\frac{12S'(v)}{U}+209000c(v),
+ \qquad
+ b(F)=\frac{12r_F+6\sum_{s\text{ on }F}r_{e(s)}}{U},
+\end{equation}
+where \(e(s)\) is the contact of side \(s\). Even if both sides
+belong to one face this assigns exactly \(12r_e/U\) in total.
+
+The short-face side arrays in the supplement distribute
+\(\alpha\) equally between the two sides meeting at a turn.
+For \(k=3,4\), if \(\alpha_1,\alpha_2\) are the charges at
+the ends of side \(s\) on its face, the side field is
+\begin{equation}\label{eq:ledger-raw}
+  12w_s+6(\alpha_1+\alpha_2)-
+  \begin{cases}
+   4T&k=3,\\
+   3Q&k=4.
+  \end{cases}
+\end{equation}
+Its sum around \(F\) is \(-12r_F\). The contact field
+\(12r_e\) is separate. Subtract half that field per side to
+obtain \(-U b(F)\) after summing. Neither field alone is
+a face test.
+
+\subsection{Conservation}
+
+\begin{proposition}\label{prop:ledger-balance}
+Write \(c_0=10^9-209000=999791000\). The owner and face amounts
+satisfy
+\begin{equation}\label{eq:ledger-main}
+ \begin{aligned}
+ \sum_v a(v)+\sum_F b(F)
+     &=-24c_0-\sum_{k\ge5}W_k f_k,\\
+ W_k&=3c_0(k-4)-12C_k/U-k(123000000-3Q/U).
+ \end{aligned}
+\end{equation}
+In particular \(W_k>86273270\,k\) for all \(k\ge5\).
+\end{proposition}
+\begin{proof}
+By \eqref{eq:ledger-incidence}, summing the end amounts and
+adding the contact slacks gives exactly the sum of the side
+amounts. Adding the face slacks then replaces the combined
+turn and side amounts by the allowances in
+\eqref{eq:ledger-face}. The deductions in \eqref{eq:ledger-owner}
+remove \(T\) per triangle, \(Q\) per quadrangle and \(Qk/4\)
+on every longer walk. Consequently
+\[
+ \sum_v S'(v)+\sum_F r_F+\sum_e r_e
+     =-D_0\sum_v c(v)
+       +\sum_{k\ge5}\bigl(C_k+k(t+b_0-Q/4)\bigr) f_k .
+\]
+Multiply by \(12/U\), add \(209000\sum_v c(v)\) on both sides
+and use \eqref{eq:ledger-euler}. As \(t+b_0=123D_0/1000\),
+this gives \eqref{eq:ledger-main}.
+
+The integer scale \(\Lambda=179625600000\) has
+\(\Lambda/U=75000\). Direct substitution gives
+\[
+\begin{array}{lr}
+ \Lambda W_5&77484439642762800000\\
+ \Lambda W_6&338845762317600000000\\
+ \Lambda(W_{k+1}-W_k)\quad(k\ge6)&415650410218800000000 .
+\end{array}
+\]
+For \(k=5\) the excess over \(86273270\,k\Lambda\) is
+\(204202800000\). The base at six and the constant increment
+are also strictly above the respective bounds.
+\end{proof}

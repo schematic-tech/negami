@@ -1,0 +1,2 @@
+words [24, 552, 432, 192, 96], scaffolds 4096 in 68 classes
+arcs 49560 in 1052 direct orbits, fit3 12662 fit4 237173

@@ -1,0 +1,48 @@
+Largest absolute V, v and J numerators [3069697215286560, 1302507713337520, 3069697215286560]
+Largest conditional numerator 1286821216778120
+Bounds before maximization in i64 and i128 units 8713036864129360 4153712047316589773636640
+Presentation names 1751410 double literal keys 18 with unequal prices 0
+O before specific and wildcard, after specific and wildcard [29148, 7364, 29551, 7364]
+Distinct reach records including the unspecified record 132772
+Distinct V addresses 1857521 specific Q 68340 I 517 synthetic 563803
+Marked HH requests 1285490 repeated sorted keys 609 increased rows 1120532 increased keys 1120532
+Two valid name orders 1252 differing records 1218 gains with equal records 33 gains with differing records 0
+Q support none, before, after, both [654149, 10, 14, 734]
+Two-sided matches 3231270 applicable Q pairs 257920 crossings 2662 named 0 changed by clipping 0
+Exact positive payments 2662 reflected 1129 peak numerator 596089094318800
+Raw contact 2530519 before, chart 95 exposed positive slots 10116 24942 owners 1966 4602
+Low records [397, 952, 805, 493, 8, 214] [620, 1125, 402, 1228, 741, 832] S observation [462, 1228, 741, 42, 479, 301]
+After prices by record [('J', [462, 1228, 741, 42, 479, 301], -481891195592440), ('V', [462, 1228, 741, 42, 479, 301], -467840361404040), ('V', [1296, 1296, 1296, 1296, 1296, 1296], -278969225163160)]
+X 4905213 Z 4272586588897687866/179625600000 slack minimum 182375122200/2395008 omega 4993631
+Allowance branches 18501436800000 -6256191694087800000 in Lambda units
+Direct signed bound -6011110773820096560 margin 5520828 in twice Lambda units
+Expected separate mixed triangle observations 413818 absent marked H exposures 6
+radial.iq rows 7658277 impossible 539986 peak absolute finite numerator 704343098530917956880
+radial.hh rows 97724 impossible 1484 peak absolute finite numerator 257357771604467470080
+radial.pwb rows 23257725 impossible 12567177 peak absolute finite numerator 57110241323308219200
+Selected W Cartesian products and distinct valid rows 10055267
+H disabled and E nonzero 170 I turns touched 335 also H enabled 20
+O singleton masks omitted with zero applicable levels 2214183 scalar-only E comparisons 27863
+Checked marked P sides 6908629 triangular P with both H levels disabled 18597661 touching disabled nonzero E 19106
+Enabled P with missing high minimum 4669870 all excluded by common H matching
+Literal third and fourth windows 1200816 22711152
+All H matches enabled 45286674 disabled 156638652 admitted enabled 29958716 disabled 106028496
+Enabled rejections 15327958 O 2079477 S named 2583779 S fallback 25295460
+Disabled slots without a presentation by number of marks [89769, 971, 0]
+Exact band rows 3554080 and payments 2662 long H disabled, finite, excluded [68176, 6796, 6]
+Long H exposures 74972 E exposures 74978 H presentations 50841994 least H and E margins [3544556269826880, 81956161476937440]
+Exact common H rows, finite rows, matched readings P [13202458, 8532588, 264533570] W [10055267, 2157960, 62542322]
+Disabled P rows, finite, matching native readings [18597661, 9210954, 270182168]
+All W arms 13811017 products 1444721040 selected exterior 3785596 other exterior 265690960 largest absolute scalar sum 3997760348402800
+Other W fallback uses 69356310 absent bounds 11 compatible H products 110892244 readings 2554803973 strict bounds 306858 both ends O 145598908
+Marked singleton HH records 29290023 selected with both high lists present 5986934
+Singleton IQ keys 690763 zero-level fallback masks 1694489
+Exact IQ marked pair rows 6967514 finite by mask [1246603, 1541046, 1682437, 1957998] O,O zero-level rows 9914299
+Excluded EE 533704 mixed conditional sides 3587 records 42505
+HH chord pairs 1092262 increased 939053 equal slot and sign 1236 increased 33
+Native corner ledgers 654907 low 3463089 high positive arm deductions 28448
+HH passive turns 519694 finite 343189 literal high ends 166987477
+HH passive joins literal 1303959439 grouped 388295123 compressed 114909881 admitted groups 301447209 surviving literal joins 1024522135
+HH enabled turns 97724 finite 96240 literal high ends 54144953
+HH enabled joins literal 554069405 grouped 167935759 compressed 51164427 admitted groups 131073764 surviving literal joins 442259602
+All radial comparisons PASS

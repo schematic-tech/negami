@@ -1,0 +1,686 @@
+\section{Initial prices, contacts and triangles}\label{sec:initial}
+
+The ledger in Section~\ref{sec:ledger} uses prices on individual
+ends, steps and sides.  Here we define the two tables that supply
+them and prove the local inequalities for contacts and triangles.
+Appendix~\ref{sec:marked} treats the other faces.  The first table
+provides a nonnegative amount at a contact, with further amounts
+at a triangle and at each of its corners.  The second table takes
+advantage of the owner's whole declaration.  We will check how much
+of the first table's amounts it uses, retaining the \emph{same}
+choice of a corner at both of its incident contacts.
+
+\subsection{Records and table conventions}
+
+Work in the domain of Lemmas~\ref{lem:contact-map}
+and~\ref{lem:contact-records}. At position \(i\) of an owner, write
+\[
+ K_i=(e_i,e_{i-1},e_{i+1}),\qquad
+ (\ell,u,v,r)=(e_{i-1},Xe_i,e_{i+1},e_{i+2}).
+\]
+Call \(K_i\) an end and \((u,v)\) its following step.  Subscripts
+are cyclic. Both flanking records are kept, even at marks.  Number
+fields of each record from zero.  A step is marked just when
+\(u[0]\) is blank. At a side of a contact write
+\begin{equation}\label{eq:initial-join}
+\begin{gathered}
+ K=(Xu,\ell,v),\qquad K'=(u,Xw,b),\\
+ J=(u,v,w,\ell,b),\qquad J^\circ=(Xu,b,X\ell,Xw,v).
+\end{gathered}
+\end{equation}
+Here \(J\) records the join of \((w,u)\) to \((u,v)\) and
+\(J^\circ\) records the opposite side. A reflection retaining the
+side exchanges its two ends, giving
+\[
+ J^\dagger=(Ru,Rw,Rv,Ib,I\ell).
+\]
+In particular the reflected corner is \((Ir,Rv,Ru,I\ell)\).
+The symbols \(X,I,R\) in these expressions denote the operations
+on records from Section~\ref{sec:domain}. We use a \emph{signed
+map} to mean one of the \(48\) permutations of the six symbols
+preserving the three opposite pairs. It acts on all records of
+a key simultaneously.
+
+The following convention will justify the finite alignments
+throughout. In storing a key up to signed maps one can first
+minimize a designated word and then minimize the whole tuple over
+\emph{all} maps attaining that first minimum. This picks one element
+of each orbit, even if the designated word is not the first field.
+A mirror, when allowed, is tried as a second reading. To align two
+keys having a common subtuple, choose one map taking the subtuple
+of the first key to its chosen representative. For the other key
+retain every map taking its corresponding subtuple to that
+representative, with the remaining fields attached. Indeed an
+actual relative map composed with the first map occurs among those
+retained. Pulling back by the first map therefore covers every
+relative placement. This includes ties from nontrivial stabilizers.
+
+At each triangular step apply the window test of
+Lemma~\ref{lem:contact-records} to
+\[
+                   (u[3],u[4],u[5],v[2]).
+\]
+Use \(\operatorname{Fit}_4\) when complete and
+\(\operatorname{Fit}_3\) if exactly one outer word is blank.
+There is no test here if both are blank. At a triangular side
+with root \((u,v,w)\) one may test all three steps obtained
+cyclically.  For a marked step the corresponding test uses
+the pair \(u[4],v[1]\) and each available extension by one word
+as in the same lemma.  These restrictions remain necessary at
+degree four and for repeated occurrences on a longer walk.
+
+\subsection{The first table}
+
+All amounts in this appendix, except where scaled explicitly,
+are integers in the units of \(D_0=199584000000000\). Paths to
+the digital supplement below are relative to \file{supplement/}.
+Start with the following two files.
+\begin{itemize}
+\item {\small\file{certificate/initial/prices.txt}}\par
+The file has denominator \(7200000000\) followed by rows consisting of a
+six-word record and a value. Multiply the values by \(27720\)
+to obtain the first summand of \(q(e)\).
+\item {\small\file{certificate/initial/fees.cols.zst}}\par
+The program \file{generators/columns.rs} decodes this file as
+\file{generated/initial.txt}, giving the entries in Table~\ref{tab:initial-first}.
+Each row gives a letter, an amount and the
+records in the indicated order. The blank is \(1296\).
+\end{itemize}
+We use \(q\) for the end price only in this ledger, and denote
+the first table's marked step price by \(B\). The letter
+\(\mathtt E\) in the second file adds to \(q\). Both summands
+are invariant under \(I\), negate under \(X\) and vanish on
+unlisted orbits. A missing price for \(F,Z,J_0,\operatorname{Arm}\)
+is zero. The other defaults are given below. A listed zero still
+defines a listed key.
+
+\begin{table}[htbp]
+\centering
+\caption{First table. All rows admit simultaneous signed maps.
+The last column gives the additional mirror when present.}
+\label{tab:initial-first}
+\begin{tabular}{crll}
+\toprule
+Letter & Rows & Term & Mirrored arguments\\
+\midrule
+\(\mathtt E\)&25580&summand of \(q(e)\)&\(Ie\)\\
+\(\mathtt P\)&172901&\(P(e,\ell,r)\)&\(Ie,Ir,I\ell\)\\
+\(\mathtt A\)&274078&\(A(u,v)\)&\(Rv,Ru\)\\
+\(\mathtt Q\)&46541&\(B(u,v)\)&\(Rv,Ru\)\\
+\(\mathtt F\)&122978&\(F(u,v,w)\)&\(Ru,Rw,Rv\)\\
+\(\mathtt Z\)&25572&\(Z(u,v,w)\)&\(Ru,Rw,Rv\)\\
+\(\mathtt J\)&13228&\(J_0(u,v,w)\)&\(Rv,Ru,Rw\)\\
+\(\mathtt L\)&53240&\(\operatorname{Arm}(u,v,w,\ell)\)&none\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an unlisted end of centre \(e\), set \(P=-\lambda(e)\),
+where \(\lambda(e)\) is the maximum of zero and the listed
+\(P\)'s of centre \(Xe\), up to signed maps and \(I\). For
+\(J\) in \eqref{eq:initial-join} set
+\begin{align*}
+ W(J)&=F(u,v,w)+\operatorname{Arm}(u,v,w,\ell)
+                  +\operatorname{Arm}(Ru,Rw,Rv,Ib)
+                    &&\text{on a triangle},\\
+ W(J)&=Z(u,v,w)       &&\text{at a mark},\\
+ \beta&=W(J)+W(J^\circ)-P(K)-P(K').
+\end{align*}
+The two arms interchange under \(J\mapsto J^\dagger\).
+All four terms \(F,Z,J_0,\operatorname{Arm}\) are nonnegative.
+
+Use listed steps in a common frame to define the two missing-step
+prices. For triangles, \(p^A_1(s)\) is the maximum of zero and
+the prices \(A(s,t)\) over listed successors \(t\). Put
+\[
+ R_A(a,b)=\max_{t}\{A(b,t)+A(t,a)+F(t,a,b)\}
+\]
+over listed two-step paths from \(b\) to \(a\). Include zero in
+this maximum. Put \(R_A=0\) if the closing step \((a,b)\) fails
+the triangular window test. At an unlisted triangular step take
+\begin{equation}\label{eq:initial-A}
+ A(a,b)=-\max\left\{\left\lceil p^A_1(b)/2\right\rceil,
+      \left\lceil p^A_1(Ra)/2\right\rceil,R_A(a,b)\right\}.
+\end{equation}
+For marks, let \(p^B_j(s)\) be the greatest cost of a path of
+at most \(j\) listed marked steps starting at \(s\), allowing the
+empty path. Its cost sums \(B\) over steps and \(Z(u,v,w)\)
+at each interior join from \((w,u)\) to \((u,v)\). Let
+\(R_B(a,b)\) be the maximum of zero and all such costs for paths
+of exactly three steps from \(b\) to \(a\). Set it to zero when
+the closing step fails the marked test. At an unlisted marked
+step take
+\begin{equation}\label{eq:initial-B}
+ B(a,b)=-\max\left\{
+  \left\lceil\frac{p^B_2(b)}2\right\rceil,
+  \left\lceil\frac{p^B_2(Ra)}2\right\rceil,
+  \left\lceil\frac{p^B_1(b)+p^B_1(Ra)}2\right\rceil,
+  R_B(a,b)\right\}.
+\end{equation}
+Both defaults respect step reflection, by reversing paths with
+\(R\) on the records. To see explicitly why the window
+in a triangular return is preserved, the listed steps \(u,v\)
+satisfy \(v[0]=u[4]\), \(v[1]=u[5]\) and \(v[5]=u[0]^*\).
+These identities are checked on the list and follow around
+the third step from any two such steps and the exchange of
+the two middle words in a record. Reflection therefore tests
+the same word window in reverse order with barred words.
+
+At a triangular corner define the deduction
+\begin{equation}\label{eq:initial-delta}
+\begin{split}
+ \delta(\ell,u,v,r)=\max\bigl(0,\max_w\{&
+     \operatorname{Arm}(u,v,w,\ell)\\
+   &+\operatorname{Arm}(Rv,Ru,Rw,Ir)-J_0(u,v,w)\}\bigr).
+\end{split}
+\end{equation}
+Use zero at marks. The two arm terms are those at this corner
+from its two contacts. In fact the corner supplies the first
+end of \eqref{eq:initial-join} and the second end
+\((v,Xu,r)\) of the following contact. This also proves the
+mirror symmetry of the deduction. Write \(c=12-2d-m\) as
+in Section~\ref{sec:ledger}. The first score is
+\begin{equation}\label{eq:initial-base}
+ S_0=-D_0c+\sum_i(q(e_i)+P(K_i))
+        +\sum_{\rm triangles}(A-\delta)+\sum_{\rm marks}B .
+\end{equation}
+
+\subsection{Amount available before the second table}
+
+For a triangle let
+\[
+\begin{split}
+ \rho&=-\sum_{\rm cyclic}
+             (A(u,v)+F(u,v,w)+J_0(u,v,w)),\\
+ d_a&=\delta(\ell,u,v,r)+J_0(u,v,w)
+       -\operatorname{Arm}(u,v,w,\ell)
+       -\operatorname{Arm}(Rv,Ru,Rw,Ir)
+\end{split}
+\]
+where \(a\) is the corner at \((u,v)\) with its actual flanks.
+
+\begin{lemma}\label{lem:initial-base}
+At every contact \(\beta\ge0\), and at every triangle
+\(\rho\ge0\) and \(d_a\ge0\) at all three corners.
+\end{lemma}
+
+\begin{proof}
+For \(\beta\), if an end is missing the opposite price is at
+most its \(\lambda\), and both \(W\)'s are nonnegative.
+For two listed ends only positive sums need testing.
+Order their table indices, including equality, since
+exchanging the ends exchanges the two sides. Fix the first
+and insert both readings of each possible second end at every
+placement minimizing its centre under signed maps. Align with
+the exchanged first centre as above. Check both triangular
+windows whenever applicable, using all three steps of each
+triangular side. The results of \file{pairs.rs} from the
+first table's directory are
+\[
+\begin{array}{r|rrr}
+ \text{marked sides}&\text{positive sums}&\text{passing windows}
+                                    &\text{least }\beta\\ \hline
+ 0&1574570&759241&0\\
+ 1&151122&103617&0\\
+ 2&193860&193860&0
+\end{array}
+\]
+Stopping a descending list at the first nonpositive sum omits
+no needed comparison.
+
+To prove \(\rho\ge0\) begin with the support checks on the
+input. A positive \(F(u,v,w)\) requires both \((w,u)\)
+and \((u,v)\) to be listed. A positive \(J_0\) requires all
+three steps to be listed. The verifier also checks
+\[
+          \operatorname{Arm}(u,v,w,\ell)\le J_0(u,v,w).
+\]
+For every listed \(J_0(u,v,w)\), both \(u\) and \(v\) are full,
+meaning fields zero and two are nonblank. Thus a positive
+\(\delta\), which requires both arms positive, is possible only
+when both central slots are full. This justifies the
+\file{fullslot} restriction when restoring the score in
+Appendix~\ref{sec:roster}.
+For two successive listed steps take both senses of the first
+and use all alignments of the second at their shared record.
+The third step is fixed. On \(3949220\) two-step paths,
+\(595214\) have a listed return. Evaluating all three cyclic
+terms gives \(\rho\ge0\) with \(63922\) equalities. With one
+missing step the only possible positive \(F\) is at the middle
+of the listed path, and \(R_A\) pays for the path including
+this \(F\). The greatest tested \(R_A\) is \(93804480000000\).
+There are \(244227\) missing keys requiring more than the two
+half bounds in \eqref{eq:initial-A}. With just one listed step
+the two adjacent gaps pay halves of its positive part, using
+the reversed step for one half. With none, all terms in the
+sum are nonpositive.
+
+Finally \(d_a\ge0\) by \eqref{eq:initial-delta}. To compute
+the entire deduction it suffices to join two positive arms,
+since each alone is at most \(J_0\). Fix a listed triple for
+\(J_0\) up to its mirror. This is valid since reflection swaps
+the arms. Align the first arm on that triple and the other
+on \((Rv,Ru,Rw)\), taking all stabilizer images on both lists.
+Bring the second flank back to the first frame and apply \(I\)
+to recover \(r\). Keep the greatest positive excess at each
+four-record key. The \(46209\) positive alignments give
+\(28448\) positive deductions.
+\end{proof}
+
+\subsection{Whole-owner information and the D4 table}
+
+For an owner form the lexicographically least integer list of
+alternating \(T_i,Y_i\) over all cyclic starts and all charts.
+In reflection, the \(T_i\) are barred in reverse order, and the
+following entry at the image of \(i\) is
+\(\overline{Y_{i-1}^*}\). Look up this list in the generated
+\file{generated/active}.
+A row begins with a tag and \(S_0\), then gives the list.
+The prescribed pairs in \file{certificate/choices/activation.txt.zst} give
+a zero-based index in \(\mathcal R_{85}\) and a tag. The score and
+words come from the enumeration in Appendix~\ref{sec:roster}. Put
+\(b_0=85D_0/1000\) and \(t=38D_0/1000\). Use the rule
+\begin{equation}\label{eq:initial-activity}
+ \text{status}=
+ \begin{cases}
+  \text{active with the given tag}&\text{if listed},\\
+  \text{cold}&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Tags are nonnegative, may repeat, and include zero.
+The active list is a subset of the register \(S_0<b_0d\)
+verified in Appendix~\ref{sec:roster}. Of the \(3193929\)
+declarations in that register, \(176942\) are active using
+\(14487\) different tags. The lookup fixes a single tag for all
+corners of an active owner. There is no choice of status at a face.
+
+The D4 prices are in \file{certificate/angular}.
+The six names in Table~\ref{tab:initial-second} refer to
+the expanded files in \file{generated/}. For the \(H\) and \(P\)
+keys, \file{generators/angular.rs} uses the cyclic records of
+the active declarations. An address \(96i+g\) specifies slot \(i\)
+in the concatenated active list and chart \(g\).
+One such address gives a turn, and two give the ends of
+a join. For \(Y'\) the common words and their exchanges are
+restored from the step.
+Each row has a letter, amount, any applicable tags in order,
+then its six-word records. All missing amounts are zero. Each
+listed key admits all simultaneous signed maps. In addition to
+the mirrors displayed, \(E(Xe)=-E(e)\) and
+\(\pi(k,j,J^\circ)=-\pi(j,k,J)\). The reader inserts the signed
+images and checks agreement at any coincident keys.
+
+\begin{table}[htbp]
+\centering
+\caption{D4 entries. A minus sign in the last column negates
+the price. The arguments \(j,k\) are owner tags.}
+\label{tab:initial-second}
+\begin{tabular}{llrll}
+\toprule
+Stem & Letter & Rows & Term & Mirror\\
+\midrule
+owners&\(\mathtt E\)&16046&\(E(e)\)&\(Ie\)\\
+owners&\(\mathtt G\)&239&\(G(e)\)&\(-\,Ie\)\\
+angles&\(\mathtt H\)&321964&\(H(j,\ell,u,v,r)\)&\(j,Ir,Rv,Ru,I\ell\)\\
+angles&\(\mathtt Y\)&579180&\(Y'(u,v)\)&\(Rv,Ru\)\\
+marks&\(\mathtt Q\)&4988&\(N(u,v)\)&\(Rv,Ru\)\\
+marks&\(\mathtt V\)&4865&\(V(u,v,\ell)\)&none\\
+roles&\(\mathtt R\)&47680&\(z(u,v,w)\)&\(Ru,Rw,Rv\)\\
+skew&\(\mathtt P\)&766572&\(\pi(j,k,J)\)&\(k,j,J^\dagger\)\\
+extra&\(\mathtt D\)&11&\(d_0(e)\)&\(Ie\)\\
+extra&\(\mathtt B\)&663&\(h_0(u,v)\)&\(Rv,Ru\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In \eqref{eq:ledger-step}--\eqref{eq:ledger-face} use \(z\)
+at a marked join and \(\pi\) at a join with two triangular
+sides only when \emph{both} ends are active. The tag order in
+\(\pi\) is \(K,K'\) from \eqref{eq:initial-join}. In the
+following \(z(J),\pi(J)\) include this status rule.
+The table checks give \(Y',d_0,h_0\ge0\), \(N\le t\)
+and \(z\le b_0\). A \(d_0\) key has both adjacent sides marked.
+A \(V\) key has \(u[2]\) blank. Since \(V\) is used at a marked
+step, its centre also has both sides marked.
+
+Equivalently, the score \(S\) of \eqref{eq:ledger-owner} is
+\(S_0+\sum_i E(e_i)\) plus the turn correction shown below.
+\[
+\begin{array}{c|cc}
+ &\text{triangle}&\text{mark}\\ \hline
+ \text{active}&H(j,\ell,u,v,r)&
+           N(u,v)-V(u,v,\ell)-V(Rv,Ru,Ir)\\
+ \text{cold}&-Y'(u,v)&-t-h_0(u,v)-d_0(Xu)-d_0(v).
+\end{array}
+\]
+Indeed the two \(V\)'s at an active slot between marks appear
+at its following and preceding turns. The two \(d_0\)'s at
+a cold slot between marks arise the same way. The adjustment
+\(L_0/2\) at an active slot is applied on passing to \(S'\).
+
+\begin{lemma}\label{lem:initial-guard}
+If \(S_0\ge b_0d\), then the owner is cold and
+\[
+                 S\ge S_0-b_0d-8376620000\,d.
+\]
+\end{lemma}
+
+\begin{proof}
+Membership in the strict register of every active owner gives
+the first assertion. For the second put
+\[
+ C(e)=b_0+E(e)-G(e)-2d_0(e).
+\]
+Assign \((C(Xu)+C(Iv))/2\) to the turn \((u,v)\).
+The \(G\)'s cancel since \(G(Ie)=-G(e)\). The sum of these
+amounts equals \(b_0d+\sum_i(E(e_i)-2d_0(e_i))\).
+
+For an unlisted \(Y'\) group the possible first ends by
+fields \(1,2,3\) of \(Xu\), say \((x,y,z_1)\), up to signed
+maps. The corresponding group at \(Iv\) is necessarily
+\((\bar y,\bar x,\overline{z_1^*})\) by the record definition.
+Use the lesser of \(b_0\) and the minimum explicit \(C\) in each
+group, allowing \(b_0\) also for a missing group. It suffices
+to take the support of \(E,G,d_0\) and its symmetry images,
+since elsewhere \(C=b_0\). The group correspondence is an
+involution, so iterating over this support also covers a
+minimum with only its second group present. For marked steps
+with missing \(h_0\) use the individual minima for a record
+with a following mark, once at each end. The two remaining
+tests are on the listed steps themselves. The lower bounds are
+\[
+\begin{array}{lr}
+ C(e)-t\quad\text{at a following mark}&-8376614241\\
+ C(Xu)+C(Iv)-2(t+h_0(u,v))\quad\text{listed}&-8376614242\\
+ C(Xu)+C(Iv)-2Y'(u,v)\quad\text{listed}&-8376614243\\
+ \text{sum of group minima}&-12532977283 .
+\end{array}
+\]
+The first is at least \(-8376620000\), and the other three
+are at least twice that number. This proves the assertion
+after summing over the turns.
+\end{proof}
+
+\subsection{D4 contact comparisons}
+
+\begin{lemma}\label{lem:initial-contacts}
+For every contact, \(\beta\ge0\) and \(r_e\ge0\).
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:initial-base}. Only two marked sides require
+a further comparison for \(r_e\). If both ends are cold the
+root terms vanish and both deductions in
+\eqref{eq:ledger-contact} are nonnegative.
+For exactly one active end take it first. The table check gives
+\[
+                     V(u,v,\ell)+d_0(u)\ge0
+\]
+on every listed \(V\) key, with minimum zero. This holds on
+unlisted keys as well. For the other \(V\) at the same end use
+\(RXu=Iu\) and \(d_0(Iu)=d_0(u)\). Thus the two copies of
+\(d_0(u)\) at the cold end suffice. In particular the proof
+allows negative \(V\).
+
+For two active ends take all occurrences between marks in the
+active file. There are \(3439\) end keys up to symmetry.
+Align opposite centres using both senses and all stabilizer
+images as before. For each such pair the expression
+\[
+\begin{split}
+ &\beta+z(J)+z(J^\circ)+V(u,v,\ell)+V(Ru,Rw,Ib)\\
+ &\hspace{35mm}{}+V(Xu,b,Xw)+V(RXu,RX\ell,Iv)
+\end{split}
+\]
+has minimum \(-2781608566\) on \(1903663\) tests. This sum is
+\(r_e-L_0\), and \(L_0=2782000000\).
+\end{proof}
+
+For a triangle we will sometimes know the first end and only
+the two leading records of the second end. The next bound avoids
+any search over the degrees and distant turns of the second owner.
+
+\begin{lemma}\label{lem:initial-ghost}
+Suppose the first side is triangular and \(u,v,w,\ell\)
+are known as in \eqref{eq:initial-join}. A lower bound
+\(\beta_1\ge0\) on \(\beta\) is the minimum of
+\[
+        \lambda(u)-P(K)+F(u,v,w)
+                   +\operatorname{Arm}(u,v,w,\ell)
+\]
+and all exact \(\beta\)'s from listed second ends with
+leading records \(u,Xw\) that pass the triangular windows
+on each applicable side.
+\end{lemma}
+
+\begin{proof}
+If the second end is unlisted, its price is
+\(-\lambda(u)\). The displayed expression drops only
+nonnegative terms in the two \(W\)'s. It is nonnegative
+because \(K\) has centre \(Xu\). For the listed case store
+every listed end in both senses, with its first two records
+in a common minimizing frame and its last record in every
+corresponding placement. Align the actual \(u,Xw\) with this
+frame and bring each last record back. This includes every
+admissible \(b\). Each retained \(\beta\) is nonnegative
+by the test in Lemma~\ref{lem:initial-base}, which used no
+further restrictions on such pairs. One can stop at zero.
+\end{proof}
+
+\subsection{The triangular face check}
+
+\begin{lemma}\label{lem:initial-triangles}
+At each triangular face \(F\) the ledger has \(r_F\ge0\).
+\end{lemma}
+
+\begin{proof}
+For an active corner write \(H_a\) for its D4 entry.
+Each side \(s\) of \(F\) has the following lower bound \(g_s\)
+on \(W(J)-w_s\), by \eqref{eq:ledger-sides}.
+\[
+\begin{array}{c|cc}
+ \text{active ends}&\text{opposite triangle}&
+                        \text{opposite mark}\\ \hline
+ 0&0&0\\
+ 1&\lfloor\beta_1/2\rfloor&\beta_1\\
+ 2&\lfloor\beta/2\rfloor+\pi(J)&\beta+z(J^\circ)
+\end{array}
+\]
+For one active end read it first in
+Lemma~\ref{lem:initial-ghost}, using \(J^\dagger\) if necessary.
+The floors in the table only reduce the credits since the ledger
+uses exact halves. In the two-active test with a mark opposite,
+the code also looks up the two \(V\) entries on that mark.
+Both vanish. Their first records are \(Xu\) and \(RXu\), whose
+fields at index two are \(u[5]\) and \(\overline{u[0]}\).
+Neither is blank on this triangular side, whereas the support
+of \(V\) requires that field to be blank.
+
+Summing the two arms per corner as in \eqref{eq:initial-delta}
+gives
+\[
+ \sum_{\rm corners}(A-\delta)+\sum_{\rm sides}W(J)
+                     =-\rho-\sum_{\rm corners}d_a .
+\]
+Consequently it suffices to check
+\begin{equation}\label{eq:initial-demand}
+ \sum_{\rm active}(H_a-d_a)-\sum_{\rm cold}Y'
+                 -\rho-\sum_s g_s \ \le\ T .
+\end{equation}
+Here we discarded the nonnegative \(d_a\)'s at cold corners.
+With no active corner the left hand side is at most zero.
+
+We give the enumeration for the other cases. First gather
+\((\ell,u,v,r)\) together with the tag at every triangular
+turn in the active file. This gives \(656478\) distinct keys
+including those with \(H_a=0\). In particular a zero offer
+cannot remove a corner from the two-active or three-active
+tests.
+
+\paragraph{One active corner.}
+It suffices to test positive \(H_a\). For each such key the
+third record must have the form
+\[
+                  w=(v[4],v[5],x,y,u[0],u[1]).
+\]
+Indeed the steps \((v,w)\) and \((w,u)\) must continue the
+same facial triangle. If the following turn at the contact
+represented by \(w\) is marked, \(x,y\) are both blank.
+Otherwise take every \(x\) for which \(v[5],x\) is an
+admissible consecutive pair and every third word \(y\)
+closing the triangle there. Specifically, for a pair
+\(a,b\) the two other required pairs are \(b^*,y^*\)
+and \(y,a^*\). This rule gives \(219384\) nonblank choices
+summed over the \(49560\) admissible pairs. Check the
+triangular windows at \((v,w),(w,u)\). Use
+Lemma~\ref{lem:initial-ghost} on
+\((u,v,w,\ell)\) and \((Rv,Ru,Rw,Ir)\) with this same \(w\).
+The remaining side has credit zero. Before either call the
+test may stop if the demand is already nonpositive.
+
+\paragraph{Two or three active corners.}
+Make a list for each directed step representative under
+signed maps, entering each active key in both senses with
+\emph{all} placements attaining that representative.
+Each item includes the two flanks and the tag. To generate
+the possible cycles join two consecutive steps of this list.
+Such a pair exists in every case under consideration. Keep
+one frame on the first step, and align the next at the
+shared record, retaining every stabilizer image there.
+The third step must close the cycle. Test its triangular
+window. Up to cyclic start, mirror and signed maps this
+gives \(466203\) triples.
+
+For each resulting triple recover the lists of full corner
+keys at its three directed steps by pulling back from their
+representatives. Index these steps cyclically. For each pair
+of choices at positions \(i,i-1\) the first position supplies
+\(\ell\) and the other its right flank \(b\), so the common
+contact has precisely the data in \eqref{eq:initial-join}.
+Reject a pair failing a triangular window on either side
+of that contact. Otherwise compute its two-active credit.
+A value may be shared between identical signed images and
+mirrors of the joint key including both tags, swapping the
+tags on reflection.
+
+For exactly two active corners use each such pair in turn.
+At positions \((u,v)\) and \((w,u)\), for example, the
+other two incident contacts are evaluated with the reflected
+and direct one-active tests respectively. The remaining
+corner supplies \(-Y'(v,w)\). For three active corners try
+one entry from each of the three lists simultaneously.
+Use the pair values for \((0,2),(1,0),(2,1)\), always with
+the same entry at each occurrence. This checks the entire
+joint choice without requiring independent realizability
+of extra triples in these lists.
+
+The resulting maxima for \eqref{eq:initial-demand}, including
+zero when a test is skipped at a nonpositive value, are
+\[
+\begin{array}{r|rr}
+ \text{active corners}&\text{tests}&\text{maximum}\\ \hline
+ 1&5759477 &45737095613\\
+ 2&29197492&45737095614\\
+ 3&50750059&45737095615
+\end{array}
+\]
+These are at most \(T=45737200000\).
+\end{proof}
+
+\subsection{Exact side fields and verification files}
+
+Two equivalent calculations of the short-face amounts occur
+in the supplement. For a pair of adjoining steps write
+\(a=(u,v)\), \(b'=(w,u)\), carrying their actual flanks and
+statuses. At a triangular face use \(C(a)=\alpha(a)\)
+of \eqref{eq:ledger-step} and \(D(a,b')=-2w_s\) for their
+common side. Then
+\begin{equation}\label{eq:initial-direct}
+       12r_F=6\left[2\left(T-\sum_a C(a)\right)
+                             +\sum_{a,b'} D(a,b')\right] .
+\end{equation}
+In particular a prescribed high completion can be costed
+by the same expressions as two adjacent low positions.
+In the code, \file{InitialLedger::corner} and \file{InitialLedger::edge}
+give \(C,D\). The latter uses precisely the left flank of
+\(a\) and right flank of \(b'\) in \eqref{eq:initial-join}.
+It takes \(-2W(J)\) plus \(\beta+2\pi(J)\) when both
+sides are triangular, and plus \(2(\beta+z(J^\circ))\)
+when the other is marked. The feasibility test in this
+calculation checks all triangular windows on either side.
+
+Every accepted triangular completion satisfies
+\(12r_F<2^{59}\), the sentinel used for missing completions.
+In fact all entries of the two lettered tables have absolute
+value at most \(5D_0\), also bounding the omitted \(P\)'s.
+The input check bounds the listed \(A\)'s in absolute value by
+\(2\cdot93804480000000<D_0\). The test of \(R_A\) and the
+half bounds give this same estimate for the missing \(A\)'s.
+Also \(\delta\le5D_0\) since each arm is at most \(J_0\).
+Thus \(|\alpha|\le11D_0\) on triangles. Each \(W\) is
+between zero and \(15D_0\). We have
+\(W(J)-\beta=P(K)+P(K')-W(J^\circ)\ge-25D_0\),
+so \(|w_s|\le30D_0\). This gives
+\(12r_F\le12(1+33+90)D_0<2^{59}\).
+These bounds use only the displayed table rules, so they
+also hold with extra admissible placements in the finite tests.
+
+The file \file{lib/ledger/ledger.rs} evaluates
+\eqref{eq:ledger-raw} on a whole contact. In its function
+\file{evaluate}, the variable \file{alpha} stores
+\(-\alpha\), and \file{dues} stores \(12\kappa\). For
+two triangular sides the values before distributing the
+two corner shares are
+\[
+ 12\big(P(K)+P(K')\big)
+   \ \pm\ 12\big(W(J)-W(J^\circ)-2\pi(J)\big).
+\]
+Halving gives \(12w_s\) on the respective sides. With a
+mark opposite a triangle, the marked side receives
+\(12(Z+z)\) and the triangle the remainder of
+\(12(P(K)+P(K'))\). At two marks the additional contact
+field is \(12r_e\). Each signed side field refers to its
+own occurrence, including both sides of a contact whose
+end records happen to coincide.
+
+The drivers \file{base.sh} and \file{ledger.sh} in
+\file{stages} run the following checks.
+\begin{enumerate}
+\item The program \file{search.rs} in
+\file{checks/register} enumerates the
+declarations of Appendix~\ref{sec:roster}.
+The \file{nested.rs} test extracts the strict sublists
+\(\mathcal R_{85}\) and \(\mathcal R_{140}\) for comparison.
+The program \file{checks/angular/correction.rs} reads
+the first of these sublists, \file{one/strict85}. It invokes
+\file{pairs.rs} and \file{marks.rs} from \file{lib/fees}. In \file{Terms::read} the arm comparison and
+missing triangular returns are checked before any provisional
+deductions for the owner enumeration. The lookup
+\file{base_step} restores these deductions on listed steps.
+Missing steps use the extra return entries only when stronger
+than the displayed half bounds. Thus the path estimates for
+enumerating owners do not change the face prices.
+\item In \file{correction.rs}, \file{Offers::outside}
+checks the guard and the one-active \(V\) bound.
+\file{Offers::inventory} reads every active declaration
+exactly once from the strict register and checks its \(S_0\).
+The procedures \file{quadrangles} and \file{triangles}
+include respectively the two-active contact test and
+\eqref{eq:initial-demand}. The reported counts and extrema
+appear in \file{checks/angular/replay.txt}.
+\item \file{wide.rs} in
+\file{checks/triangles} inserts exact
+comparisons into the contact and triangle enumeration.
+Its source is \file{check.rs} in
+\file{lib/triangles}.
+It compares the register of \(28997078\) low contact classes
+and the outputs of \file{ledger.rs} against
+\file{wide.edges}, \file{wide.sides}, \file{wide.grants},
+including the record at zero, the header of \file{wide.edges}
+and the positions excluded by the contact tests. Each integer
+is compared in little-endian order. Of the raw contacts
+\(19354374\) are retained. This identifies the initial
+amounts used in the later low-face computations.
+\end{enumerate}
+The additional mixed-face computations in that driver use
+\eqref{eq:initial-direct} and are treated in
+Appendix~\ref{sec:gains}.

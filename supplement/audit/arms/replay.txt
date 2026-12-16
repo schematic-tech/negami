@@ -1,0 +1,40 @@
+Physical low-low 28997078, marked low-high 39990767.
+raw triple 1200816 slot total 219384
+A Q L J Z F E [274078, 46541, 53240, 13228, 25572, 122978, 25580] signed 60838 joint 172901
+arm ceiling ties 4426
+T walks 3949220 returns 595214 ties 63922 open peak 93804480000000 extra 244227
+arm costs 53240 tags 13228 pairs 46209 owe 28448 fees 1655
+Q exact two-step paths 9107993
+Q actual paths [295857271, 10365939, 1266044, 31489, 19] extra 19340
+endpoint restore 4862 affected fees 4813
+normalized angular states 180830
+input owners lines 16285
+input angles lines 901144
+input marks lines 9853
+input roles lines 47680
+input skew lines 766572
+input extra lines 674
+Oriented arms 13811017, endpoint records 103055.
+Eligible low-high 34511406.
+Retained literal high pairs 1137054, charted positions 7356512.
+raw triple 1200816 slot total 219384
+A Q L J Z F E [274078, 46541, 53240, 13228, 25572, 122978, 25580] signed 60838 joint 172901
+arm ceiling ties 4426
+T walks 3949220 returns 595214 ties 63922 open peak 93804480000000 extra 244227
+arm costs 53240 tags 13228 pairs 46209 owe 28448 fees 1655
+Q exact two-step paths 9107993
+Q actual paths [295857271, 10365939, 1266044, 31489, 19] extra 19340
+endpoint restore 4862 affected fees 4813
+normalized angular states 180830
+input owners lines 16285
+input angles lines 901144
+input marks lines 9853
+input roles lines 47680
+input skew lines 766572
+input extra lines 674
+Additional active 231, active marked signatures 223, exterior keys 63692, windows 427747.
+Centers 33198, total pairs 1444721040.
+All selected 10055267, other raw pairs 1434665773.
+H positive 238301536, actual completions 25552096, pairs with matches 1003735.
+E positive 136566325, invalid windows 136555248, compatible 11077, passed 11077.
+PASS

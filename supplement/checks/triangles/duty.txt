@@ -1,0 +1,5 @@
+defaults [18199303, 7499259] marked fee 11558373
+fixed triangular 13224 targeted lower bounds [missing,below,equal,above] [0, 21350, 0, 0]
+non-selected specified H singles [39223, 39224, 39225, 39226, 78861, 78862, 124061, 124062]
+nonzero base, 710, 740, 210, 300 ranges [7416, 99, 285, 12979, 28680]
+PASS

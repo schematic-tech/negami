@@ -1,0 +1,88 @@
+\section{Negami's planar cover conjecture}\label{sec:intro}
+
+A cover of a connected simple graph \(G\) is a simple graph \(P\) with a
+surjection \(p:V(P)\to V(G)\) that maps the neighbourhood of
+each vertex bijectively onto the neighbourhood of its image.
+We consider finite graphs. We use the term \emph{planar cover}
+when \(P\) has an embedding in the sphere. The common number of
+preimages of a vertex is the \emph{fold}.
+
+\begin{theorem}[Negami's conjecture]\label{thm:main}
+A connected graph has a finite planar cover if and only if it
+embeds in the projective plane.
+\end{theorem}
+
+If a graph embeds in the projective plane, its inverse image
+under the antipodal quotient of the sphere is a two-fold planar
+cover. If a connected cover is required, any connected component
+of that inverse image suffices. Throughout the paper a component
+of a cover of a connected graph still covers that graph, by path
+lifting. The same statement of the theorem applies with loops and
+parallel edges under the usual local bijection on edge ends.
+Indeed one can subdivide every edge into a path of length three,
+doing the same upstairs. This gives a cover of a simple graph,
+and any embedding of the subdivided graph gives one of the
+original graph by suppressing the subdivision vertices.
+
+For the difficult implication we use the published reduction of
+Archdeacon, Fellows, Negami and Hlin\v en\'y, as stated in
+Hlin\v en\'y and Thomas~\cite[Lemma~1.2, Theorem~1.3,
+Corollary~1.5, Theorem~1.6 and the paragraph following it]{HT}.
+It suffices to prove the following theorem.
+
+\begin{theorem}\label{thm:apex}
+The complete four-partite graph \(\base\) has no finite
+planar cover.
+\end{theorem}
+
+By the cited results a connected graph which does not embed
+in the projective plane contains one of the 32 connected
+excluded minors for that surface. A finite planar cover gives
+one for every minor. Of these 32 obstructions, 26 are already
+known to have no finite planar cover. Each of the remaining
+five besides \(\base\) can be transformed to \(\base\) by
+operations replacing a three-edge star by a triangle on its
+neighbours. These
+operations preserve existence of a finite planar cover in
+the required direction. Thus a planar cover of any connected
+non-projective graph would give one of \(\base\).
+
+\subsection{Scope and background}
+
+The regular-cover result of Negami~\cite{Negami} and the
+parity theorem of Archdeacon and Richter~\cite{AR} are examples
+of restrictions which do not give an upper bound on the fold.
+Annor, Nikolayevsky and Payne~\cite{ANP1,ANP2} exclude folds
+below fourteen for \(\base\), prove a connectivity theorem for
+a minimum cover and rule out specified structures. Their
+use of wheel contractions and discharging in~\cite[Section~4]{ANP2}
+is particularly relevant. Klav\'ik and Klav\'ikov\'a~\cite{KK}
+have exhibited semicovers satisfying conditions proposed in
+\cite{ANP1}. Such a semicover allows missing neighbours on
+the boundary. Here we need full matchings. A preprint of
+Correia~\cite{Correia} reports a stronger lower bound of thirty.
+We do not need that assertion. Contraction of the stars of the
+singleton part, and the bounds of five and four on strip length
+and minimum degree respectively, also occur in a research note
+of Davis~\cite{Davis}. We supply the geometric arguments here.
+
+Our proof of Theorem~\ref{thm:apex} applies to any chosen plane
+drawing of a component. It uses neither an extremal choice of cover
+nor a covering transformation group. In particular, two vertices
+over the same label may have completely different rotations. We
+work with finitely many possible neighbourhoods in a map obtained
+from the drawing. Their number is independent of the number of
+sheets. Assigning prices to these neighbourhoods will give two
+incompatible bounds on a sum over the map.
+
+\paragraph{Nature of the proof.}
+The proof is computer-assisted. The finite comparisons are
+part of the proof. The supplement contains the integer tables,
+programs and commands for performing them.
+Section~\ref{sec:strategy} outlines their roles after the geometric
+construction. Proposition~\ref{prop:criterion-test} gives the
+summation argument, and Section~\ref{sec:assembly} collects its
+hypotheses. Appendix~\ref{sec:replay} indexes the computational
+steps. The choices of the tables can be checked without assuming
+an algorithm for finding them is sound or that an optimization
+problem was solved to optimality.

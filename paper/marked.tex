@@ -1,0 +1,325 @@
+\section{Marked walks and the high payment at a quadrangle}
+\label{sec:marked}
+
+A marked walk can have arbitrarily many turns. A finite computation
+on paths of listed steps suffices to bound its cost at every length.
+For a quadrangle we also need an estimate that retains the individual
+amounts at three consecutive low turns. There the common frame of
+the four steps matters.
+
+\subsection{Prices on a marked walk}
+
+Use the prices of Appendix~\ref{sec:initial}. By
+Lemma~\ref{lem:contact-records} each pair of successive steps
+has the form \((w,u)\) followed by \((u,v)\) in a common
+frame. Write \(\Phi_0\) for the sum of the first table's
+\(B\) over the steps and \(Z(u,v,w)\) over their joins,
+including the join across the starting point.
+For \(\Phi\), add to \(\Phi_0\)
+\begin{itemize}
+\item \(N(u,v)\) at an active step and \(-t-h_0(u,v)\) at a cold
+step,
+\item \(z(J)\) at a join with both steps active.
+\end{itemize}
+Here activity refers to the D4 designation of the owner at that
+turn, independent of the division into low, high and exterior
+owners. The terms \(V,d_0,L_0\) have already been assigned at
+the ends of the contact in \eqref{eq:ledger-ends}. Thus
+\(\Phi\) is exactly the amount subtracted from the face allowance
+in \eqref{eq:ledger-face}.
+
+\begin{lemma}\label{lem:marked-slack}
+For any face \(F\) of length \(k\ge4\), the prices satisfy
+\[
+\begin{array}{c|cc}
+ & \Phi_0 & \Phi\\ \hline
+ k=4    & \le 0 & \le Q\\
+ k\ge5  & \le C_k & \le C_k+(t+b_0)k .
+\end{array}
+\]
+In particular \(r_F\ge0\) at every marked face.
+\end{lemma}
+
+\begin{proof}
+We use \file{check.rs} in the directory specified at the
+end of this appendix. All paths are relative to
+\file{supplement/}. The verifier reads the first table's \(\mathtt Q,\mathtt
+Z\) entries and forms all literal images under the 48 signed maps
+and the reflections of Table~\ref{tab:initial-first}. It checks
+agreement on duplicates and that \(Z\) vanishes unless both
+incident steps are listed. This gives \(4\,459\,008\) different
+listed steps and \(2\,454\,672\) listed joins in a common labelled
+frame. All listed steps pass the marked window test. Every walk
+in this proof permits repetitions.
+
+\paragraph{Gaps and runs.}
+Call an unlisted step a gap. In \eqref{eq:initial-B} abbreviate
+\(p_j^B\) to \(p_j\). The maximum of \(p_1\) over its starting
+records is \(149688000000000\), and that of \(p_2\) is
+\(292646067436800\). For a gap \((a,b)\), the \(p_1\) sum in
+the default pays half the positive part of the preceding step
+and half that of the following step, whenever those steps are
+listed. The \(Ra\) argument works by reversing the preceding
+step. No \(Z\) crosses a gap.
+
+For successive listed steps give their join the doubled weight
+\begin{equation}\label{eq:marked-weight}
+       c(w,u,v)=B(w,u)+B(u,v)+2Z(u,v,w).
+\end{equation}
+On a cycle of listed steps, summing these weights gives
+\(2\Phi_0\). On a run between gaps the sum omits one copy of
+the first and last \(B\) from the doubled cost. The gaps
+pay both missing copies, including for a one-step run.
+Thus in the presence of gaps, \(2\Phi_0\) is at most the sum
+of the weights of the interior joins of all the runs.
+
+\paragraph{Quadrangles in the first table.}
+For three successive listed steps fix the middle one up to
+signed maps and reflected reversal. Try every literal predecessor
+and successor independently at its two ends. This enumerates
+\(295\,857\,271\) paths. Close with the step from the last
+record to the first. If listed, count all four \(B\)'s and
+all four \(Z\)'s. The \(1\,170\,724\) such tests have maximum
+zero. If the closing step is unlisted it pays for the other
+three steps and their two joins by the \(R_B\) term of
+\eqref{eq:initial-B}. To implement this term we retain, on
+passing the marked test at the closing step, the greatest
+cost above the three half bounds for its key. There are
+\(19\,340\) such keys up to signed maps and reflection.
+
+With two consecutive listed steps and two gaps, each gap
+pays half the positive part of that listed run by its
+corresponding \(p_2\) bound. In the remaining patterns of
+gaps there are no interior joins in runs. This proves
+\(\Phi_0\le0\) for quadrangles.
+
+\paragraph{Pentagons and longer walks.}
+Build a directed graph on the \(92\,896\) listed step classes
+under signed maps alone. For each representative \((w,u)\)
+take every literal successor \((u,v)\) as an arc to its step
+class, with weight \(c(w,u,v)\). This gives \(9\,107\,993\)
+arcs. Any actual sequence can be put in the chosen frame at
+each join, so it gives a path with its exact join weights.
+Allowing independent choices of frame between joins can only increase
+the maximum. The verifier computes \(p_2\) from the same arcs
+by adding both step prices and one copy of the join price.
+
+The maxima of the sums of arc weights over paths of at most
+one, two and three arcs are respectively
+\[
+       292646067436800,\quad
+       528053602044823,\quad
+       777267296422534 .
+\]
+These are three passes of maximization over outgoing arcs,
+starting with zero and allowing a stop at each pass.
+For a pentagon with a gap there is at most one run with
+an interior join, since two such runs would require four
+listed steps and two gaps. It has at most three joins.
+Thus \(\Phi_0\le777267296422534/2<C_5\).
+
+In a listed pentagon either every doubled weight is less
+than \(3D_0/4\), giving \(\Phi_0<15D_0/8<C_5\), or we can
+start at a join of at least that weight. Fix the second
+step there up to signed maps alone. Take all possible
+first steps, extend forward one step, and close by two
+listed steps in this same frame. The scan gives \(2682\)
+initial pairs, \(337\,422\) extensions and \(57\,557\)
+closures. The sum of all five step and all five join
+prices has maximum \(389897680506708=C_5\).
+
+For the length-independent bound put \(M=9D_0/8\).
+The verifier constructs a potential on the directed graph
+by starting at zero and applying the synchronous update
+\[
+   p(i)\ \gets\ \max\bigl(\{p(i)\}\cup
+            \{c_{ij}-M+p(j): i\longrightarrow j\}\bigr)
+\]
+thirteen times, reading \(c_{ij}\) on each arc.
+The maximum is \(201082270292596\). The verifier checks
+the following inequalities at every vertex and arc.
+\[
+           0\le p(i)\le 2M,\qquad
+           c_{ij}\le M+p(i)-p(j).
+\]
+On a listed cycle the potential telescopes. If there are
+\(f\) listed steps in \(g\) nonempty runs separated by gaps,
+the \(f-g\) interior joins have total weight at most
+\((f-g)M+2gM\le kM\), since there are at least \(g\)
+gaps. This includes the all-gap case. Thus at \(k\ge6\)
+we have \(\Phi_0\le kM/2=C_k\).
+
+\paragraph{Adding the D4 terms.}
+Read the marked steps in the \(176\,942\) active declarations
+of Appendix~\ref{sec:initial}. They form \(15\,961\) classes up
+to signed maps and reflection. Expand both senses to obtain
+\(1\,529\,088\) literal steps. The \(4988\) entries for \(N\)
+are on this list and the other active prices \(N\) are zero.
+The \(47\,680\) entries for \(z\) are joins of such steps.
+Their expansion gives \(4\,573\,392\) literal keys.
+The maxima of \(N,z\) are \(t,b_0\), respectively. The
+\(663\) entries of \(h_0\) are nonnegative. This gives the
+claimed bound at every \(k\ge5\). If a quadrangle has no
+two consecutive active corners, there are at least as many
+cold corners as active ones and no \(z\) is added. Its
+total is at most zero.
+
+Suppose just two successive steps \((w,u),(u,v)\) are active.
+Fix the first up to signed maps, keep every literal successor
+in the active list and use the upper bound
+\[
+             N(w,u)+N(u,v)+z(J)-2t
+\]
+on the increment. This gives \(941\,926\) pairs, of which
+only \(2045\) have positive increment. In these cases
+we bound \(\Phi_0\) more precisely. If neither remaining
+step is listed in the first table, use
+\[
+ B(w,u)+B(u,v)+Z(u,v,w)
+ -\left\lceil p_2(Rv)/2\right\rceil
+ -\left\lceil p_2(w)/2\right\rceil .
+\]
+Indeed the gaps \((v,a),(a,w)\) pay these amounts for every
+\(a\). Otherwise enumerate \(a\) from both the listed
+successors of \(v\) and the listed predecessors of \(w\).
+Require both hidden steps to pass the marked tests and
+evaluate the full \(\Phi_0\), using the actual default
+at any missing step. Take the maximum of the bounds and
+intersect with \(\Phi_0\le0\).
+
+For three successive active steps anchor the middle one as
+in the first quadrangle test. Use its literal predecessors
+and successors on the active list. The remaining step is
+fixed. Check its marked test and use the full \(\Phi\),
+once with this step cold, including its \(h_0\), and also
+with it active if on the active list. In \(12\,954\,342\)
+paths the respective numbers of tests are \(820\,227\)
+and \(82\,074\). The upper bounds obtained for two successive,
+three, and four active corners are
+\[
+            87040978967,\qquad 87040978968,\qquad 87040978968 .
+\]
+Each is below \(Q=87041200000\), completing the proof.
+\end{proof}
+
+\subsection{Low turns and a high fourth corner}
+
+We now use the low and high lists of Lemma~\ref{lem:roster-lists}
+and the prices \(X_i,p_D\) of the main argument. These
+comparisons are in parts per billion. For a marked run \(R\),
+\(X_R\) sums the default \(X_i\)'s and the signed \(p_D\)
+on its internal contacts. There is no triangular override
+at a mark. Write \(h'\) for the individual high payment
+before any conditional changes.
+
+\begin{lemma}\label{lem:marked-high}
+At a marked high turn \(h'\ge9100000\). At a marked low
+turn \(X_i\le7499259\). For two consecutive marked low
+turns on the same face with signed common fee \(p_D^{\rm side}\),
+\[
+     X_i+p_D^{\rm side}\le14499714,\qquad
+     X_i+X_j+p_D^{\rm side}\le18199429 .
+\]
+At a quadrangle with three consecutive lows and one high,
+the high payment satisfies
+\begin{equation}\label{eq:marked-W}
+        h'\ \ge\ Q_0+X_R-\frac{12r_F}{U},\qquad Q_0=547.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The verifier in \file{mixed.rs} of the same directory reads
+the two lists with their native slots and D4 designations.
+For each of the \(241\,968\) high marks it compares both
+donor tables. They agree entry by entry at marks and the
+minimum is \(9100000\). On the \(37\,489\) low marks the
+maximum \(X_i\) is \(7499259\).
+
+To obtain the other bounds, fix a central low turn in
+its own frame. At each of its two contacts try all
+96 inverse images of its exchanged record and every low
+slot matching each image. When the other side is
+triangular apply the three window tests of
+Lemma~\ref{lem:contact-records} on that side. A turn
+after a contact is paired to the turn before the matched
+slot in a direct chart, and after it in a reflected chart.
+Use the opposite choices for a turn before a contact.
+This gives \(13\,811\,017\) admissible directed continuations
+at marked sides. The fee has positive sign after the first
+slot in the normalized key and negative sign before it.
+Interchanging the ends reverses the sign at an after-side
+exactly in a direct chart. The scan verifies the two
+displayed upper bounds for a low pair.
+
+Write the steps around the face as
+\[
+                 (w,u),\quad(u,v),\quad(v,s),\quad(s,w),
+\]
+where \((u,v)\) is the central low step. Project its
+possible neighbours on the left to the record \(w\)
+and on the right to \(s\), retaining the D4 bit of
+each. For each key keep the largest neighbouring
+\(X_i+p_D^{\rm side}\). At the high step \((s,w)\)
+retain the least \(h'\) separately for each bit.
+Expand high steps under all signed maps and reflected
+reversal. The projection is valid because these four
+records and four bits determine the exact \(\Phi\)
+and hence \(r_F=Q-\Phi\), including any junction of
+two active steps. Constraints on unstored data can
+only remove choices.
+
+Of \(1\,444\,721\,040\) pairs of low extensions the
+projection leaves \(87\,963\,888\) pairs of keys.
+There are \(3\,039\,909\) high continuations. The
+maximum of \(U(X_R-h')-12r_F\) is \(-5318936736\),
+below \(-547U=-1310069376\). This proves
+\eqref{eq:marked-W}. In particular, since the cap
+and \(X_R\) are integral, the high cap covers
+\(Q_0+X_R-\lfloor12r_F/U\rfloor\), and also
+\(Q_0+X_R-\lfloor b(F)\rfloor\).
+\end{proof}
+
+At an adjacent low pair with two high
+turns, \(18199429+547\le2\cdot9100000\). Thus each high
+cap covers half the sum \(Q_0+X_R\) when this is positive.
+At two isolated low neighbours of a high turn the two
+rounded-up halves of their positive defaults and \(Q_0\)
+also fit under \(9100000\). These are local cap bounds.
+The simultaneous use of payments around a high owner is
+addressed in Section~\ref{sec:donors}.
+
+\begin{lemma}\label{lem:marked-long}
+At every face of length \(k\ge5\) one has
+\(X(F)\le19057632k\).
+\end{lemma}
+\begin{proof}
+The largest absolute \(p_D\) among all low-low contacts
+with a marked side is \(11558373\), by direct scan of
+the normalized table with zero on absent keys.
+There are at most \(k\) such sides and at most \(k\)
+low turns. Use \(7499259+11558373=19057632\).
+There is also a stronger bound. Orient the walk and assign
+each low-low side to its preceding low occurrence. Each low
+turn thereby receives at most one fee. By
+Lemma~\ref{lem:marked-high}, its contribution together with
+the fee, if any, is at most \(14499714\). This gives
+\(X(F)\le14499714k\) even for a walk with repeated owners.
+\end{proof}
+
+\paragraph{Verification files.}
+The inputs to \file{checks/marked}
+are the physical projections of Section~\ref{sec:domain},
+the activation list and the two price tables of
+Appendix~\ref{sec:initial}, the low and high lists of
+Appendix~\ref{sec:roster}, and the native prices in
+\file{certificate/defaults} with the second
+\file{donor.txt} from \file{certificate/boundary}.
+The script \file{replay.sh} specifies the files and compiles
+the integer verifier. Its comparison with \file{complete.txt}
+also checks the marked entries of the ledger implementation
+used by the later programs. In particular it compares all
+listed step prices after restoration, all exceptional
+missing-step prices, the endpoint maxima at \(192\,744\)
+literal records and the D4 marked tables. The subsequent
+four-low comparison in the script is redundant for the
+lemmas here.

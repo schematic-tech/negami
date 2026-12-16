@@ -1,0 +1,32 @@
+denominator 28800000 concrete H 84069 E 56732
+targets P 21350 W 145980 I 315 signed transfers 170
+high positions 3463089, changes 3221121, tests 542030 opposite high classes 47161
+raw paired contacts 230922404
+raw triple 1200816 slot total 219384
+A Q L J Z F E [274078, 46541, 53240, 13228, 25572, 122978, 25580] signed 60838 joint 172901
+arm ceiling ties 4426
+T walks 3949220 returns 595214 ties 63922 open peak 93804480000000 extra 244227
+arm costs 53240 tags 13228 pairs 46209 owe 28448 fees 1655
+Q exact two-step paths 9107993
+Q actual paths [295857271, 10365939, 1266044, 31489, 19] extra 19340
+endpoint restore 4862 affected fees 4813
+normalized angular states 180830
+input owners lines 16285
+input angles lines 901144
+input marks lines 9853
+input roles lines 47680
+input skew lines 766572
+input extra lines 674
+physical 155341586, supplied 1613732, labeled 13603, overrides 123112
+low catalogue 28997078 signed triangle keys 82813
+high doubled slot maximum (2184409810428000, 7614) cap 1843200230400000
+exterior directed tests 63577223
+exterior pass 1 raised 9839
+exterior pass 2 raised 45
+exterior pass 3 raised 1
+exterior pass 4 raised 0
+exterior maxima [(2014214400000000, 654903), (2014214400000000, 654733), (2014214400000000, 654867)] bound 2014214400000000
+QQ occurrences 2662
+542030 tests 0 negative 1 near high maxwidth 171
+worst [(34077196800000, 32485, 3), (69190848000000, 12252, 1), (107930534400000, 6025, 2), (135142041600000, 10204, 12), (161583436800000, 59422, 15), (226226419200000, 270515, 7), (264869568000000, 8839, 1), (318359808000000, 26740, 1), (581442854400000, 279614, 11), (581442854400000, 279615, 11), (4360375873889280, 13978, 15), (9134622007050240, 45101, 1)] ppb 0.494042608626
+PASS

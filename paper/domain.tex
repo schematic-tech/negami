@@ -1,0 +1,390 @@
+\section{The contact map}\label{sec:domain}
+
+Suppose there is a nonempty finite planar cover of \(\base\).
+Take a connected component and fix an embedding on the oriented
+sphere. Each base edge lifts to a matching covering the two
+fibres, by local bijectivity. This holds within the component,
+so all its fibres have a common positive size \(n\). The covering
+graph is simple. We use this particular drawing throughout.
+
+Call the singleton label the \emph{apex}. Number the rim labels
+from \(0\) to \(5\), with opposite pairs \(01,23,45\). Write
+\(\widehat x\) for the opposite of \(x\). Each vertex of apex
+label, together with its six neighbours, is an \emph{owner}.
+These stars partition the vertices. The six neighbours are the
+\emph{leaves} of the owner, one of each rim label. A rim edge
+is \emph{internal} if its ends belong to one owner and a
+\emph{crossing} otherwise. The latter term always describes
+the ends of an edge in the given plane drawing.
+
+Contract the stars, erase the loops from internal edges, and
+replace each maximal strip of successive parallel edges bounding
+empty digons by one edge. Include single edges as strips of
+size one. The resulting edges are called \emph{contacts}. Keep
+different strips between the same owners separate. A slot at
+an owner is a position in the cyclic order of its contacts.
+
+\begin{lemma}\label{lem:contact-map}
+The contact map is connected and loopless, with \(n\) vertices.
+Every facial walk has length at least three. Each strip has at
+most five crossings and each owner has between four and
+twenty-four slots.
+\end{lemma}
+
+\begin{proof}
+Every triangle in the cover has an empty side. Indeed, the
+three labels on it are distinct. In either open disk cut off
+by the triangle the counts of these labels agree, since their
+mutual matchings already match the boundary vertices to one
+another. The other four labels induce a connected graph in
+the base, so their counts in this disk also agree. For each
+base edge joining the two sets of labels, the second count
+less the first is one or zero according as the corresponding
+edge at the boundary vertex goes into this disk or not.
+Thus all edges leaving the triangle go to the same side.
+The other side is empty by connectivity.
+
+An internal edge closes a triangle with the apex. Its leaves
+are consecutive around the apex, and at each leaf the edge is
+immediately beside the spoke. Thus the crossings of a leaf
+\(x\) form one interval of width two, three or four. Their
+targets are exactly the four rim neighbours of \(x\) less its
+internal neighbours, each used once. After contraction and
+loop deletion the rotation is the concatenation of the six
+intervals in apex order. Its length lies between 12 and 24.
+
+Read an edge in a strip as \(xy\), the local and remote leaf
+labels. At the other end of the strip the order reverses and
+the coordinates exchange. The same pair cannot occur twice.
+Neither coordinate can change on two successive transitions,
+since the intervening leaf has width at least two. Hence in
+any strip of length at least three the changes are single
+and alternate. A change in both coordinates would preclude
+even one adjacent transition.
+
+We claim that no strip contains two whole successive intervals
+of width two. Otherwise four consecutive local labels are
+\(x,x,y,y\), so the corresponding remote labels are
+\(a,b,b,c\). Both \(x\) and \(y\) have both their internal
+edges, including the edge between them. The remote leaf \(b\)
+also has width two, with internal neighbours \(a,c\). Thus \(b\)
+is in the third part and \(\{a,c\}=\{\widehat x,\widehat y\}\).
+The crossing \(xa\) forces \(a=\widehat y\), leaving
+\(c=\widehat x\). The other internal neighbour of \(x\) must be
+\(\widehat b\), and so must the other internal neighbour of
+\(y\). These are different places in the same six-leaf order,
+a contradiction.
+
+Six consecutive crossings would have run lengths \(1,2,2,1\)
+in one coordinate, contradicting the claim on its two middle
+runs. This also excludes a cycle of digons, which would occupy
+the entire rotations at its two ends. Before merging there is
+no monogon, and a digon uses distinct edges since the minimum
+degree is at least 12. Deleting a parallel edge across a digon
+removes that digon and replaces the deleted occurrence in the
+adjoining walk by the other edge without changing its length.
+This proves the assertions about faces and strips.
+
+The only degree still to exclude is three. Three strips would
+have total width 12 or 14, since each internal edge removes
+two crossings from the initial count 24. At 12 all six leaves
+have width two. At most three intervals are split by the strip
+cuts, and each strip contains at most one whole interval.
+Hence all three cuts split distinct intervals and each strip
+contains one whole interval. The three lengths are four.
+Every consecutive pair of leaves therefore has a common
+remote target at its interval boundary. Some pair of opposite
+labels is three places apart. Otherwise all three pairs would
+be two apart, pairing the three odd places among themselves.
+In the resulting order segment \(a,x,y,\widehat a\), the
+common target between \(x,y\) must be \(a\) or \(\widehat a\).
+Both choices are excluded by the adjacent internal edges.
+
+At 14 write the order as \(p,a,b,c,d,q\), with \(qp\) the
+only consecutive pair lacking an internal edge. The widths
+are \(3,2,2,2,2,3\), and the strips have lengths \(5,5,4\).
+Each five has local runs \(2,2,1\) or \(1,2,2\). Its middle
+run is a whole interval, so its doubled end belongs to a
+width-three leaf by the claim. The two fives must use different
+such leaves. Since the middle run has width two, the only
+possibilities in the displayed order are \(p,p,a,a,b\)
+and \(c,d,d,q,q\). The remaining four positions lie in two
+separate gaps, one at \(b,c\) and one at \(q,p\).
+\end{proof}
+
+A corner is a turn from a slot to its successor. Mark the
+corners on faces of length at least four. Write \(d\) for
+degree and \(m\) for the number of marks at an owner.
+We count all occurrences on a walk, including any
+repeated vertex or edge. Each contact
+has two sides even when both belong to one face.
+
+\subsection{Contact words and physical windows}
+
+The \emph{word} at a slot is its ordered list of crossing
+pairs in a common clockwise reading. Write \(T^*\) for the
+reverse list with the two entries of each pair exchanged, and
+\(\overline T\) for the reverse list without exchange.
+The opposite slot reads \(T^*\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line cap=round, font=\small,
+    apex/.style={circle,fill=articleblue,text=white,
+      inner sep=1pt,minimum size=14pt},
+    leaf/.style={circle,draw,fill=white,inner sep=1pt,minimum size=13pt},
+    rim/.style={very thick,urlgreen},
+    spoke/.style={thick,articleblue}]
+\node[apex] (a) at (-2.7,0) {\(\ast\)};
+\node[apex] (b) at (2.7,0) {\(\ast\)};
+\node[leaf] (p) at (-1,.72) {\(0\)};
+\node[leaf] (q) at (-1,-.72) {\(3\)};
+\node[leaf] (r) at (1,.72) {\(2\)};
+\node[leaf] (s) at (1,-.72) {\(4\)};
+\draw[spoke] (p)--(a)--(q) (r)--(b)--(s);
+\draw[rim] (p)--(r) (p)--(s) (q)--(s);
+\foreach \v/\x in {a/-1,b/1}{
+  \foreach \t in {-1,-.4,.4,1}{
+      \draw[spoke,densely dotted] (\v)--++(.85*\x,\t);
+  }
+}
+\draw[->,articleblue,thick] (-1.6,.59) arc
+     [start angle=28,end angle=-28,radius=1.26];
+\draw[->,articleblue,thick] (1.6,-.59) arc
+     [start angle=208,end angle=152,radius=1.26];
+\draw[-{Stealth},thick] (3.82,0)--(4.8,0);
+\node[apex] (aa) at (5.45,0) {\(u\)};
+\node[apex] (bb) at (8.55,0) {\(v\)};
+\draw[rim] (aa)--(bb);
+\node[above] at (7,.12) {\(T=(02,04,34)\)};
+\node[below] at (7,-.12) {\(T^*=(43,40,20)\)};
+\end{tikzpicture}
+\caption{Three rim edges in one strip. Only the relevant
+spokes and crossings are shown. In a clockwise reading the
+order at \(u\) runs downwards on the page, and that at \(v\)
+runs upwards. Each two-digit entry is an ordered pair of
+leaf labels.}
+\label{fig:domain-word}
+\end{figure}
+
+Construct the dictionary as follows.
+\begin{enumerate}
+\item Take one to five distinct ordered pairs of adjacent rim
+labels. Forbid two successive changes of the same coordinate.
+In either coordinate compress each run to a single label and
+require distinct labels in the resulting list.
+\item If this list is \(x,y,z\), require the middle run to
+have length two. The two entries of the other coordinate
+on that run, together with \(x,z\), must be exactly
+the four rim neighbours of \(y\). Record \(xy,yz\) as
+forced internal edges on this side.
+\end{enumerate}
+These tests can be applied while extending a word one
+pair at a time. A violation persists under extension.
+In particular, by the time three leaves occur, the
+middle run has already ended.
+
+Call the six-leaf cyclic order together with the subset of
+consecutive pairs joined internally a \emph{scaffold}. Allow
+every such subset consisting of adjacent rim labels. The
+target set of a leaf is its set of allowed crossing targets
+in the proof of Lemma~\ref{lem:contact-map}. Form a directed
+graph for each scaffold. Its nodes are pairs \((x,A)\)
+where \(A\) is a nonempty subset of the target set at \(x\).
+To read a word, require its forced internal edges on the local
+side to be present. At each letter require the current leaf
+and an available target in \(A\), then delete that target.
+On emptying \(A\), advance to the next leaf with its full
+target set. Each successful word gives one step of the graph.
+
+Write \(\operatorname{Fit}_3\) for the ordered triples on
+three-step paths. For \(\operatorname{Fit}_4\) use four-step
+paths with the additional requirement that the four words
+together have no repeated ordered pair. Use the union over
+the scaffolds in each case. The \emph{raw arcs} are
+\(a\to b^*\) from consecutive words \(a,b\).
+
+\begin{lemma}\label{lem:contact-words}
+Every actual owner gives a closed walk in its scaffold graph
+advancing once around the crossing positions. Each consecutive
+triple and quadruple passes its respective test, also across
+the cyclic cut.
+\end{lemma}
+
+\begin{proof}
+The strip bound and alternation prove the dictionary rules.
+In at most five crossings a coordinate visits at most three
+leaves and cannot return to one after leaving it. Between
+two changes the middle run exhausts its leaf, forcing the
+two internal edges. If two leaves joined internally see the
+same remote leaf in one word, these crossings must be
+consecutive, since a repeated remote label in a word occurs
+twice in one run. Such a claim on the internal edge uses its
+unique interval boundary. It cannot be made by two disjoint
+words. No restriction on the identity of remote owners at
+different slots is needed.
+
+The actual remaining target set gives the node at every word
+start, including a start inside a leaf interval. The set at a
+cut agrees on returning to it. Four consecutive slots are
+distinct by the degree bound, and the leaf of a given label
+uses each target just once, proving the additional test.
+\end{proof}
+
+\subsection{The record at a slot}
+
+Use cyclic indices at each owner. Write \(T_i\) for its
+word at slot \(i\). For the corner after \(i\), write \(Y_i\)
+for a blank at a mark. Otherwise the face is a triangle.
+Take \(Y_i\) to be the word along the third contact from the
+neighbour at \(i\) to the neighbour at \(i+1\). The alternating
+list of \(T_i,Y_i\) is the \emph{declaration}. All word
+operations fix the blank. Define the six-field record
+\[
+ e_i=(T_{i-1},T_i,T_{i+1},Y_i,T_i^*,Y_{i-1}^*)
+\]
+with the first field blanked if \(Y_{i-1}\) is blank and
+the third if \(Y_i\) is blank. Write \(X\) for exchange of
+the two triples, \(I\) for reversal of each triple with a bar
+on each word, and \(R=XI\). Index fields from zero.
+
+\begin{lemma}\label{lem:contact-records}
+In a common frame the record opposite \(e_i\) is \(Xe_i\).
+The steps \(u=Xe_i\) to \(v=e_{i+1}\) concatenate around each
+face. At a triangular turn the words
+\[
+          u[3],\quad u[4],\quad u[5],\quad v[2]
+\]
+pass \(\operatorname{Fit}_4\) when complete, and the remaining
+triple passes \(\operatorname{Fit}_3\) if exactly one outer
+field is blank. With both outer fields blank no triple
+test is made. At a mark the middle words \(u[4],v[1]\) are consecutive
+and either available extension by \(u[3]\) or \(v[2]\) passes
+\(\operatorname{Fit}_3\).
+\end{lemma}
+
+\begin{proof}
+A triangular facial walk has three different owners since
+there are no loops. The three turns there are
+\[
+ (T_i,T_{i+1}),\qquad (Y_i,T_i^*),\qquad
+ (T_{i+1}^*,Y_i^*).
+\]
+Thus \(T_i,T_{i+1}^*,Y_i\) close by three raw arcs.
+When both adjacent faces are triangular the opposite owner
+displays the consecutive triple \(Y_i,T_i^*,Y_{i-1}^*\).
+On a marked side the corresponding fields at both ends
+are blank. This proves exchange and hence concatenation.
+The stated windows are the indicated portions of
+\(T_{i-1},T_i,T_{i+1},T_{i+2}\).
+\end{proof}
+
+In particular the geometry tests for declarations may try a
+blank or any third word closing the two known raw states, and
+require every full opposite triple to pass \(\operatorname{Fit}_3\).
+In testing a contact one may check the lemma at all three
+corners of each adjacent triangle. All observations at the
+same position use the same actual records. For example if
+the two ends have records and flanks \((e,l,r)\) and
+\((Xe,a,b)\), the two face triples in order current, next,
+previous are \((Xe,r,Xa)\) and \((e,b,Xl)\).
+
+\paragraph{Changes of frame.}
+A chart is a permutation preserving the three opposite pairs,
+with optional reflection. Its sign \(\sigma(g)\) is \(+1\)
+for a direct chart \(g\) and \(-1\) for a reflected one.
+Reflection reverses the slot order
+and bars each word. The third word after the image of
+slot \(i\) is \(\overline{Y_{i-1}^*}\), since the third
+contact has changed direction. Thus reflection acts on
+records by \(I\), and on a face step by
+\((u,v)\mapsto(Rv,Ru)\).
+
+Fix one representative and starting slot per owner, carrying
+all fields together. If \(C_v\) takes the chosen frame at \(v\)
+to the common one, the relative chart from \(w\) to \(v\)
+is \(C_v^{-1}C_w\). In particular chart products telescope
+around a face. The side after a contact at one end is before
+it at the other for a direct relative chart, and after it
+for a reflected one. At a triangle after \(i\) let the opposite
+slots at \(i,i+1\) be \(j,k\), with charts \(g,h\) into the
+central frame. The third contact uses the predecessor of \(j\)
+for direct \(g\) and its successor otherwise, and the successor
+of \(k\) for direct \(h\) and its predecessor otherwise.
+Its chart into the first neighbour's frame is \(g^{-1}h\).
+These rules are per occurrence, also when an owner appears
+again on a different face or elsewhere on the same walk.
+
+\subsection{Regenerating the finite domain}\label{sec:domain-check}
+
+Order the dictionary lexicographically by the entire first
+coordinate list and then the entire second coordinate list,
+starting at zero. The blank is 1296. Order the 48 direct
+charts lexicographically by their images of \(0,\ldots,5\),
+then take the same list with reflection. For a tuple of
+successive words keep the lexicographic minimum over the
+96 actions, reversing the tuple as well as barring the words
+in the reflected case. Representatives of scaffolds suffice
+since each action transports the full crossing and target
+rules, reversing the walk in the reflected case.
+Indeed at a cut inside a leaf interval the remaining set
+under reversal is the complement of the forward set in
+that leaf's target set. At a cut between intervals the
+first leaf in reverse is the preceding leaf with all targets
+available.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Object & Count & Representatives\\
+\midrule
+Scaffolds & \(4\,096\) & \(68\)\\
+Raw arcs & \(49\,560\) & \(1\,052\)\\
+Three-word windows & \(1\,200\,816\) & \(12\,662\)\\
+Four-word windows & \(22\,711\,152\) & \(237\,173\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For raw arcs alone the last column uses just the direct
+charts. The dictionary counts at lengths one through five
+are \(24,552,432,192,96\), respectively.
+
+Under \file{supplement/}, the directory
+\file{generators/language} contains two Rust
+programs. Given only the name of an output directory,
+\file{build.rs} generates the dictionary
+and the three tables by the rules above. Its companion
+\file{compare.rs} checks byte equality with
+the two stored tables and the two sorted lists of window
+representatives used by the contact tests. The check in
+\file{checks/domain} also compares
+the entire graph used in the owner enumeration. It decodes
+each state as a node and two possible successive words,
+and verifies each transition that appends a third and drops
+the first. On each representative there is a crossing
+position such that exactly the states whose first word
+contains that position are the designated starts. Each
+one-turn walk has exactly one such start, even if that word
+straddles the cut.
+
+\paragraph{Checking the third owner.}
+There is a direct check of the low contact list of
+Section~\ref{sec:closed}. The verifier in
+\file{checks/windows} tests both
+sides of every raw contact. In a common frame
+let tildes denote the second owner's declaration, with
+\(\tilde j\) opposite \(i\). At a triangle after \(i\)
+the exchanges on the two other contacts give the window
+\[
+ Y_{i+1},\quad T_{i+1}^*,\quad Y_i^*,\quad
+ \widetilde Y_{\tilde j-2}^{\,*}
+\]
+at the third owner, since \(\widetilde T_{\tilde j-1}=Y_i\).
+The two low
+turns are tested directly in their own declarations.
+Expanding the three- and four-word tables by all charts
+and using the blank rules of Lemma~\ref{lem:contact-records}
+gives exactly the eligibility flags in \file{wide.sides}
+for all \(28\,997\,078\) contacts. The same check finds
+all \(52\,277\) required keys in \file{gamma.txt} for
+mixed triangles with a positive contact label.

@@ -1,0 +1,592 @@
+\section{Slack at mixed triangles and quadrangles}\label{sec:gains}
+
+A short face can leave slack even after paying for the steps and
+sides in \eqref{eq:ledger-face}. We need lower bounds that can be
+read from the low positions of the face. This appendix gives these
+bounds for a single low \(I\) and an adjacent pair \(P\).
+The three consecutive lows of a quadrangle are treated in
+Appendix~\ref{sec:walls}.
+
+Write
+\[
+ R_F=12r_F,\qquad \rho_F=R_F/U,\qquad
+ x^+=\max(x,0),\qquad x^-=\max(-x,0).
+\]
+Thus \(\rho_F\) is in parts per billion. None of the bounds here
+uses any \(r_e\). For a triangle with low run \(R\), the basic amount
+we estimate is
+\begin{equation}\label{eq:gains-tri}
+ \rho_F+\sum_{\text{non-low turns}} q_0-Y_0 ,
+ \qquad Y_0=X_R.
+\end{equation}
+Here \(q_0\) is the corner payment before the separate signed
+changes, with any specified replacement made first.
+The \(H\) budgets are proved in Section~\ref{sec:donors}. At an
+\(E\) position we may also use the allowance of
+\eqref{eq:exterior-rate}. The direct payments, levels and
+other changes are handled separately. In particular a bound in this
+appendix, when included with a minus sign in an upper bound on the
+levels, does not supply a second credit.
+
+\subsection{Recovering the local data}
+
+We recall the orientations needed in the tests. Write \(X\) without
+a subscript for exchange of the two triples of a record. An ordered
+turn has data
+\[
+       (l,u,v,r)=(e_{i-1},Xe_i,e_{i+1},e_{i+2})
+\]
+and step \((u,v)\). A reflection takes this quadruple to
+\((Ir,Rv,Ru,Il)\), using the record operations of
+Section~\ref{sec:ledger}. In a common frame the consecutive steps
+around a triangle are \((u,v),(v,w),(w,u)\). A quadrangle uses
+\((u,v),(v,w),(w,t),(t,u)\). The outside records of a triangular
+turn must be retained for the side costs.
+
+Use the slot numbers and eligible contacts of
+Section~\ref{subsec:closed-contacts}. For \(I\) take the native
+turn \(i\) with contacts \(i\) and
+\(j=\operatorname{next}(i)\), in that order. For \(P\) let \(k\)
+be the index of the contact between the two low positions, with
+normalized presentation \((s,t,g)\), where \(g\) takes the frame at
+\(t\) to the frame at \(s\). In side number \(2k+b\) the bit \(b\)
+is zero after \(s\), one before it. The corresponding side at
+\(t\) is the opposite native choice if \(g\) is direct, and the
+same choice if reflected. At either end an after choice takes the
+turn there and exposes the next slot. A before choice takes the
+preceding turn and exposes the preceding slot. Use the order of
+\(s,t\) for the exposures throughout, even when the walk round
+the face uses the other order. The two-bit mask of either kind of
+run has a one for \(E\), zero for \(H\), with the first exposure
+in the units bit.
+
+For \(P\), denoting the two low turns by \(i,j\), we have
+\[
+       Y_0=X_i+X_j+(-1)^b p_D(k).
+\]
+Write \(Y\) for the same expression using the triangular overrides
+\(X_i^*,X_j^*\) when applicable, and put \(\Delta X=Y-Y_0\).
+The ordered pair of labels at a triangular turn is the label of
+the low-low contact followed by zero on an after choice, and zero
+followed by that label on a before choice, using its own end label
+at each low. For \(I\) both labels are zero and \(Y=Y_0=X_i\).
+The labels used for these overrides have no role in deciding
+whether a turn is active in \eqref{eq:ledger-step}.
+
+By Lemma~\ref{lem:contact-records}, the indicated common frame exists
+on the actual walk. For instance, to write a triangle with its step
+\((w,u)\) at the first low, use the native turn at \(s\) for \(b=0\)
+and the reflected preceding turn for \(b=1\). At \(t\) use the
+reflected turn there for an after choice and the native preceding
+turn otherwise, transporting the labels by the permutation of \(g\).
+This gives the step \((v,w)\). The third step must be \((u,v)\).
+At a contact fixed by direct reversal one can interchange the two
+presentations. The signed price is then zero. The triangular grant
+code uses \(2k\) on both sides in this case. The tables of triangle
+minima below are checked for equality of these entries.
+
+\paragraph{Completing a triangle.}
+For fixed turns compute \(R_F\) by \eqref{eq:initial-direct},
+using \(\alpha\) and \(-2w_s\) and the two outside flanks at a
+join. Check the necessary windows on either side of the contact
+when that side is triangular. The same two ends determine the
+opposite side.
+
+For an unknown turn from a finite list, group the quadruples
+above, together with their activity tags including the cold
+symbol, under changes of frame. Retain the least attached
+payment when a lower bound is sought. Index the possible turns
+by the ordered step, allowing the reflection of the turn and
+all permutations giving the chosen canonical step. To answer a
+query one may use one permutation taking its step to this key
+and pull all the indexed images back. The choice is immaterial
+because all ties, including those from stabilizers, are kept.
+Thus the lookup includes every physical reading with all
+price data preserved except for a possible decrease in payment.
+
+For \(P\) just the third step is needed. For \(I\), fix its
+step \((u,v)\) and join the two catalogues at their common
+record \(w\) in \((v,w),(w,u)\). In a search with an unspecified
+third record one may use
+\begin{equation}\label{eq:gains-third}
+              w=(v[4],v[5],a,b,u[0],u[1]).
+\end{equation}
+Indeed \(w\) follows \(Xv\) at one end, and \(Xw\) precedes \(u\)
+at the other. The pair \((a,b)\) is either blank in both fields
+or ranges over the choices closing the pair \(v[5],a\) by a
+triangle on the other side as in Appendix~\ref{sec:roster-graph}.
+Apply the necessary windows
+of Lemma~\ref{lem:contact-records} at both remaining turns.
+All searches are over positions. In particular they do not
+require different owners at nonconsecutive positions of a face.
+
+\subsection{High turns on triangles}
+
+\begin{lemma}\label{lem:gains-elig}
+The integer \(h'\) in \file{donor.txt}, in high row and turn
+order, satisfies
+\[
+  h'\ge 4100000\quad\text{at a triangle},\qquad
+  h'\ge 9100000\quad\text{at a mark}.
+\]
+At a triangle with only \(H\) positions besides the low run,
+\begin{equation}\label{eq:gains-elig}
+       U(Y-h)\le R_F-T_0 U,\qquad
+       h=\begin{cases}
+            h'&\text{for }P,\\
+            2\min(h'_1,h'_2)&\text{for }I .
+          \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first two tests read the mark from the declaration at
+each of the \(3463089\) positions, as in
+\file{checks/donors/check.rs}.
+For the remaining inequalities use the triangular completion
+procedure above. For a common priced view take the minimum
+\(h'\) among high options, and for singleton low turns one
+may take the maximum \(X_i\). Each replacement can only
+decrease \(R_F+U(30-Y+h)\). The initial lists of \(654907\)
+low and \(3463089\) high turns give \(431707\) and \(1973410\)
+classes respectively in this calculation. The exact comparison
+gives the following counts and minima.
+\[
+\begin{array}{lrrr}
+\toprule
+ &\text{trials}&\text{accepted}&\min\{R_F+U(30-Y+h)\}\\
+\midrule
+ P(H)   &444083209&279870236&318536076\\
+ I(H,H) &587453464&304116406&318537432\\
+\bottomrule
+\end{array}
+\]
+Both minima exceed \(133U=318536064\), giving the result since
+\(T_0=103\).
+\end{proof}
+
+\begin{lemma}\label{lem:gains-hp}
+At \(P(H)\) let \(m_H\) be the entry of \file{minhighfull.bin}
+at \(2k+b\), divided by \(U\). The sentinel \(2^{59}\) before
+division excludes the arrangement on an eligible triangular
+side. For a specified replacement with fifth field \(v\)
+in \file{active.req}, replace \(m_H\) by
+\(\min(m_H,30000000+v)\). Then \eqref{eq:gains-tri} is at least
+\[
+           \max\{T_0+\Delta X,\ m_H-30000000-Y_0\}.
+\]
+\end{lemma}
+
+\begin{proof}
+The table takes the minimum \(R_F\) over the \(P(H)\) completions,
+using no high payment in this minimum. The scan has the same
+trial and acceptance counts as the first line above. The
+minimum starts at \(2^{59}\). Every accepted numerator is
+smaller by the bound following \eqref{eq:initial-direct}.
+See \eqref{eq:donors-pair}
+for the payments. In the ordinary case
+\[
+ q_0=\max\{-30000000,\min(h',T_0+Y-\lfloor\rho_F\rfloor)\}.
+\]
+By integrality and \eqref{eq:gains-elig}, \(h'\) is at least
+the second argument of the inner minimum. Thus \(\rho_F+q_0\)
+is at least both \(T_0+Y\) and \(m_H-30000000\).
+In the specified case \(q_0=\max(T_0+Y,v)-\lfloor\rho_F\rfloor\).
+The indicated cap on \(m_H\) gives the same two inequalities,
+including for negative \(v\).
+\end{proof}
+
+\begin{lemma}\label{lem:gains-hi}
+At \(I(H,H)\) put \(x=X_i\), \(a=T_0+\lceil x^+/2\rceil\).
+The amount in \eqref{eq:gains-tri} equals
+\[
+       \rho_F+\min(h'_1,a)+\min(h'_2,a)-x.
+\]
+It is at least \(\max\{v_i/U,T_0+x^-\}\), where \(v_i\)
+is entry \(i\) of \file{valHHfull.bin}.
+\end{lemma}
+
+\begin{proof}
+The equality uses \eqref{eq:donors-single}.
+For each priced view of the low turn take three minima
+over the admissible continuations. The expressions minimized are
+\[
+ R_F,\qquad R_F+U\min(h'_1,h'_2),\qquad
+ R_F+U(h'_1+h'_2).
+\]
+Calling the results \(p_0,p_1,p_2\), the table for a literal
+unmarked turn uses
+\[
+             v_i=\min(p_0+2Ua,p_1+Ua,p_2)-Ux .
+\]
+These are exactly the alternatives with two, one or no caps at
+\(a\). Separate minimizers give a valid lower bound. The computation
+uses the second line of the completion counts above, with \(197121\)
+plans for the common record. Of the low turns \(37489\) are marked
+and \(177989\) have no admitted two-high continuation. The smallest
+entry on an unmarked turn is \(246695088\). An absent continuation
+does not impose an inequality on an actual face.
+
+For the other bound use Lemma~\ref{lem:gains-elig}. If \(x<0\)
+each payment is \(T_0\). If \(x\ge0\) each \(h'_j\), and also
+\(a\), is at least \((T_0+x-\rho_F)/2\). This proves the claim.
+One may use the exact expression in a maximization with levels and
+additional signed changes or the bound on an unconditioned turn.
+The two uses draw on the same slack.
+\end{proof}
+
+\subsection{Exterior turns on triangles}
+
+At an exterior position \(z\) use \(\lfloor U\alpha_z\rfloor\)
+in numerator units. On the list \file{ex140.txt} this is
+\(\lfloor12S'(z)/d_z\rfloor-39000000U\), where \(d_z\) is the
+degree. Off the list it is \(UB_0\). Distinct turns on the walk
+have their own shares, even at repeated occurrences of an owner.
+We bound
+\begin{equation}\label{eq:gains-exterior}
+                  \rho_F+\sum_{z\text{ at }E\text{ turns}}\alpha_z .
+\end{equation}
+The separate reserve of Lemma~\ref{lem:roster-reserve} is not
+part of this expression.
+
+\paragraph{A lower bound without an exterior list.}
+At a cold triangular step \((u,v)\) the sum of \(\alpha\) and
+the two \(\operatorname{Arm}\) terms at this turn is at most
+\begin{equation}\label{eq:gains-cold}
+                  A(u,v)-Y'(u,v)+J_0(u,v,w).
+\end{equation}
+Indeed \(\alpha=A-\delta-Y'\), and the two arms sum to at
+most \(\delta+J_0\) by Lemma~\ref{lem:initial-base}.
+At such a step the signed active correction \(\pi\) and
+the opposite marked correction \(z\) in \eqref{eq:ledger-sides}
+are both zero. We can therefore lower bound \eqref{eq:initial-direct}
+with any number of unknown cold positions by the following rule.
+At each unknown step use \eqref{eq:gains-cold} in place of its
+charge and its two arms. Keep the three \(F\) terms of the
+triangular joins, the other turns and their own arms, and the
+exact corrections at fully known joins. Drop the nonnegative
+\(\beta\) credits on the other joins, or use any certified
+lower bounds on those credits. A negative lower estimate of
+\(R_F\) may be increased to zero by Lemma~\ref{lem:ledger-local}.
+
+We also need the alternative of an active exterior position.
+Deleting from the \(176942\) active rows the \(176711\) active
+rows of the low and high lists leaves \(231\). These give all
+possibilities for an active exterior step with its tag and
+flanks. This test allows the full list even when the exterior
+position must satisfy further restrictions.
+
+\begin{lemma}\label{lem:gains-ep}
+For a triangular \(P(E)\) take the entries \(e_3^{\rm g}\)
+and \(e_3\) of \file{e3ghost.bin} and \file{e3exact.bin}
+respectively at the triangular side code. Then
+\[
+            e_3^{\rm g}\le \rho_F,\qquad
+            e_3\le \rho_F+\alpha_z .
+\]
+The amount \eqref{eq:gains-tri} together with \(\alpha_z\) is
+at least \(T_0+\max(\Delta X,-Y_0)+e_3\).
+\end{lemma}
+
+\begin{proof}
+Fix the two low turns. For an unknown cold third step
+use \eqref{eq:gains-cold}, sharpening the credit on each
+incident join by Lemma~\ref{lem:initial-ghost}. More
+explicitly, in the orientation with known end
+\(K=(Xu,l,v)\) and opposite end \(K'=(u,Xw,b)\), start
+with the nonnegative part of
+\[
+          \lambda(u)-P(K)+F(u,v,w)+\operatorname{Arm}(u,v,w,l)
+\]
+for the unlisted case, with \(-\lambda(u)\) the default
+end price at centre \(u\). Take the minimum also with
+the exact \(\beta\) for every listed compatible \(K'\),
+testing the flanks and the triangular windows. Reflect
+to place the known end first when necessary. The
+coefficient of this credit in \(-2w_s\) is one for two
+triangular sides and two for a triangular side with
+a mark opposite. Hence the two bounds can be used at
+the respective joins even if different choices minimize them.
+
+Minimize also over the active exterior completions above.
+The resulting lower bound on \(\rho_F\), rounded down
+and capped at \(2147483647\), is \(e_3^{\rm g}\).
+For an exterior position outside the explicit list this
+gives \(e_3^{\rm g}+B_0\) for \eqref{eq:gains-exterior}.
+For the other case fill the third step from the explicit
+catalogue, retaining the least exterior amount at each
+identical priced view. Include this numerator together
+with \(R_F\). Minimize with the outside bound in the
+same units, then divide by \(U\), round down and apply
+the same cap. This gives \(e_3\).
+
+The \(31800119\) eligible triangular sides are considered
+in both scans. The first accepts \(641982\) active completions
+where a comparison is needed and the second accepts \(232176535\)
+explicit completions. In the first scan zero already bounds
+all the other candidates from below. Finally the ordinary
+\(E\) payment is \(T_0+Y^+\). Subtraction of \(Y_0\) gives
+\(T_0+\max(\Delta X,-Y_0)\), leaving exactly
+\eqref{eq:gains-exterior} for the table.
+\end{proof}
+
+\begin{lemma}\label{lem:gains-ei}
+At a triangular \(I\) with at least one \(E\) let
+\(e_{I3}\) be the entry of \file{ei3exact.bin} at the turn
+and mask. It bounds \eqref{eq:gains-exterior} from below.
+With \(x=X_i\), \eqref{eq:gains-tri} plus the exterior rates
+is at least \(e_{I3}+\max(T_0+x^-,c)\), where
+\[
+ c=\begin{cases}
+  \min(4100000,T_0+x^+/2)+T_0+x^+-x & \text{one }E,\\
+  2(T_0+x^+)-x & \text{two }E .
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:gains-third} for a first pass.
+For two cold unknowns use \eqref{eq:gains-cold}
+at both. For a single cold unknown fix the other turn in
+the high or active exterior catalogue as required, use the
+exact join between the two known positions and apply the
+same rule at the unknown. For no cold unknowns both remaining
+positions have finite catalogues and \eqref{eq:initial-direct}
+applies. Both orders are included, interchanging the
+two exposures on reversal. These alternatives give a
+lower bound on \(\rho_F\), rounded down and capped as
+for \(e_3^{\rm g}\). The bound is stored in \file{ei3.bin}.
+
+If even one exterior position lies outside the explicit list,
+add \(B_0\) just once. All other exterior positions have
+nonnegative rates. For the entirely explicit case join the
+two required catalogues at every common \(w\) and include the
+amount of each exterior position in the minimum, as in the
+preceding proof. The explicit comparison tries \(2070226352\)
+assignments and accepts \(1063661670\). Divide down and cap
+the minimum over both cases as above. The masks \(1,2,3\)
+cover the \(617418\) triangular low positions.
+
+Each \(E\) pays \(T_0+x^+\) before the rate increment.
+A high position pays \(\min(h',T_0+\lceil x^+/2\rceil)\)
+by \eqref{eq:donors-single}. Lemma~\ref{lem:gains-elig}
+therefore gives \(c\) after subtracting \(x\). Both choices
+of \(c\) also dominate \(T_0+x^-\). These calculations
+use none of \eqref{eq:gains-exterior}.
+\end{proof}
+
+\subsection{Quadrangles with at most two low positions}
+
+For a marked step \((a,b)\) only these two arguments and the
+activity bit are needed for \(\alpha\). At its incoming side,
+\(w_s\) uses the previous record as well and the supplementary
+marked price requires both incident steps active. Hence the
+four directed records and four activity bits suffice to compute
+\(R_F\) exactly by \eqref{eq:ledger-face}. The marked step lists
+are formed with both senses and all changes of names. They give
+\(47161\) canonical high steps and \(63692\) step and bit keys
+from the \(639008\) explicit exterior rows. For a fixed exterior
+key retain the least \(\min(B_0,\lfloor \alpha_z\rfloor)\).
+
+A necessary test for two consecutive records \(p,q\) of a
+declaration, at a marked turn, is that
+\begin{equation}\label{eq:gains-window}
+                (p[0],p[1],q[1],q[2])
+\end{equation}
+occur in a \(\operatorname{Fit}_4\) window with either or
+both outside entries permitted to be erased. In fact these
+are the four consecutive words at that owner, apart from
+possible blanks at the two outer positions. The positions
+are distinct even at degree four. Expanding in all charts,
+including reversal with the bars, and admitting the blank
+variants gives \(25162344\) literal windows.
+
+\begin{lemma}\label{lem:gains-q1}
+At a marked \(I\) between two high positions, use the native
+low frame at \(i\). At the first high take the record just
+before its contact to the low and at the second the record
+just after its contact to the low, in this frame. Entry
+\(q_1\) of \file{q1exact.bin} for the turn and this ordered
+pair satisfies
+\[
+                         q_1\le \rho_F/2.
+\]
+An absent key excludes the observation. The bound is valid
+even with a low opposite. The two high payments together
+cover \(X_i^+\), and if the opposite position is low they
+cover both positive parts simultaneously.
+\end{lemma}
+
+\begin{proof}
+Take \(u=Xe_i\), \(v=e_{i+1}\). The high steps
+\((t,u)\) and \((v,w)\) give precisely the observations
+\(Xt,w\), or \(r_1(i),r_0(j)\) in Section~\ref{sec:levels}.
+Enumerate both high steps and bits, and require
+\eqref{eq:gains-window} at the opposite position with
+\(p=Xw,q=t\). Here admit the cold bit unconditionally
+and the active bit if the step \((w,t)\) occurs among the
+full \(176942\) active declarations. This includes all
+possible classes opposite \(i\). For each observation take
+the minimum of
+\(\min(10^9,\lfloor R_F/(2U)\rfloor)\). The verifier
+checks that no negative minimum occurs. In carrying the
+canonical step back to the low frame one applies the inverse
+permutation and on reversal takes \((Rw,Rt)\) in place of
+\((t,w)\) before forming the two observations. Because the
+actual reading is present, this gives the claimed bound.
+Keys with a completion of value zero are retained.
+
+Of \(98408224\) observation pairs tried at \(13827\) canonical
+low steps with their bits, \(4330141\) pass the window test.
+There are \(29290023\) resulting rows at literal low turns.
+Of \(37489\) marked low turns, \(9130\) have no completion
+and \(616\) have minimum zero among their observations.
+
+For the payment assertion put \(J_i=\lceil X_i^+/2\rceil\).
+When there is a single low, each high neighbour can pay at
+least \(Q_0+J_i\) by Lemma~\ref{lem:donors-marks}. If there
+is another low at turn \(j\), set \(V=J_i+J_j\). Normally
+both high positions provide \(Q_0+V\). In
+\eqref{eq:donors-alternate}, when one high is turn \(4\)
+of row \(199323\) and the other belongs to a different
+row, the two amounts are
+\[
+         Q_0+(V-1300000)^+,\qquad Q_0+V+1300000.
+\]
+Their sum is at least \(2(Q_0+V)\). The second is at
+most \(8799807\) by Lemma~\ref{lem:marked-high}.
+This proves the simultaneous assertion also when the
+opposite low repeats an owner.
+\end{proof}
+
+Consequently, after charging the low defaults, each qualifying
+singleton can keep \(X_i^-\) as well as \(q_1\). When a separate
+test excludes a low opposite \(i\), the whole amount \(2q_1\)
+can be used and the high payments can be refined. In that
+case only the one low makes a claim.
+
+\begin{lemma}\label{lem:gains-q2}
+For an adjacent low pair with two non-low positions on a
+quadrangle, take \(q_2\) from \file{q2expanded.bin} at the
+actual contact, side and mask. Then
+\[
+                 0<q_2\le\rho_F+\sum_{z\text{ at }E\text{ turns}}\alpha_z .
+\]
+A zero entry excludes the arrangement. With two highs the
+ordinary amount after the two opposite payments \(K\)
+are set aside and the low defaults and common signed fee
+are charged is at least \(Q_0+Y_0^-\), in addition to \(q_2\).
+\end{lemma}
+
+\begin{proof}
+Write the cyclic steps as \((u,v),(v,w),(w,t),(t,u)\),
+with lows first and last. For an after choice, \(u\) goes
+from the second low to the first in normalized order.
+Thus \(u\) is the exchanged first contact record, \(v\)
+the next record there, and \(t\) the exchange of the other
+exposed record in this frame. For a before choice interchange
+the roles of the low positions in the walk, maintaining the
+original order for the mask. This determines \(u,v,t\)
+and both low activity bits. At the two remaining turns the
+consecutive records must be
+\[
+                         Xv,w\qquad\text{and}\qquad Xw,t .
+\]
+Minimize over the following choices for the two positions.
+
+\begin{itemize}
+\item A high or explicit exterior position uses its listed
+step and an available activity bit. Each such step determines
+\(w\), so when both steps are listed require a common \(w\).
+\item An exterior position may instead use the outside
+bound \(B_0\). If just one does so, require
+\eqref{eq:gains-window} on its records. Allow the cold bit,
+and allow the active bit when its step occurs among the
+\(223\) canonical marked steps of the \(231\) active
+exterior declarations.
+\item When both positions are taken outside the explicit
+list, include the candidate \(2B_0\) alone. In all other
+cases use \(\min(10^9,\lfloor R_F/U\rfloor)\) plus the
+indicated exterior amounts.
+\end{itemize}
+
+The last rule discards only nonnegative slack in the
+two-outside case. Every physical choice is included with
+at most the available amount. Where the list of choices is
+empty write zero. On each mask the least evaluated numerator
+\(R_F\) is \(2652384>U\), proving the strict positivity for
+nonempty cases.
+
+There are \(6908629\) eligible marked sides, including both
+sides on a fixed direct reversal. Up to direct changes of
+names and keeping both bits, these give \(679385\) distinct
+queries. The resulting literal counts are
+\[
+\begin{array}{crrr}
+\toprule
+ \text{mask}&q_2=0&0<q_2<30000000&q_2\ge30000000\\
+\midrule
+ 0&4278063&1022988&1607578\\
+ 1&3329236& 354001&3225392\\
+ 2&3145404& 385692&3377533\\
+ 3&      0&  58199&6850430\\
+\bottomrule
+\end{array}
+\]
+For the high payment claim, \(Y_0\le18199429\) by
+Lemma~\ref{lem:marked-high}. Each high has at least
+\(\min(9100000,Q_0+\lceil Y_0^+/2\rceil)\) beyond \(K\)
+by Lemma~\ref{lem:donors-marks}. Twice this lower bound is
+at least \(Y_0^++Q_0\). Subtracting \(Y_0\) gives the claim.
+\end{proof}
+
+The two marked tests apply to disjoint types of face.
+A conditional estimate with a more specific common record
+can replace the corresponding minimum, using the same slack
+once. Similarly \eqref{eq:gains-exterior} and the marked
+pair bound each include the rate allowance at their exterior
+positions. Only an independently proved excess above this use
+can support any further claim at one of these positions.
+
+\subsection{Exact checks and table conventions}
+
+All paths below are relative to \file{supplement/}.
+The scripts in \file{stages} assemble the
+inputs from the fixed lists and prices of the proof.
+The relevant checks are as follows.
+
+\begingroup
+\raggedright
+\begin{itemize}
+\item \file{ledger.sh} builds the triangle comparisons from
+\file{lib/prices/assemble.rs} and
+\file{checks/boundary/adjust.rs},
+using twice the lesser high cap for the two-high test.
+It builds the passive table with
+\file{checks/triangles/assemble.rs}
+and \file{passive.inc}. The table is one signed 64-bit
+numerator per native low position.
+\item The triangle catalogues and minima are in
+\file{checks/grants}.
+The program built with \file{assemble.rs} writes the triangle
+tables \file{minhighfull.bin}, \file{e3ghost.bin},
+\file{e3exact.bin}, \file{ei3.bin} and \file{ei3exact.bin}.
+The pair tables use index \(2k+b\),
+with \(k\) starting at one and a reserved pair of entries
+at index zero. The high minimum is a signed 64-bit numerator.
+The exterior tables are signed 32-bit amounts in parts per
+billion. The two singleton exterior tables take four fields
+per literal turn in mask order and use masks \(1,2,3\).
+\item The marked tests are in
+\file{checks/marked-bounds/marked.inc}
+with its \file{assemble.rs}. A singleton entry is a 32-bit
+turn index, two six-word records with 16-bit word indices
+and a 32-bit amount. A pair entry is the 32-bit side number
+followed by four 32-bit amounts in mask order.
+\end{itemize}
+\endgroup
+
+All these binary fields use little-endian order.
+The last two groups of tests are run by \file{base.sh}.
+Every displayed rounding down is performed before using
+the bound in a finer common unit.

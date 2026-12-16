@@ -1,0 +1,3 @@
+Restricted owners 16437 classes 1081 slots 28121
+Pairs 6908629 self-contact changes 78
+Opposite pairs 1105968 marks 29290023 matches 1284802

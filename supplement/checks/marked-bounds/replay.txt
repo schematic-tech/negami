@@ -1,0 +1,39 @@
+raw paired contacts 28997078
+raw triple 1200816 slot total 219384
+A Q L J Z F E [274078, 46541, 53240, 13228, 25572, 122978, 25580] signed 60838 joint 172901
+arm ceiling ties 4426
+T walks 3949220 returns 595214 ties 63922 open peak 93804480000000 extra 244227
+arm costs 53240 tags 13228 pairs 46209 owe 28448 fees 1655
+Q exact two-step paths 9107993
+Q actual paths [295857271, 10365939, 1266044, 31489, 19] extra 19340
+endpoint restore 4862 affected fees 4813
+normalized angular states 180830
+input owners lines 16285
+input angles lines 901144
+input marks lines 9853
+input roles lines 47680
+input skew lines 766572
+input extra lines 674
+raw triple 1200816 slot total 219384
+A Q L J Z F E [274078, 46541, 53240, 13228, 25572, 122978, 25580] signed 60838 joint 172901
+arm ceiling ties 4426
+T walks 3949220 returns 595214 ties 63922 open peak 93804480000000 extra 244227
+arm costs 53240 tags 13228 pairs 46209 owe 28448 fees 1655
+Q exact two-step paths 9107993
+Q actual paths [295857271, 10365939, 1266044, 31489, 19] extra 19340
+endpoint restore 4862 affected fees 4813
+normalized angular states 180830
+input owners lines 16285
+input angles lines 901144
+input marks lines 9853
+input roles lines 47680
+input skew lines 766572
+input extra lines 674
+seen176711 extra active231 marks223 H47161
+ext 639008 act 230 classes63692
+windows 25162344
+total6908629 keys679385 items6908629 hist[[4278063, 0, 1022988, 1607578], [3329236, 0, 354001, 3225392], [3145404, 0, 385692, 3377533], [0, 0, 58199, 6850430]] min[2652384, 2652384, 2652384, 2652384]
+Q2 totals [484284385716780, 1146009276082018, 1214722265854605, 218055500480907]
+total pairs98408224 palette13827
+Q1 keys 13827 fits 4330141 cases [9130, 616, 8144, 3291, 16308] rows 29290023 total 13846221011500044
+PASS

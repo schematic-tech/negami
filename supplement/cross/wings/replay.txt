@@ -1,0 +1,9 @@
+Contact flags and selected mask agree on 28997078 raw contacts, 19354374 eligible
+1122 relevant ports, 366 unspecified rows, 828117 raw high matches, 664362 independently admissible
+Distinct high records 13866 calculated, 13866 in IQ, 0 omitted, 0 extra
+925 wing credits, 8 fixed direct, 17 coincident endpoints
+1159587 eligible selected contacts, 89754 directed selected pair exposures at queried slots
+Wing pairs W,Y [348687, 357635] short before geometry [50146, 80450] unresolved [0, 0]
+Retained and excluded by reason [[200532, 148155, 0, 0, 0], [129802, 154878, 51654, 0, 21301]]
+Least retained margins on D1 scale [986349920, 651274360]
+PASS

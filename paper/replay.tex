@@ -1,0 +1,264 @@
+\section{The digital supplement}\label{sec:replay}
+
+We describe how to reproduce the finite comparisons. The programs
+use integer arithmetic with overflow checks. Decimal displays of
+margins are for readability only. The necessity arguments in the
+text show that every actual occurrence is covered. In particular
+they justify the use of grouped extrema and the exclusion of
+impossible alignments. Sections~\ref{sec:ledger} and~\ref{sec:criterion}
+give the summation over the map.
+
+\subsection{Full verification}
+
+From the directory containing \file{supplement/}, run
+\begin{verbatim}
+work=$(mktemp -d)
+bash supplement/verify.sh "$work"
+\end{verbatim}
+The work directory must be empty. One may use any absolute
+path on a volume with sufficient space and permission to run
+the compiled programs.
+
+Use a 64-bit little-endian Linux system, Bash, the GNU command-line
+utilities including GNU tar, \file{flock}, \file{zstd}
+and a Rust compiler supporting
+the 2021 and 2024 editions. The programs use the Rust standard
+library. No optimizer or remote data source is required. Use the
+full run for verification. The driver copies only the files
+listed in \file{verify.files} to \file{source/} in the work directory,
+checks the inputs against \file{certificate/witness.sha256} and
+runs \file{rebuild.sh} there. The computation uses only the
+staged inputs and the tables built in this run. The driver sets \file{AUDIT=1}. Its
+six stages are \file{base}, \file{arms}, \file{open}, \file{extra},
+\file{cross} and \file{finish}. With \file{NEGAMI_SERIAL=1} it starts one program
+at a time, although individual programs can still be multithreaded.
+The file \file{verification/build.log} records the versions and
+options. The driver exits with a nonzero status on a failed stage.
+The files \file{bootstrap.sha256} and \file{derived.sha256}
+in \file{generators/} give checksums for reconstructed files.
+The driver also records table digests in \file{verification/tables.sha256}.
+The guide \file{supplement/CLAIMS.md} locates the output of each calculation.
+The shorter runs of the separate stage scripts without the audit
+option omit some of the checks described here.
+
+The accompanying files \file{BASE.md}, \file{ARMS.md},
+\file{OPEN.md} and \file{EXTRA.md} in
+\file{supplement/stages} give the data flow.
+The scripts give complete compiler arguments, input names and
+all comparisons against reference transcripts. Several programs
+share source fragments. A short Rust program named
+\file{assemble.rs} or an analogous source generator combines
+these fragments before compilation. The combined sources are
+left in the work directory. Readers can inspect the actual
+arithmetic there, including the substitutions in generated
+functions.
+
+\subsection{Inputs and indexing}
+
+A table prescribing prices is part of the witness. Its numerical
+values need only satisfy the inequalities in this paper.
+Lists used to restrict the domain or increase a claimed
+allowance require checks. For instance the verifier generates
+the low and high lists from the enumeration of
+Appendix~\ref{sec:roster} and checks them against a second
+enumeration. The choice of \(S\) is free. The price checks
+include its complement \(O\).
+
+The directory \file{certificate/} contains the numerical choices
+and address conventions. The files ending in \file{.cols.zst} use
+lossless integer columns. From the preliminary prices and address
+choices in \file{certificate/seeds}, together with the shared
+tables and the enumerated contacts, the programs in \file{generators/}
+construct four radial address tables and three grant arrays.
+The inequalities are checked on the resulting entries. The file
+\file{generators/README.md} gives the input conventions.
+
+The principal shared data are in the subdirectory \file{d/}
+of the work directory. The following names refer to that
+directory. They are intentionally distinguished here since the
+same short file names can occur in different source directories.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}X@{}}
+\toprule
+Files & Interpretation\\
+\midrule
+\file{below}, \file{low.txt}, \file{wide.rows} &
+Three identical copies of the low declarations, including \(12S'\).\\
+\file{high.txt}, \file{ex140.txt} & High declarations and the
+explicit exterior list \(E_{140}\).\\
+\file{active}, \file{active.direct} &
+Tagged D4 declarations and the support of \(B_{710}\).\\
+\file{selected.txt}, \file{statall} &
+The \(14\,004\) and \(877\) indices used for separate prescriptions.\\
+\file{wide.edges}, \file{wide.sides}, \file{wide.grants} &
+Raw contacts, side amounts and contact allowances with index zero reserved.\\
+\file{slots.txt}, \file{pairs.txt}, \file{gamma.txt} &
+Default turn amounts, signed contact prices and tagged turn amounts.\\
+\file{closed.txt}, \file{prices.Y}, \file{prices.P} &
+The sparse unrestricted prices and the dense turn and contact numerators.\\
+\file{values.txt}, \file{duty.txt}, \file{wings.txt} &
+Signed levels, donor prices and the two wing accounts.\\
+\file{obs.bin}, \file{reach.bin} &
+Observation requests and the index of opposite records.\\
+\file{radial.qq}, \file{radial.bands} &
+Compensations at individual contacts and bounds on signed levels.\\
+\file{radial.pwb}, \file{radial.iq}, \file{radial.hh} &
+Bounds retaining observations at openings.\\
+\file{angle.fees} &
+The \(374\) signed exterior fees of Appendix~\ref{sec:potentials}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In particular \file{closed.txt} is obtained from
+\file{certificate/closed/low.cols.zst}.
+A checker needing these prices under the name \file{low.txt}
+uses a separate directory of links. Throughout the supplement
+a contact index refers to a raw contact, including the positions
+reserved for ineligible contacts, unless the file is explicitly
+indexed by a sublist. A field giving the side must use the
+convention of that table. The two common conventions
+\(0=\text{before}\) at an exposed slot and \(0=\text{after}\)
+at the first end of a raw contact are different. The correspondence
+of native turns and actual sides is the one in
+Section~\ref{sec:domain}.
+
+\subsection{Index of verification obligations}
+
+\paragraph{Geometry and enumeration.}
+The \file{base.sh} driver runs the language and domain checks of
+Section~\ref{sec:domain-check}. The language builder starts with
+the six rim symbols. It regenerates the ordered dictionary and the
+arc and window tables. The domain checker compares the scaffold
+state graph. The script \file{rebuild.sh} builds the entire
+weighted register by the lifted graph enumeration of
+Appendix~\ref{sec:roster}. It writes all \(15\,655\,409\)
+canonical rows. The strict sublists of \(3\,193\,929\)
+entries at \(s=85\) and \(15\,578\,986\) entries at \(s=140\)
+are both checked by \file{nested.rs}. The same weighted
+register supplies the exterior turns of Appendix~\ref{sec:potentials}.
+
+\paragraph{First redistribution.}
+The calls from \file{ledger.sh} check the initial table,
+the active list and the fourth angular prices. They check
+the triangular tests, the low-side evaluation and the passive
+bounds. The \file{checks/marked} script
+checks the marked walks, the contact contributions used with
+them, and the constraints on the default low fees and high
+caps. The relevant input copies are compared by \file{base.sh}.
+The mathematical coverage of missing entries is given in
+Appendices~\ref{sec:initial} and~\ref{sec:marked}.
+
+\paragraph{Low owners and all-low walks.}
+The closed part of \file{base.sh} enumerates the raw low
+contacts and produces the three contact files. It verifies
+the sign conventions and the balances of every low row,
+compares the two short lengths by the method of
+Section~\ref{sec:closed} and checks a separate traversal
+using directed joins. The \file{checks/windows}
+program uses the freshly generated dictionary and windows to
+reconstruct the eligibility bits at both sides of all
+\(28\,997\,078\) raw contacts. Both sides must pass.
+There are \(19\,354\,374\) such contacts.
+
+\paragraph{Payments and observations.}
+The remaining programs in \file{base.sh} compute the bounds of
+Appendices~\ref{sec:gains} and~\ref{sec:walls} for use in the
+mixed comparisons. The program \file{observations.rs} constructs the lists of
+singleton, paired and three-low requests used by the checks.
+The driver \file{arms.sh} checks the high transfers and
+computes the compensations before testing the donor budgets.
+Its second evaluation of the signed levels must give the same
+charges. In particular, using a high price in a bound on a face
+cannot change the compensation required at a contact. The
+reflected donor check \file{selfkk.rs} compares the funding
+at coincident radial indices, including the symmetric minimum
+of Section~\ref{sec:donors}. The programs in \file{arms-audit.sh}
+recompute the high cyclic bounds and the observation tables.
+
+\paragraph{Exterior fees.}
+The same stage supplies \file{certificate/exterior/fees.txt}
+as \file{d/angle.fees}. The verifier \file{potentials.rs}
+in \file{checks/exterior} reads the weighted register and
+reconstructs each named turn from its low contacts.
+It tests \eqref{eq:potentials-test} simultaneously for the
+placements at each registered declaration and separately for
+the common system of omitted declarations. The check is
+recorded in \file{arms/potentials.log}.
+
+\paragraph{Runs, transfers and the final bound.}
+The driver \file{open.sh} checks the wing transfers of
+Appendix~\ref{sec:wings} and the run inequalities of
+Section~\ref{sec:openings}. Its call to \file{three-low.sh}
+includes the \(1\,434\,665\,773\) products having at least one
+low position outside \(S\). The separate pair check includes
+all \(65\,886\,044\) two-low tests. The calls in \file{extra.sh}
+check the low balances, omitted levels, conditional payments,
+fee addresses and exterior budget. After the cross-checks,
+\file{finish.rs} computes the strict residuals of
+Section~\ref{sec:assembly}, using the affine increment for
+all lengths beyond six.
+
+\subsection{Additional implementations}\label{sec:cross}
+
+The stage \file{cross.sh} includes twelve further calculations.
+Each has a directory under \file{supplement/} of the form
+\file{cross/}\emph{name}. Each
+\file{README.md} there gives the inputs, shared routines,
+and intended coverage of that calculation. Here are some
+ways the checks differ.
+
+\begin{description}
+\item[prices] Read the initial tables using a directed frame
+fixed at one crossing pair. Recompute the initial scores and
+the contact and triangle comparisons, including the three
+cases according to the number of active positions.
+\item[marked] Rebuild the word windows directly, perform
+the marked-walk and high-corner comparisons, and check the
+long bounds. In particular one may keep even the low pairs
+failing the test on the opposite triangle for the last of
+these calculations.
+\item[one-register] Reverse the transition graph and enumerate
+without the forward search's reachability restriction.
+Re-evaluate the scores and compare the lists themselves.
+\item[closed] Recompute every eligibility bit and eligible
+side amount by a separate traversal. Sum costs explicitly
+over walks with every possible root. There are
+\(200\,492\,629\) rooted triangular and \(1\,134\,916\,871\)
+rooted quadrangular tests. Both maxima are zero.
+\item[radial] Reconstruct the \(2\,662\) compensations,
+test coverage of the observation requests, check the bounds
+for omitted cases and recover the close comparison of
+Section~\ref{sec:openings} from the inputs.
+\item[donors] Traverse the high cycles in reverse and compare
+the whole file \file{high.tsv}, including the balance at
+each of the \(542\,030\) rows. Test the recurrence directly
+by literal enumeration on small domains.
+\item[exterior] Reconstruct the donor contact indices from
+the records and check their correspondence with the low list.
+Solve the ordinary side inequalities of
+Lemma~\ref{lem:exterior-side} in reverse order and test the
+resulting amounts in doubled units.
+\item[all-gains] Recompute the price and support bounds of
+Appendices~\ref{sec:gains} and~\ref{sec:walls} with directed
+records. The comparison includes all \(31\,800\,119\)
+low pair sides on triangles, \(617\,418\) unmarked low
+turns, \(29\,290\,023\) marked singleton observation pairs,
+all four masks at \(6\,908\,629\) marked pair sides and
+\(1\,444\,721\,040\) products at three-low runs.
+\item[wings] Enumerate the compatible pairs of wing
+observations at every positive credit. With the other terms
+fixed, set the wing prices and exterior fees to zero and compare
+the change in each opening margin with the sum of the signed
+entries.
+\item[incidences] Enumerate the low--low and low--high contacts
+anew and compare each incidence, both side amounts and the grant
+with the file used in the high-owner audit.
+\item[all-radial] Recompute the signed radial bounds from the
+individual presentations, including the joint maxima at a
+common corner and the cases with disabled levels.
+\item[final-sum] Reconstruct the \(36\) classes of comparisons
+in Section~\ref{sec:openings}. Sum their components and recover
+the counts and minima in the six rows of the table, checking
+the resulting \(81\,940\,982\) comparisons on integers.
+\end{description}

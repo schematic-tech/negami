@@ -1,0 +1,64 @@
+low.txt counts by degree {4: 95, 5: 9375, 6: 63539, 7: 23921, 8: 7269, 9: 91}
+high.txt counts by degree {4: 82, 5: 21789, 6: 331937, 7: 144554, 8: 42696, 9: 972}
+Duty blocks, columns negative, zero, positive
+0 [39, 170, 5119]
+210 [5279, 2104, 2579]
+300 [5630, 25290, 10522]
+400 [544, 13050, 7756]
+500 [11, 710, 1713]
+600 [91, 30, 194]
+700 [0, 1, 1]
+710 [3, 0, 96]
+720 [0, 1, 0]
+730 [0, 441, 2183]
+740 [0, 227, 285]
+outside high formulas [0, 204, 9758]
+z0 numerator 16104331624400
+specified I by T/S-minus-T/O [135, 172, 8] omitted {39223, 39224, 39225, 39226, 78861, 78862, 124061, 124062}
+Donor order agrees at 28997078 raw LL contacts, multiplicities {1: 27943442, 2: 522924, 4: 1947}
+trade decreases 4, matching counterpart presentations 166, distinct keys 166
+domain raw LL/LH, eligible LL/LH, direct LL/LH, reflected LL/LH [28997078, 201925326, 19354374, 135987212, 9945668, 69354357, 9408706, 66632855]
+ordinary mark images 4521456 record ids 357672, home 192 shift 96, payer 240 hazard records 103296, low hit 28121
+built extensions directed P3 63577223 P4 13811017, max widths 5335 2658, fixed [13076, 1552], pooled 937/38, strengthened 78, Y in -44555292..18199429
+Marked singleton H-H records 29290023, possible opposite low 1284802
+J names on exact readings 8946, unique observations 447, named slots 1055, conditional links 10577, turns 6940, trade turns 170
+High spokes 135987212, most low choices 5335
+H199323 low choices per spoke [246, 34, 141, 192, 88]
+Exact LH 135987212, marked 34511406, low pairs before matching at triangles 8245007459, marks 3746260179, largest mark 7064964
+Conditional entries without eligible radial 611, without eligible internal side 0, reachable 7440
+P triangles admitted 534454542
+P triangles with specified prices 1520608
+matched conditional table entries 7440
+positive conditional claims 6440
+matched trade entries 170
+strictly negative trade entries 3
+W common middle joins 2617346295
+specified W joins 4514927
+W joins with negative duty 268
+unspecified selected W joins checked against wall.rules 62393228
+distinguished marked spokes with an extension 532004
+ordinary marked spokes tested for a lower amount after no match 24793106
+P triangles with negative base payment 530598267
+P triangles at the lower truncation 406405231
+P triangles reusing a low radial slot number 81641
+H199323 turn 4 reduction conditions 3590
+H199323 same-row opposite matches 4
+other high turns with possible increase 215745
+declarations checked by literal cyclic enumeration 75543
+specified W joins paying less than A0 before maximization 266
+High declarations 542030, compensations 2662, widest start 171
+Reduced cyclic word tests starting at a compensation 2662
+Negative balances 0, below one ppb 1
+H 32485 balance 34077196800000 width 3 qq 0
+H 12252 balance 69190848000000 width 1 qq 0
+H 6025 balance 107930534400000 width 2 qq 0
+H 10204 balance 135142041600000 width 12 qq 0
+H 59422 balance 161583436800000 width 15 qq 0
+H 270515 balance 226226419200000 width 7 qq 0
+H 8839 balance 264869568000000 width 1 qq 0
+H 26740 balance 318359808000000 width 1 qq 0
+H 279614 balance 581442854400000 width 11 qq 0
+H 279615 balance 581442854400000 width 11 qq 0
+H 13978 balance 4360375873889280 width 15 qq 0
+H 45101 balance 9134622007050240 width 1 qq 0
+PASS

@@ -1,0 +1,23 @@
+Physical windows 1200816 22711152
+fees {"A": 274078, "E": 25580, "F": 122978, "J": 13228, "L": 53240, "P": 172901, "Q": 46541, "Z": 25572}
+owners {"E": 16046, "G": 239}
+angles {"H": 321964, "Y": 579180}
+extra {"B": 663, "D": 11}
+roles {"R": 47680}
+marks {"Q": 4988, "V": 4865}
+skew {"P": 766572}
+Price keys and supports checked
+arm directed pair excesses 92223, positive deltas 56877 / mirror classes 28448
+A directed paths 3948052 complete 594808 exact max 0 open peak 93804480000000 returns 488340/244227 mirrored
+B directed paths 9107993 three 584636704 cycles 2319745 peak 0 returns 38552/19340 mirrored
+active 176942 tags 14487 rows with tag 0 162456, corners 1312624 (656478 up to reflection), doubly marked 6829 (3439 up to reflection), marked steps 31856
+low.txt cold and active rows [12343, 91947], slots 654907
+high.txt cold and active rows [457266, 84764], slots 3463089
+LL raw 28997078 retained 19354374 nonzero grants 2540610
+LL direct then reflected, marks 0..3 [7778006, 427595, 457831, 1282236, 7209302, 471757, 468320, 1259327]
+LL sums after, before, grant [-2512753873477440406984, -2505225215521673556712, 2182996969411555996080]
+LH raw 201925326 retained 135987212 nonzero grants 16310165
+LH direct then reflected, marks 0..3 [52235552, 4547311, 4336227, 8235267, 49240254, 4558955, 4738325, 8095321]
+LH sums after, before, grant [-24263031371063827956368, -24143274350867996256082, 15883974394643096370516]
+Compared 6213663440 bytes
+Independent incidence stream PASS

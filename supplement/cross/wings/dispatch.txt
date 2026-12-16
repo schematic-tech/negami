@@ -1,0 +1,10 @@
+Duty 171381 overrides T 21350 W 145980 walls H 2323376 E 10055267
+Signed transfers with negative, zero and positive costs
+I default [0, 2610548, 9080]
+I observed [0, 376148, 37670]
+P3 [742, 62741164, 858332]
+P4 [0, 27633911, 605]
+W selected exterior [8, 3799939, 333]
+Long [0, 74976, 2]
+98143458 comparisons
+PASS

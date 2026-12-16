@@ -1,0 +1,58 @@
+raw {"A": (-93804480000000, 90181449083880, 274078), "E": (-241203914053615, 202281276829500, 25580), "F": (15, 167529818824139, 122978), "J": (0, 39569142766996, 13228), "L": (1, 35528334726265, 53240), "P": (-94558031983800, 97796159986353, 172901), "Q": (-186498607177058, 149688000000000, 46541), "Z": (54, 130654545160588, 25572), "q": (-237033662342400, 268934870773800, 19645)}
+25*27D upper 134719200000000000 vs 2^59 576460752303423488
+raw triple 1200816 slot total 219384
+Distinguished records 192
+Guard literal records 3072648 E/G/D [3071568, 22944, 720] groups 198312 extrema -8376614241 -8376614242 -8376614243 -12532977283 exact integral needed 8376614241
+cut 95000 floor 9849001 remainder 772992
+cut 125000 floor 39849001 remainder 772992
+cut 140000 floor 54849001 remainder 772992
+cut 140175 floor 55024001 remainder 772992
+A Q L J Z F E [274078, 46541, 53240, 13228, 25572, 122978, 25580] signed 60838 joint 172901
+arm ceiling ties 4426
+positive compatible tight by marks [[1574570, 759241, 48844], [151122, 103617, 10909], [193860, 193860, 5667]] excess [0, 0, 0]
+projected mark steps 92896 edges 9107993 short maxima [292646067436800, 528053602044823, 777267296422534]
+twice long rate 224532000000000 potential peak 201082270292596
+maximum double marked join with positive Z 270466212049892
+marked joins 9126507 endpoint pairs 5051233 heavy halves 2682
+four joins 2319753 ties 14572 max 0
+five prefixes 337422 returns 57557 ties 2 tested max 389897680506708
+T walks 3949220 returns 595214 ties 63922 open peak 93804480000000 extra 244227
+arm costs 53240 tags 13228 pairs 46209 owe 28448 fees 1655
+Q exact two-step paths 9107993
+Q actual paths [295857271, 10365939, 1266044, 31489, 19] extra 19340
+endpoint restore 4862 affected fees 4813
+orbits 68 roots 83343 nodes 1847894 transitions 82241386 records 6368489
+normalized angular states 180830
+tags 650120 src 558634 dst 558634 listed joins 1975395
+Real table bounds mc=685789020314709 ma=216881405743305 debit=146323033718400 maxjoin=861460467436800 25steps=38681237193787725 INF=576460752303423488
+Step images [aligned, both records cached, repeated placements, cached zero, cached mark] [56081856, 6028394, 96, 325189, 960898]
+Verified 6368489 cached records and shifts.
+Weighted literal records in graph 28 weighted tags 4
+J 13228 L 53240 matched 221768 D 28448 projected 1655
+T pairs with missing third 2182820 maximum 93804480000000
+Q joins 9171877 paths [7371171, 5014484, 31500, 31481] peak 216881405743305
+D 199584000000000 E 60838 P 172901 A+Q 320619 forced 353404 projected starts 117686
+Support [listed, triangular returns, marked returns, endpoint dominated, positive P losses] [320619, 334064, 19340, 89837, 5066]
+Return union 353404 explicit 263567 deductions 28448 q 60838 positive defaults 2384
+anchored 783 cumulative 19523 roots/visits/eligible/ties/extra/states/mirrors [54, 866428, 77336, 0, 9041, 1068299, 18]
+anchored 733 cumulative 34933 roots/visits/eligible/ties/extra/states/mirrors [54, 1114336, 61656, 0, 9291, 1180534, 18]
+Distinct anchored declarations 34933
+Reverse visits/returns/restorations/strict/at cutoff [8230582529, 52198590, 35553128, 32075326, 0]
+Distinct weighted declarations 15655409
+Weighted register 15655409 nested [3193929, 4404885, 10441830, 15578986, 15650803] active 176942 tags 14487
+Degrees [0, 0, 0, 0, 251, 113228, 7067296, 6531397, 1807205, 135272, 755, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Counts [cold, active, slots, marks, between marks, between triangles] [[12343, 91947, 654907, 37489, 5076, 585005], [457266, 84764, 3463089, 241968, 18737, 2997890], [638778, 230, 4117892, 279178, 16282, 3575818], [14370080, 1, 96137504, 6507493, 279989, 83402507]]
+Minimum rates by class and beyond 140 [-365570, 9650152, 39000005, 55000061, 75051462]
+Cut equalities [0, 0, 0, 0, 0, 0, 0, 0]
+Cut 0 nearest below 617404 at or above 23295647
+Cut 1 nearest below 2513660 at or above 4470763
+Cut 2 nearest below 5483262 at or above 1660973
+Cut 3 nearest below 3588443 at or above 1470144
+Cut 4 nearest below 1995437 at or above 131445116
+Cut 5 nearest below 1624809416 at or above 2558881644
+Cut 6 nearest below 120211220 at or above 85307760
+Cut 7 nearest below 96091340 at or above 880647168
+Remaining active [(0, 132995, 20844712351392, 62696235)], extra rows 76423
+reserve minimum numerators d4..d11 [3337050866688, 2669643567360, 2002236268032, 1334828968704, 667421669376, 14370048, 124975492424132, 1345253958644500]
+Target multiplicities [15620476, 34915, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] matched uniform and extra [30327, 4606]
+PASS

@@ -1,0 +1,30 @@
+physical 49560 1200816 22711152
+orbits 46541 92896 literal steps 4459008 joins 2454672
+orbits 15961 31856 literal steps 1529088 joins 4573392
+active owners 176942 D4 Q,R,B,D [4988, 47680, 663, 11] maxima 7584192000000 16964640000000
+walk joins 9107993 p1,p2 149688000000000,292646067436800
+up to 1 joins, doubled 292646067436800
+up to 2 joins, doubled 528053602044823
+up to 3 joins, doubled 777267296422534
+long potential max 201082270292596
+U480 paths4 and pentagons [295857271, 1170724, 31470, 2682, 337422, 57557] maxima 0 389897680506708 extra 19340 literal 1850424
+D4 walks [941926, 2045, 12954342, 820227, 82074] maxima [87040978967, 87040978968, 87040978968]
+high literal keys 4521456 marked minimum 9100000
+D mixed counts [14878329, 13811017, 1444721040, 87963888, 3039909] maxima [7499259, 14499714, 18199429, -5318936736] peak |p| 11558373
+raw triple 1200816 slot total 219384
+A Q L J Z F E [274078, 46541, 53240, 13228, 25572, 122978, 25580] signed 60838 joint 172901
+arm ceiling ties 4426
+T walks 3949220 returns 595214 ties 63922 open peak 93804480000000 extra 244227
+arm costs 53240 tags 13228 pairs 46209 owe 28448 fees 1655
+Q exact two-step paths 9107993
+Q actual paths [295857271, 10365939, 1266044, 31489, 19] extra 19340
+endpoint restore 4862 affected fees 4813
+normalized angular states 180830
+input owners lines 16285
+input angles lines 901144
+input marks lines 9853
+input roles lines 47680
+input skew lines 766572
+input extra lines 674
+comparison all literal initial and D4 entries and 192744 marked endpoint records passed
+PASS

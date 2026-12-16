@@ -1,0 +1,143 @@
+\section{A sufficient set of local inequalities}\label{sec:criterion}
+
+This section isolates the mathematical certificate. It explains
+why a verification on bounded data suffices even for covers of
+unbounded fold and with arbitrarily long faces.
+
+\subsection{Classes and amounts}
+
+Classify the owners of the contact map using the score of
+\eqref{eq:ledger-owner}. Use the same chosen reading throughout.
+\[
+\begin{array}{cll}
+\toprule
+ \text{Class} & \text{Condition on } 12 S'/(d U) &\text{Designation}\\
+\midrule
+ L & \text{below }9\,650\,000 &\text{low}\\
+ H & \text{from }9\,650\,000\text{ up to but excluding }39\,000\,000
+       &\text{high}\\
+ E & \text{at least }39\,000\,000 &\text{exterior}\\
+\bottomrule
+\end{array}
+\]
+Write \(N=H\cup E\). The exterior is the full remaining class.
+We apply these symbols both to declarations and to actual
+vertices with those declarations. Appendix~\ref{sec:roster}
+proves that the tables of \(104\,290\) low and \(542\,030\) high
+declarations suffice. Repetitions of a declaration are allowed.
+We call a face short at lengths three and four, and long otherwise.
+
+At every turn after a slot \(i\) of a low owner assign a default
+amount \(X_i\) and a correction \(y_i\). At a contact between
+two low owners use two signed prices \(p_D\) and \(p\).
+For either price \(P\), let \(P(i,j,g)\) be the price when the
+first end is slot \(i\), the opposite end is \(j\) and the chart
+\(g\) takes the opposite frame to the first. Use
+\begin{equation}\label{eq:criterion-reversal}
+ P(j,i,g^{-1})=-\sigma(g)P(i,j,g).
+\end{equation}
+On the side of the contact following \(i\) take the price with
+a plus sign and on the preceding side with a minus sign. This
+makes sense without choosing a preferred end. Indeed, the side
+sign at the other end is the first sign multiplied by
+\(-\sigma(g)\). Count the signed amount once per side. In
+particular the two prices separately sum to zero over all sides
+of all such contacts.
+
+For any face \(F\) let \(X(F)\) be the sum of \(X_i\) on its
+low turns and the signed \(p_D\) on its low--low sides. Define
+\(Z(F)\) likewise with \(y_i,p\). These sums always use the
+default \(X_i\). Some calculations will use a different price
+\(X_i^*\) in a particular triangular configuration. They must
+include the effect of that change on the comparison with the
+default.
+
+On each contact between \(L\) and \(N\), called an exposed
+contact, put one signed boundary charge on each side. The two
+charges on this contact must have nonnegative sum. Use \(D(F)\)
+for their sum on \(F\), taking only the sides on that face.
+When a charge is increased by a compensating payment, use
+the increased charge here and include the payment in the
+bill of its source.
+
+Finally allow a net grant \(G(F)\) to each face. This is a signed
+allocation with a single global budget. It includes
+amounts from non-low owners and transfers among faces, with
+any debit for a transfer counted at its source. No separate
+sign condition on \(G(F)\) is needed. A positive receipt must
+be funded even if its source and destination are incidences
+of the same face. The total available from non-low owners
+is their balance \(a(v)\) from \eqref{eq:ledger-units}.
+
+\begin{proposition}\label{prop:criterion-test}
+The following inequalities with the preceding sign and incidence
+rules are impossible on the contact map of a finite planar cover.
+\begin{align}
+ a(v)+\sum_{i\text{ at }v}(X_i+y_i)&\ge 0 && (v\in L),
+     \label{eq:criterion-low}\\
+ \sum_F G(F)&\le \sum_{v\in N} a(v),
+     \label{eq:criterion-bill}\\
+ X(F)+Z(F)+D(F)&\le b(F)+G(F)&& (F\text{ short}),
+     \label{eq:criterion-short}\\
+ Z(F)+D(F)&\le 67\,000\,000\,k+G(F)&& (|F|=k\ge5),
+     \label{eq:criterion-long}\\
+ X(F)&\le 19\,057\,632\,k&& (|F|=k\ge5).
+     \label{eq:criterion-long-X}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Summing over the low vertices counts every low turn once.
+Add the two cancelling sums of signed prices, then add the
+nonnegative total of the exposed charges. With
+\(A=86\,057\,632\) we obtain
+\begin{align*}
+0 &\le \sum_{v\in L}a(v)+\sum_F\bigl(X(F)+Z(F)+D(F)\bigr)\\
+  &\le \sum_{v\in L}a(v)+\sum_{F\text{ short}} b(F)
+       +\sum_F G(F)+ A\sum_{k\ge5} k f_k\\
+  &\le \sum_v a(v)+\sum_F b(F)+ A\sum_{k\ge5} k f_k\\
+  &=-24c_0-\sum_{k\ge5}(W_k-Ak)f_k <0 .
+\end{align*}
+The third line uses \eqref{eq:criterion-bill} and the
+nonnegativity of \(b\) on long faces. The last line follows
+from Proposition~\ref{prop:ledger-balance}. In particular, the
+strict term from the sphere is present even when all faces
+are short and every individual comparison is tight.
+\end{proof}
+
+\subsection{How the comparisons are divided}
+
+On a mixed short face, take the maximal runs \(R\) of successive
+low corners in the cyclic order. Use \(I,P,W\) for runs of
+length one, two and three. Each has two exposed sides. Write
+\(X_R,Z_R\) for just its turns and its internal low--low
+sides, and \(D_R\) for the charges on its two exposed sides.
+Thus all three face amounts split into sums over runs. The
+possible patterns, up to cyclic order and reversal, are as
+follows. The letters describe positions, without any assertion
+that vertices at distinct positions are distinct.
+\[
+\begin{array}{ccl}
+\toprule
+ |F| & \text{Mixed patterns} & \text{Corresponding runs}\\
+\midrule
+ 3 & LNN,\ LLN & I,\ P\\
+ 4 & LNNN,\ LLNN,\ LLLN,\ LNLN & I,\ P,\ W,\ I+I\\
+\bottomrule
+\end{array}
+\]
+In the last pattern one must account for both runs using
+the allowance of a single face. On long faces we bound the
+corrections by local amounts at slots, without restricting the
+number of consecutive low corners.
+
+Section~\ref{sec:closed} treats \eqref{eq:criterion-low} and
+short faces entirely in \(L\). Section~\ref{sec:levels} constructs
+the exposed charges. Sections~\ref{sec:donors} and
+\ref{sec:exterior} bound the expenditure at non-low owners.
+Section~\ref{sec:openings} uses these bounds, the allowances
+on short faces and the transfer rules to give
+\eqref{eq:criterion-bill}--\eqref{eq:criterion-long}.
+The last bound \eqref{eq:criterion-long-X} follows from
+Lemma~\ref{lem:marked-long}. The appendices give the underlying
+enumerations and the justifications for the extra payments.

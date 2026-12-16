@@ -1,0 +1,160 @@
+\section{Potentials at exterior owners}\label{sec:potentials}
+
+Fix an exterior owner \(v\). At the low end of each contact
+with \(v\) we charge a fee on each side. The fee can be negative.
+We shall bound the sum at \(v\) by moving part of a fee from
+one side to the other, as in Section~\ref{sec:exterior}.
+Here the choice of how much to move can depend on the declaration
+at \(v\), but must work simultaneously at all its turns.
+
+\subsection{Fees and available amounts}
+
+Index the radial sides as in Section~\ref{sec:exterior}.
+Thus \(s=2i+b\) with \(b=0\) before slot \(i\) and \(b=1\)
+after it. A row \((i,b,j,p,q,z)\) of \file{certificate/exterior/fees.txt}
+assigns the fee \(z/\Lambda\) to \(s\) for the name \((j,p,q)\).
+The name \((0,0,0)\) gives the default \(f_s\), zero if absent.
+There are two kinds of specific name.
+\begin{itemize}
+\item A triangle with two lows and one exterior has name
+\((0,2k+t,0)\). Here \(k\) is the index of the internal low
+contact and \(t=0\) after its first slot, \(t=1\) before.
+Use the actual side and the two exposures determined in
+Section~\ref{sec:openings}.
+\item A quadrangle with three lows and one exterior has name
+\((j,p,q)\), with middle turn \(j\) and directed arms \(p,q\)
+as in Appendix~\ref{ssec:walls-arms}.
+\end{itemize}
+Call a face \emph{named} if its specific name occurs in the
+table. A specific entry at \(s\) replaces \(f_s\), even if the
+entry is zero. In all other cases use \(f_s\). In particular
+a long walk uses only defaults. Write \(f_s(F)\) for the fee
+so obtained. Write \(A_R\) for the sum over the
+exposures of \(R\) facing exterior owners, and \(A(v)\) for
+the sum over both sides of all contacts of \(v\) with lows.
+Both sums count occurrences.
+
+Every named face has just one exterior corner. On such a face put
+\begin{equation}\label{eq:potentials-residual}
+ \Delta_F=\frac{a_F}{U}+\alpha_v-p_F,\qquad
+ (a_F,p_F)=
+ \begin{cases}
+  (12r_F,e_3)&\text{on a triangle},\\
+  (12r_F+6r_e+6r_{e'},\omega_R)&\text{on a quadrangle}.
+ \end{cases}
+\end{equation}
+Here \(e,e'\) are the two internal low contacts of the quadrangle.
+The opening test uses \(p_F\) out of the joint amount
+\(a_F/U+\alpha_v\).
+Its remainder \(\Delta_F\) is nonnegative by
+Lemma~\ref{lem:gains-ep} and \eqref{eq:walls-exterior}.
+Put \(\Delta_F=0\) on all other faces.
+
+\subsection{Simultaneous potentials}
+
+\begin{lemma}\label{lem:potentials-total}
+At each exterior owner,
+\[
+                 A(v)+\sum_{F\text{ at }v}\Delta_F\ge-\Xi_v .
+\]
+\end{lemma}
+
+\begin{proof}
+For every possible named face with exposures \(s,t\) choose
+an amount \(J_F\) as specified below. We use
+Lemma~\ref{lem:side-balance} with \(h=0\) to find potentials
+satisfying
+\begin{equation}\label{eq:potentials-test}
+ \lambda_{\bar s}=-\lambda_s,\qquad
+ \lambda_s\ge-f_s,\qquad
+ \lambda_s+\lambda_t\ge -f_s(F)-f_t(F)-J_F .
+\end{equation}
+Adding \(\lambda_s\) to each fee makes every default nonnegative
+and bounds the sum on a named face below by \(-J_F\).
+Each physical contact with a low supplies one occurrence of
+each side, so the potentials cancel. This gives
+\(A(v)\ge-\sum_{F\text{ named at }v}J_F\), even if addresses
+or positions repeat. It remains to exhibit the potentials
+and to bound the sum of the \(J_F\).
+
+\paragraph{Registered declarations.}
+For each exterior declaration in \(\mathcal R^*\) take one
+system containing all compatible turns and placements. Use
+\[
+ J_F=\frac{1}{U}\max\{0,a_F+\lfloor U\alpha_v\rfloor-Up_F\}.
+\]
+This rounds the remainder in \eqref{eq:potentials-residual}
+down to a multiple of \(1/U\) and takes the positive part.
+Thus \(J_F\le\Delta_F\) on every actual face.
+
+For a triangle write \(i,i'\) for the internal slots in their
+retained order, \(g\) for the chart from the second frame to the
+first, and \(u,w\) for the corresponding exposed slots.
+In the first frame the cyclic list of step initials, starting
+at the exterior turn, is
+\[
+\begin{array}{c|ccc}
+ \text{after }i & e_u & gXe_w & Xe_i\\
+ \text{before }i& g e_w & Xe_u & e_i .
+\end{array}
+\]
+Indeed the step at the first low is \((Xe_i,e_u)\) after
+\(i\) and \((Xe_u,e_i)\) before \(i\). Exchanging the internal
+record and transporting the second low gives the other step
+in each row. Match the first two initials at the exterior turn
+in all \(96\) charts, taking \((a,b)\) to \((Rb,Ra)\) on
+reflection. Keep all matches, including ties. The low signs
+remain native. Use both flanks and the tag of the matching
+turn to compute \(12r_F\) by \eqref{eq:initial-direct}.
+A failed necessary window at an opposite join excludes the
+placement. None of the named triangles has a fixed direct
+reversal, as checked from the contact flags.
+
+On a quadrangle match the last step of \eqref{eq:walls-steps}
+in the same way. Use the actual exterior activity bit for
+\(a_F\), and the minimum over statuses in \eqref{eq:walls-floor}
+for \(\omega_R\). As there, one may take the positive part
+of the trial face slack, since \(r_F\ge0\) on every actual face.
+
+\paragraph{Omitted declarations.}
+Use one common system for all declarations outside
+\(\mathcal R^*\). They are cold and have \(\alpha_v=B_0\).
+Write \(\epsilon_F=1\) if the exterior turn meets a distinguished
+slot, zero otherwise. For a step \((a,b)\) the two slot records
+are \(Xa,b\). Membership in the orbits of \eqref{eq:roster-pattern}
+is invariant under a change of chart, so the step determines
+\(\epsilon_F\). Use
+\[
+ J_F=17\,000\,000\epsilon_F+B_0-p_F+
+       \begin{cases}
+        e_3^{\rm g}&\text{on a triangle},\\
+        \lfloor a_F/U\rfloor&\text{on a quadrangle at cold status}.
+       \end{cases}
+\]
+By Lemma~\ref{lem:gains-ep} and \eqref{eq:potentials-residual},
+\(J_F\le\Delta_F+17\,000\,000\epsilon_F\).
+Each turn has at most one name and each distinguished slot
+belongs to two turns. Summing over the named faces at \(v\)
+gives \(17\,000\,000\sum_F\epsilon_F\le34\,000\,000N_D=\Xi_v\).
+
+\paragraph{Finite checks.}
+The \(374\) rows of \file{certificate/exterior/fees.txt} give
+\(65\) positive defaults at \(64\) slots and \(309\) specific
+entries on \(277\) triangle and \(14\) quadrangle names.
+Eighteen names have entries at both ends. There are \(141\)
+explicit zero entries. The program \file{checks/exterior/potentials.rs}
+checks the entries against the exposed slots and forms the systems.
+Of the \(15\,655\,409\) registered rows,
+\(116\,553\) match a step and \(103\,574\) of these are exterior.
+Their \(109\,161\) matching turns give \(162\,674\) placements.
+Of \(161\,326\) triangular trials, \(128\,568\) pass the window tests.
+
+Discard inequalities already implied by the initial bounds
+\(-f_s\). At slots absent from the remaining inequalities take
+both potentials zero. This leaves \(9\,661\) inequalities in
+\(7\,807\) registered systems. In the common system
+\(22\) names have \(\epsilon_F=1\) and \(123\) inequalities
+remain. All systems pass \eqref{eq:potentials-test} by direct
+substitution in units of \(1/(2\Lambda)\). The two bounds on
+the sum of the \(J_F\) give the assertion.
+\end{proof}

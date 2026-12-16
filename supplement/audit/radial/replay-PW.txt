@@ -1,0 +1,4 @@
+Selected 87243, passive 7364, aliases 18, denominator 28800000
+Native high angles in all minimizing frames 8458446, turn keys 996179
+W, P requests, matched angles, admitted, finite [10055267, 94672221, 62542322, 2157960, 13202458, 408926871, 264533570, 8532588]
+PASS

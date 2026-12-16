@@ -1,0 +1,9 @@
+Selected 87243, passive 7364, aliases 18, denominator 28800000
+Admitted incidences 29958716, signed record groups 3364866
+Low slots in exceptional high orbits 28121
+Paired allowances 6908629, equal-arm reductions 38, reversal changes 78, marked portal signatures 1105968
+Q1 checked increments 29290023 zero 1284802
+Q1 literal pairs 5986934, active Q1, mixed masks and double exterior [3275, 290842, 295080, 101440]
+Positive Q2 extras 1120532, masks, excluded exteriors, raised and absent [1252329, 1541046, 1682437, 2491702, 533704, 939053, 539430]
+I and P counts (absent, actual) [[556, 690207], [539430, 6428084]]
+PASS

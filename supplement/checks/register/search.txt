@@ -1,0 +1,23 @@
+raw triple 1200816 slot total 219384
+distinguished canonical records [[0, 175, 1036, 145, 844, 1283], [0, 175, 1046, 145, 844, 1283]]
+A Q L J Z F E [274078, 46541, 53240, 13228, 25572, 122978, 25580] signed 60838 joint 172901
+arm ceiling ties 4426
+positive compatible tight by marks [[1574570, 759241, 48844], [151122, 103617, 10909], [193860, 193860, 5667]] excess [0, 0, 0]
+projected mark steps 92896 edges 9107993 short maxima [292646067436800, 528053602044823, 777267296422534]
+twice long rate 224532000000000 potential peak 201082270292596
+maximum double marked join with positive Z 270466212049892
+marked joins 9126507 endpoint pairs 5051233 heavy halves 2682
+four joins 2319753 ties 14572 max 0
+five prefixes 337422 returns 57557 ties 2 tested max 389897680506708
+T walks 3949220 returns 595214 ties 63922 open peak 93804480000000 extra 244227
+arm costs 53240 tags 13228 pairs 46209 owe 28448 fees 1655
+Q exact two-step paths 9107993
+Q actual paths [295857271, 10365939, 1266044, 31489, 19] extra 19340
+endpoint restore 4862 affected fees 4813
+orbits 68 roots 83343 nodes 1847894 transitions 82241386 records 6368489
+normalized angular states 180830
+tags 650120 src 558634 dst 558634 listed joins 1975395
+arcs 123312980 visits 4510190657 pre-closing returns 54804810
+strict width 27976687200000, raw [0, 0, 0, 0, 867, 260438, 13315966, 14558591, 3694131, 243815, 1508, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] total 32075326
+canonical 15655409 negative 2833
+PASS

@@ -1,0 +1,7 @@
+I3 P3 I4 P4 W rest [6, 1, 7, 6, 1, 43], saturated 15
+aggregate count 618491 least (6, 9)
+outside register least after two guarded payments per distinguished slot 20016
+explicit [0, 0, 0, 0, 21, 13303, 385563, 185058, 53058, 2005] least whole increment 5
+other slots incident with a mark 63864 nonzero other E levels TT 757
+receiver matches 2588 slots 2156 bits [17, 31, 1011, 1180]
+PASS

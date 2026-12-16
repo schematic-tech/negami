@@ -1,0 +1,21 @@
+raw triple 1200816 slot total 219384
+input owners lines 16285
+input angles lines 901144
+input marks lines 9853
+input roles lines 47680
+input skew lines 766572
+input extra lines 674
+A Q L J Z F E [274078, 46541, 53240, 13228, 25572, 122978, 25580] signed 60838 joint 172901
+arm ceiling ties 4426
+T walks 3949220 returns 595214 ties 63922 open peak 93804480000000 extra 244227
+arm costs 53240 tags 13228 pairs 46209 owe 28448 fees 1655
+Q exact two-step paths 9107993
+Q actual paths [295857271, 10365939, 1266044, 31489, 19] extra 19340
+endpoint restore 4862 affected fees 4813
+normalized angular states 180830
+high true input 1370 classes 950 angles 1444 extensions 1898
+high true input 3463089 classes 1973410 angles 678682 extensions 3946454
+caps [31940939, 197510, 147148446, 2261498, 1777204, 335435, 0, 0]
+mask1 total 617418 zero 88696 ten 323775 high 105019
+mask2 total 617418 zero 87363 ten 326711 high 105533
+mask3 total 617418 zero 137238 ten 230911 high 5886

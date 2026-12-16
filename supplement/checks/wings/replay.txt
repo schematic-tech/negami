@@ -1,0 +1,6 @@
+W 90 Z 25912 Y 835 X 48101
+selected contacts 1159587, W queries 169, Y queries 1122
+Y queries with named H slot 756, raw high matches 828117
+W trials 348687 excluded 148155 min 986349920 bad 0
+Y trials 357635 excluded 227833 min 651274360 bad 0
+PASS

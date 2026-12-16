@@ -1,0 +1,132 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=28mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{newpxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxmath}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{graphicx,xcolor,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{articleblue}{RGB}{22,69,112}
+\definecolor{urlgreen}{RGB}{0,87,77}
+\newcommand{\manuscriptauthor}{Keeley Hoek}
+\author{\manuscriptauthor}
+\usepackage[unicode,colorlinks,linkcolor=articleblue,urlcolor=urlgreen,citecolor=articleblue,
+  pdftitle={Finite planar covers and the projective plane},
+  pdfsubject={A computer-assisted proof of Negami's planar cover conjecture},
+  pdfauthor={\manuscriptauthor}]{hyperref}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\-\do\_\do\/}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\base}{K_{1,2,2,2}}
+\let\file\nolinkurl
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Finite planar covers and the projective plane\par}
+\vspace{7pt}
+{\large A computer-assisted proof of Negami's conjecture\par}
+\vspace{8pt}
+{\large\manuscriptauthor\par}
+\vspace{4pt}
+15 December 2026\par
+\end{center}
+\begin{abstract}
+We give a finite system of integer inequalities to exclude every
+finite planar cover of the octahedral graph with one additional
+universal vertex. Contracting the stars of the universal label
+gives a plane map of bounded degree, in which repeated contacts
+are allowed. Two successive redistributions of the Euler defect
+give incompatible bounds on the total charge. The first uses
+local words and turns. The second uses prices for entire vertex
+neighbourhoods, signed amounts on the two sides of a contact,
+and coupled bounds on short face walks. All longer faces are
+handled by a uniform bound per position. The finite verification
+has no parameter depending on the number of sheets. The
+published reduction to \(\base\) gives the planar cover
+conjecture for connected graphs.
+\end{abstract}
+\begin{center}
+\small This proof and manuscript were prepared with \href{https://schematic.tech}{Schematic}'s proof engine \href{https://github.com/schematic-tech/math}{Hydra}.
+\end{center}
+\setlength{\parskip}{0pt}
+\begingroup
+\makeatletter
+\let\originalsection\l@section
+\def\l@section{\@dottedtocline{1}{0em}{2.2em}}
+\makeatother
+\small
+\tableofcontents
+\endgroup
+\clearpage
+\input{paper/intro}
+\input{paper/domain}
+\input{paper/strategy}
+\input{paper/ledger}
+\input{paper/criterion}
+\input{paper/closed}
+\input{paper/levels}
+\input{paper/donors}
+\input{paper/exterior}
+\input{paper/openings}
+\input{paper/assembly}
+\clearpage
+\appendix
+\input{paper/initial}
+\input{paper/marked}
+\input{paper/roster}
+\input{paper/gains}
+\input{paper/walls}
+\input{paper/wings}
+\input{paper/potentials}
+\input{paper/replay}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{ANP2}
+\bibitem[ANP1]{ANP1} D.~Y.~B. Annor, Y. Nikolayevsky and M.~S. Payne,
+\(\base\) has no \(n\)-fold planar cover for \(n<14\),
+\emph{Graphs and Combinatorics} \textbf{41} (2025), article 126.
+\href{https://doi.org/10.1007/s00373-025-02983-w}{Journal article}.
+\bibitem[ANP2]{ANP2} D.~Y.~B. Annor, Y. Nikolayevsky and M.~S. Payne,
+Three theorems on Negami's planar cover conjecture,
+\emph{Discrete Mathematics \& Theoretical Computer Science}
+\textbf{28}, no.~3 (2026), article 14.
+\href{https://dmtcs.episciences.org/en/articles/15167}{Journal article}.
+\bibitem[AR]{AR} D. Archdeacon and R.~B. Richter,
+On the parity of planar covers,
+\emph{Journal of Graph Theory} \textbf{14} (1990), 199--204.
+\href{https://doi.org/10.1002/jgt.3190140208}{Journal article}.
+\bibitem[C]{Correia} T. Correia,
+Every finite planar cover of \(\base\) has fold at least 30,
+preprint, 5 December 2026.
+\href{https://doi.org/10.5281/zenodo.24877091}{Zenodo record}.
+\bibitem[D]{Davis} C. Davis,
+Negami's planar cover conjecture, status and all-cover route,
+research note, 20 November 2026.
+\href{https://itsdavis.com/solved-conjectures/docs/negami-planar-cover-research/}{Online note}.
+\bibitem[HT]{HT} P. Hlin\v en\'y and R. Thomas,
+On possible counterexamples to Negami's planar cover conjecture,
+\emph{Journal of Graph Theory} \textbf{46} (2004), 183--206.
+\href{https://doi.org/10.1002/jgt.10177}{Journal article}.
+\href{https://thomas.math.gatech.edu/PAP/cover.pdf\#page=4}{Authors' version, reduction on p.~4}.
+\bibitem[KK]{KK} P. Klav\'ik and K. Klav\'ikov\'a,
+Existence of admissible planar semicovers of \(\base\),
+preprint, December 2026.
+\href{https://arxiv.org/abs/2612.20189}{arXiv:2612.20189}.
+\bibitem[N]{Negami} S. Negami, The spherical genus and virtually
+planar graphs, \emph{Discrete Mathematics} \textbf{70} (1988), 159--168.
+\href{https://doi.org/10.1016/0012-365X(88)90090-8}{Journal article}.
+\end{thebibliography}
+\end{document}

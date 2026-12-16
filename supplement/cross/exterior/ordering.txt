@@ -1,0 +1,5 @@
+Contact indices 28997078 extra charts by mark mask [213913, 0, 0, 314852] slots by stabilizer order [0, 645857, 8956, 0, 94]
+Radial support by mark plus twice the membership bit [64314, 0, 0, 0]
+Dominated 26668435 of 31800119 retained by membership [3486965, 1602998, 41721] coincident radial codes [0, 0, 0, 2167]
+Reverse relaxation changes [11283, 40, 2, 0] nonzero witness entries 583774
+PASS least doubled margins by singleton, mark and retained pair [0, 0, 0] tight [925830, 16874, 3486979]

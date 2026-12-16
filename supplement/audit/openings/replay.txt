@@ -1,0 +1,5 @@
+Fixed direct triangular price pairs 10424, singleton replacements 315
+Nonzero 740, unselected 600, unused positive e37 on T, nonzero 300 [285, 8, 0, 28680]
+Singleton unspecified 1,2 and visible 1,2 with H matches 2,1 [82424, 82454, 204806, 209012, 209012, 204806]
+Exterior fee entries by default, triangle, quadrangle [65, 292, 17]
+PASS

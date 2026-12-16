@@ -1,0 +1,103 @@
+\section{Strategy and notation}\label{sec:strategy}
+
+The contact map retains the constraint that each rim vertex
+uses each permitted target exactly once. It also gives a way
+to test this constraint at both ends of an edge and around
+several consecutive corners of a face. We explain how to turn
+these tests into a contradiction.
+
+\subsection{Why separate the short faces?}
+
+In a triangulation of the sphere the sum of the degree defects
+\(6-d\) is twelve. Marks allow a similar argument in the presence
+of quadrangles. Give an owner the defect \(12-2d-m\), where \(m\)
+is the number of marked corners. Euler's formula makes the
+total at least \(24\). Long faces increase it still further.
+Thus the objective is to find local constraints forcing the sum
+of the defects to be nonpositive.
+
+A bound on the defect at one owner would lose too much.
+For example, the face after a slot may force a specific ordered
+triple at the opposite owner. Its effect is invisible if one
+counts only the lengths of strips at the first owner. We make
+two successive redistributions to retain information of this
+kind.
+
+\begin{enumerate}
+\item Start with the negative of the defect, scaled by
+a positive integer. Use prices for the turns and ends of
+contacts. On summing, the resulting terms are bounded by
+allowances on faces. Keeping the differences between bounds
+and actual amounts gives the nonnegative quantities \(b(F)\)
+of Section~\ref{sec:ledger}. The resulting owner quantities
+\(a(v)\) and the \(b(F)\) have a strictly negative sum.
+
+\item For owners with little available charge, register the
+whole declaration. Add an amount to each turn to make the
+resulting owner balances nonnegative. The cost of doing this
+is a demand on the face containing the turn. A signed price
+at a contact can move part of this demand to its other side
+without changing the total. At a contact with an owner of
+larger balance one can also draw on that balance. We use
+these freedoms to pay the demands on all triangles and
+quadrangles. On longer faces it suffices to control the cost
+per position, using the extra defect already present there.
+\end{enumerate}
+
+The main issue in step two is the simultaneous use of different
+local bounds. For example, a single high corner in a triangle
+with two low corners sees two contacts, but can pay a given
+corner allowance only once. Conversely, both sides of one
+contact may require a payment. The proof uses the cyclic
+list at an owner to bound the total bill for all its turns,
+and the face walk to specify which receipts can be used.
+Testing more local configurations than actually occur is safe
+when checking an upper bound on the bill or a lower bound on
+the resources. Any exclusion from the tests needs a separate
+justification.
+
+\subsection{Reading the certificate}
+
+Here is a guide to the main quantities. Symbols for prices
+in the first redistribution are local to that calculation.
+In particular the record operation \(X\) in
+Section~\ref{sec:domain} is distinct from the later turn
+amount \(X_i\).
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+\(v,i,F,k\)& Owner, slot in its chosen order, face, length of the face walk.\\
+\(d,m,c\)& Number of slots, number of marks and defect \(12-2d-m\) at an owner.\\
+\(S',r_e,r_F\)& Score at an owner, slack on a contact and slack on a face
+  in the first redistribution.\\
+\(a(v),b(F)\)& Owner balance and face allowance, with each face
+  receiving half the contact slack on each side.\\
+\(L,H,E,N\)& Low, high, exterior and non-low (\(H\) or \(E\)) owners.
+  The letters refer to a score per slot.\\
+\(S,O\)& Two parts of the low list, called selected and other.
+  Every comparison includes both parts or specifies which one it concerns.\\
+\(i,+\) and \(i,-\)& Sides after and before slot \(i\). The turn with
+  index \(i\) is the corner after that slot.\\
+\(X_i,y_i\)& Default turn amount and correction on a low owner.\\
+\(p_D,p\)& Signed prices on a contact between low owners.\\
+\(X(F),Z(F)\)& Sums using \(X_i,p_D\) and \(y_i,p\) respectively.\\
+\(\alpha_v,\Xi_v\)& Allowance at each turn and reserve for the whole exterior owner.\\
+\(D(F),G(F)\)& Boundary charge and net grant at a face.\\
+\(R=I,P,W\)& A maximal run of one, two or three low positions on a mixed
+  short face. Subscripts \(R\) restrict amounts to that run.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+We use parts per billion as units for \(a,b\) and the second
+redistribution. To pass from the first tables to these units
+multiply by \(12/U\), with \(U=2\,395\,008\). There is an integer
+scale \(\Lambda=179\,625\,600\,000\) with
+\(\Lambda/U=75\,000\) and \(\Lambda/D_1=6\,237\), where
+\(D_1=28\,800\,000\) is the denominator used for several of
+the additional prices. A half share may be handled at
+\(2\Lambda\). In particular, testing a non-strict inequality
+at equality requires no tolerance.

@@ -1,0 +1,28 @@
+scaffolds pairs triples (4096, 49560, 1200816)
+Fit4 independent 22711152
+rep=92896 literal=4459008 joins=2454672
+rep=31856 literal=1529088 joins=4573392
+active=176942 ids=192744 initial B max=Some(149688000000000) hot N max=Some(7584192000000) hot z max=Some(16964640000000)
+arcs=9107993 p1,p2=[149688000000000, 292646067436800]
+max weight of at most 1 joins, incoming = 292646067436800
+max weight of at most 2 joins, incoming = 528053602044823
+max weight of at most 3 joins, incoming = 777267296422534
+incoming dual max=201082270292596 M=224532000000000
+direct 4 paths=584636704, listed=2319745, max=0, over_half physical=61072 literal exceptions=1850424
+pentagon threshold=139708800000000 heavy pairs=5397, listed returns=96481, max=389897680506708
+D4 counts [2045, 1599129, 161380] maxima [87040978967, 87040978968, 87040978968]
+high cold/tag0/tag+ [201888, 40080, 0] high literal keys=4521456 least=9100000
+low cold/tag0/tag+ [9306, 25852, 2331]
+third-window visits=13811017 products=1444721040 projected=87963888 cases=3039909 peak=(-5318936736, [1585, 1586, 1]) rates=[7499259, 14499714, 18199429] literal keys=192744
+Marked defaults 2 passive 7364
+raw=28997078 nonzero p=4277590 x_peak=7499259 pD_peak=11558373
+E n=74978 negative=0 min=81956161476937440 at=8231,1
+H-envelope n=74978 negative=0 min=3544556269826880 at=12872,0
+LL-allraw n=7442325 negative=0 min=238636647184320 at=4045373,1
+X-one-allraw n=7442325 negative=0 min=0 at=478718,0
+X-pair-allraw n=7442325 negative=0 min=0 at=3602788,0
+turn n=37489 negative=0 min=1435572158414720 at=2894,0
+k=5, W*lambda=77484439642762800000, residual=193670729866800000, delta=261361322674837200000
+k=6, W*lambda=338845762317600000000, residual=246096839622124800000, delta=415650410218800000000
+constant increment=415650410218800000000 residual=400192256436220800000
+Independent marked walks, high corner and long inequalities PASS

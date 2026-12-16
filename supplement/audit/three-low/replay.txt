@@ -1,0 +1,17 @@
+Exterior four-word patterns in minimum centre frames 692929
+Selected eligible contacts 1159587, SSS paths 10055267
+High rules 2323376, targets 145980, marked wing receipts 6
+Y receipt [20866, 530957, 8089498] (pairs, excluded, tight) [540, 310, 0]
+Y receipt [20866, 3297173, 8089498] (pairs, excluded, tight) [1674, 1138, 0]
+Y receipt [20866, 3306349, 8089498] (pairs, excluded, tight) [918, 586, 0]
+Y receipt [20866, 3314869, 8089498] (pairs, excluded, tight) [1836, 1070, 0]
+Y receipt [20866, 8090658, 8089498] (pairs, excluded, tight) [351, 231, 0]
+Y receipt [20866, 8090662, 8089498] (pairs, excluded, tight) [351, 209, 0]
+Wing lookups 277 selected 11519 high, total [5670, 3544, 0]
+Enumerated W-E keys 3785596 duplicates 14684
+Impossible H, targeted H, positive target, unmodified H, E (00,01,10,11), negative target [7897307, 2243, 1540, 2155717, 6269671, 0, 0, 3785596, 11] unused 0 receipts 6 angle slots 5
+Marked charge multiplicities {4876: 1, 4912: 1, 4924: 1, 12433: 212, 20866: 88}
+H count 2157960 zero 0 negative 0 minimum Some((56138914342392, [20887, 6804235, 7800463]))
+E four words count 3785596 zero 0 negative 0 minimum Some((152414997452812, [20866, 8090662, 8089498]))
+E enumerated count 3785596 zero 0 negative 0 minimum Some((152414997452812, [20866, 8090662, 8089498]))
+PASS

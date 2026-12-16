@@ -1,0 +1,7 @@
+ordered, direct tie, reflected tie [2285568, 184320, 184320]
+eligible 19354374
+fixed direct by mark bits [10424, 0, 0, 2652]
+fixed reflected by mark bits [785, 408, 189, 170]
+reflected with nonzero price [180, 316, 159, 0]
+reflected with unequal base sides [697, 408, 189, 142]
+PASS

@@ -1,0 +1,760 @@
+\section{Payments at high owners}\label{sec:donors}
+
+The purpose of this section and Section~\ref{sec:exterior} is to
+finance the run inequalities. There are two kinds of dependence
+among the payments. A choice of neighbour at one slot affects both
+incident turns. Also, on some small faces the amount needed from
+one owner depends on what another owner can contribute. We handle
+the first dependence by a cyclic maximum at each high owner. For
+the second we specify the transfers on the actual contacts and
+faces before taking this maximum.
+
+We count a payment with its sign. In particular a negative
+payment reduces the amount available to the run. The account of a
+high owner consists of payments to faces, plus transfers made, less
+transfers received. We shall prove in Lemma~\ref{lem:donors-high}
+that this account is at most \(a(v)\) for every high owner \(v\).
+All assertions here hold simultaneously, for each fixed reading
+of the contact map. We work with occurrences throughout. Recall the constants
+\(K=2\,060\,000\), \(T_0=103\) and \(Q_0=547\).
+
+\subsection{Files, exposures and direct payments}
+
+Use the prices in \file{supplement/certificate/donors}.
+The main payment checks are in \file{supplement/checks/donors}.
+In \file{duty.txt} an entry \(\mathtt b,j,z\) has value
+\(B[j]=z/D_1\), where \(D_1=28\,800\,000\) is in the header.
+The rows starting with \(\mathtt e\) use the same denominator in
+Section~\ref{sec:exterior}. Missing entries have value zero.
+Write \(B_m[t]=B[10^6m+t]\). The set \(\mathcal T\) consists of
+the \(877\) low rows of \file{statall}, all in \(S\).
+The program \file{generators/owners.rs} lists the owners of
+the slots with an ordinary \(B\) entry in \file{duty.txt}
+and writes the nonzero support of \(B_{710}\) to \file{active.direct}. We write
+\(u\in\mathcal T\) for a slot \(u\) when its owner belongs to this
+set, and similarly for \(S,O\). Native slots and rows start at zero.
+An absolute low slot is numbered across the low list, from
+\(0\) through \(654906\). A high slot is specified by row and
+local index.
+
+At a low slot \(u\) write \(\chi=+1\) on the side after it and
+\(\chi=-1\) before it. Its radial side index is
+\[
+                 s=2u+[\chi=+1].
+\]
+For an internal low-low contact use its raw class \(k\) from
+Section~\ref{sec:closed}, with side index
+\(r=2k+[\text{before the first slot}]\).
+The donor program builds a combined contact list including
+low--high contacts. Deleting those entries must leave the
+same raw low--low list as in Section~\ref{sec:closed}.
+The program compares every remaining triple, including the
+flags, with \file{wide.edges} before using these indices.
+A direct relative chart interchanges before and after across a
+contact. A reflection preserves them. In the triangle tables a
+fixed direct reversal uses \(r=2k\) on both sides. Such a
+reversal has zero signed fee and the two side readings agree
+under exchange. The tables for marked sides can retain both
+indices.
+
+Every low-high contact, with low slot \(u\), pays to its two
+incident sides the following amounts, one to each occurrence.
+The indicator \(\tau\) is one on a triangular side and zero
+otherwise.
+\begin{equation}\label{eq:donors-direct}
+  \frac{K+[u\in\mathcal T]\big(B[u]+B_{710}[u]\big)}{2}
+                -\tau B_{740}[u] .
+\end{equation}
+The \(99\) nonzero entries of \(B_{710}\) are on the slots
+of \file{active.direct}, in \(\mathcal T\). The \(285\) nonzero
+entries of \(B_{740}\) are in \(\mathcal T\) with exactly one
+triangular side. Thus the full charge at this slot, in addition
+to \(K\), is \(B[u]+B_{710}[u]-B_{740}[u]\) on \(\mathcal T\),
+and zero elsewhere. The support checks use \file{duty.rs} in
+\file{checks/triangles}. The splitting
+applies also when a side belongs to a long walk.
+
+Use the compensation in Lemma~\ref{lem:levels-contact} when
+both sides use the alternative levels for a quadrangle with
+two adjacent low and two adjacent high corners. If the two
+levels are \(A'\) before and \(B'\) after, the extra required
+at this contact is
+\begin{equation}\label{eq:donors-qq}
+                        (A'-B')^+ ,
+                 \qquad x^+=\max(x,0).
+\end{equation}
+The data \file{qq.txt} have denominator \(D_1\) and \(2662\)
+positive entries. A row \(h,j,u,g,z\) charges \(z/D_1\)
+once when slot \(j\) of high row \(h\) faces \(u\) by chart
+\(g\) from the high to the low frame, and both adjacent high
+slots face non-lows. Both turns at \(j\) must be marked.
+We allow the expense under this weaker condition even if
+the actual compensation is not required. The compensation
+increases both the boundary charge and its supporting
+payment by the same amount.
+
+On each quadrangle with a high corner opposite a low one,
+include \(K\) at that high corner. Below we include it in
+the stated total whenever such a corner is under discussion.
+This payment and the two payments at a low-high contact
+are distinct.
+
+Finally use a transfer of \(2\,200\,000\) into a high owner
+at each of the following four slots, provided its neighbour
+there is non-low.
+\begin{equation}\label{eq:donors-transfer}
+ (84037,4),\qquad(84717,4),\qquad(302464,3),\qquad(217109,3).
+\end{equation}
+The neighbour pays, whether high or exterior. The rule acts
+once for each indicated receiving end. If both ends were
+receivers, the two transfers would cancel. Only the balance
+across \(E\)-to-\(H\) contacts will remain in a sum over all
+high owners.
+
+\subsection{Triangle payments}
+
+The following payments at high corners are additional to
+\eqref{eq:donors-direct}. For a high turn use its value \(h'\)
+in \file{donor.txt} of Lemma~\ref{lem:gains-elig}.
+The lower bounds are \(4\,100\,000\) at triangular turns
+and \(9\,100\,000\) at marks. Let \(\omega\) be the integer
+array \file{oePW7.bin}, generated by the two cyclic
+maximizations in \file{generators/high/main.rs}. It has
+\(59309814\) signed little-endian \(32\)-bit entries,
+all between \(0\) and \(8\,500\,000\).
+
+We give the request convention in full. In \file{active.req},
+the first field \(400\,000\,000+r\) specifies a pair on a
+triangle, with fifth field \(v_r\). For a first field \(j\)
+in \([500\,000\,000,600\,000\,000)\) the fifth field is a
+saving and the last three fields are a quadrangular key
+defined below. Consume the following line as continuation
+data. Among the remaining lines the first field
+\(600\,000\,000+s\) specifies a singleton on a triangle.
+Write \(P_*\) and \(I_*\) for the two sets of specified
+triangle indices. Membership is tested even when the
+amount at that key is zero. There are \(21350\) distinct
+pair indices, \(315\) singleton indices and \(145980\)
+marked triples. The latter use \(2434\) distinct first
+fields. Repeated pair requests have the same \(v_r\).
+
+With no low on the triangle charge \(T_0\) at each high corner.
+With just one low turn \(i\), the high neighbour facing
+its slot \(u\) on side \(\chi\) pays
+\begin{equation}\label{eq:donors-single}
+             \min\{h',T_0+\lceil X_i^+/2\rceil\}
+                     + I_h(u,\chi).
+\end{equation}
+For \(u\in S\) set
+\[
+ I_h(u,\chi)=[u\notin\mathcal T]\omega[58\,000\,000+s]
+     +\begin{cases}
+         B_{600}[s] & s\in I_*,\\
+         B_{210}[s] & s\notin I_*,\ u\in\mathcal T,\\
+         0 & \text{otherwise}.
+       \end{cases}
+\]
+For \(u\in O\) set \(I_h(u,\chi)=0\). In maximizing the
+bill we retain the array amount on the eight specified
+sides of \(O\). These have \(s=39223,\ldots,39226\),
+\(78861,78862,124061,124062\). Their \(B_{600}\) entries
+all vanish and their array amounts are positive, so
+discarding these payments is safe.
+
+With two low corners let \(Y_0=X_R\) be their default
+sum including the signed fee \(p_D\). Use \(Y\) for the
+same sum with the two triangle overrides, using the
+actual low-low contact label and zero on each spoke
+to the high owner. Write \(t=12r_F/U\) for the triangle
+slack, without contact slacks. The payment at H is
+\begin{equation}\label{eq:donors-pair}
+ U_h(r)+
+ \begin{cases}
+  \max\{T_0+Y,v_r\}-\lfloor t\rfloor & r\in P_*,\\
+  \max\{-30\,000\,000,\min(h',T_0+Y-\lfloor t\rfloor)\}
+        & r\notin P_* .
+ \end{cases}
+\end{equation}
+If \(J\) denotes the condition that both low owners are
+in \(\mathcal T\), the further signed term is
+\[
+ U_h(r)=[\neg J]\omega[r]+
+       \begin{cases}
+           B_{400}[r]&r\in P_*,\\
+           B_{300}[r]&r\notin P_*,\ J,\\
+           0&\text{otherwise}.
+       \end{cases}
+\]
+In particular the \(400\) entry replaces the \(300\)
+entry on a specified pair. This formula explains the use
+of the triangle slack in the run test. Suppose \(t_*\le t\),
+with \(t_*\le v_r+30\,000\,000\) on a specified pair.
+Adding \(t\) to the payment and subtracting \(Y_0\)
+gives at least
+\[
+ U_h(r)+\max\{T_0+Y-Y_0,\ t_*-30\,000\,000-Y_0\}.
+\]
+For the ordinary case use Lemma~\ref{lem:gains-elig},
+which gives \(h'+t\ge T_0+Y\). For the specified case
+use \(t-\lfloor t\rfloor\ge0\). In both cases this
+spends the triangle slack once.
+
+\subsection{Conditional payments on triangles}
+
+Two mechanisms let the calculation use information about
+the actual neighbours on a triangle. First, a single
+conditional payment can depend on the two adjacent
+states at the high owner. Second, a payment can be moved from one
+high corner to the other on the same triangle.
+
+\begin{lemma}\label{lem:donors-links}
+For a triangular turn \(j\) of high row \(h\), consider a
+row
+\[
+                         q,\ h,\ j,\ u,\ g,\ v,\ f
+\]
+of \file{active.arms}. The last four fields specify the
+neighbours at slots \(j\) and \(j+1\) by their absolute low
+slots and charts from H to their frames. The symbol \(654907\)
+with chart field zero stands for a non-low. At a match add
+\(B[q]\) to the bill of this high turn. These additions
+cover the maximum of the conditional claims at that high
+corner under the \(J\) readings of Section~\ref{sec:levels}.
+\end{lemma}
+
+\begin{proof}
+The first field belongs to the \(730\) block and the amount is
+nonnegative. A claim in \file{active.links} specifies this key,
+\(I\) or \(P\), the index \(s\) or \(r\) respectively, and a
+\(J\) label. The two files \file{levels.txt} and
+\file{literal.txt} supply readings \((u,h,k,g)\) at low
+slot \(u\), with \(k\) the slot on row \(h\) and \(g\) mapping
+the high frame into the low one. In each reading check that
+the two records at the contact are exchanged. Read the two
+adjacent high records in the low frame, reversing their order
+under reflection. If these two records and \(u\) identify a
+unique label of \file{levels.txt}, allow \emph{all} high
+readings giving that observation for this label. They are
+found by indexing all high slot records and taking all
+\(96\) charts at the queried low slot. Otherwise use the
+individual reading. For \file{literal.txt} use each
+individual reading, including both labels in a tie.
+This permits every reading used for a claim, including
+a grouped label resolved by the two neighbouring records.
+
+In \(I\), the other high spoke faces a non-low. In \(P\),
+try either traversal of the given low-low contact, using
+both sides when the direct reversal is fixed. This
+determines the second low radial slot. If \(a\) maps that
+low owner's frame into the first, the high chart at the
+second low is \(a^{-1}g\). On a side after \(u\), the
+high turn starts at \(k-1\) if \(g\) is direct and at
+\(k\) otherwise. On a side before \(u\) the choices
+interchange. Require exchange at the second spoke on
+this same turn. These tests are necessary in one common
+chart, also when an owner recurs.
+
+The program \file{arms.rs} enumerates the resulting
+ordered transitions, checks that the key is unique per
+transition and writes \file{active.arms}. The counts are
+\[
+\begin{array}{lrr}
+ &\text{claims}&\text{matching readings}\\
+ \text{individual in \texttt{literal.txt}}&7724&7724\\
+ \text{grouped in \texttt{levels.txt}}&514&6110\\
+ \text{individual in \texttt{levels.txt}}&2339&2339
+\end{array}
+\]
+They account for all \(8051\) distinct entries of
+\file{active.arms}. Multiple claims at one high turn
+are covered by paying the maximum once. On a triangle
+with two high turns apply this rule separately at each
+of them.
+\end{proof}
+
+For the second mechanism write \(z_0=B_{700}[0]\) and
+\(z_1=B_{700}[1]\). Both are nonnegative. Use the transfer
+list \file{active.trade} only at a triangular H turn \(j\)
+with exactly one low neighbour. Its key specifies the high
+row, \(j\), a bit \(\delta\) indicating that the low is
+across slot \(j+\delta\), the low slot \(u\), and the chart
+\(g\) taking that low into the high frame. This chart has
+the inverse direction to those in \file{active.arms}.
+Include the signed entry from this list in the high bill.
+
+\begin{lemma}\label{lem:donors-trade}
+These signed entries need no change to the total payment
+on a triangle with two high corners. On a triangle with
+one low, one high and one exterior corner, the following
+deductions from the payment suffice.
+\begin{equation}\label{eq:donors-trade}
+\begin{array}{crr}
+ \text{low turn}&\text{mask}&\text{deduction}\\
+ 34371&2& z_0\\
+ 20865&1& z_1
+\end{array}
+\end{equation}
+The first bit of the mask indicates E at the first exposed
+slot of the low turn and the second bit indicates E at its
+next slot.
+\end{lemma}
+
+\begin{proof}
+The four signed entries decreasing the bill have the
+following data. The last column gives the subscript of
+the amount subtracted.
+\[
+\begin{array}{rrrrrr}
+ h&j&\delta&u&g&\text{subscript}\\
+ 102471&1&0&34371&74&0\\
+ 30506&1&0&34371&74&0\\
+ 14549&2&1&34371&31&0\\
+ 294983&0&0&20866&35&1
+\end{array}
+\]
+In each case the two known positions fix the other slot
+at the low turn and both required records at the third
+corner. The low turn precedes slot \(u\) if and only if
+\(\delta=0\) and \(g\) is direct, or \(\delta=1\) and
+\(g\) is reflected. This gives \eqref{eq:donors-trade}
+when the third corner is exterior.
+
+For a third high corner, exchange the two remaining
+outward records in the common frame. Try each of the
+\(96\) charts \(y\) carrying that high into this frame.
+Take the inverse images of the records and read the
+pair in turn order, reversed for a reflection. In this
+reading the bit at the third corner is \(1-\delta\)
+for \(y\) direct and \(\delta\) otherwise, and its low
+chart is \(y^{-1}g\). Scan all unmarked high turns for
+this pair. The program \file{trade.rs} in
+\file{checks/trades}
+performs these tests and recovers the list exactly,
+with \(166\) entries with a plus sign. Thus each
+expense decrease on a triangle with two high corners
+has a matching increase of the same size. A high
+corner of this triangle can balance only the single
+other high corner. An unmatched increase only enlarges
+the bill being tested.
+\end{proof}
+
+There is also a possible subtraction \(B_{720}[461]\)
+at the turn just before slot zero of high row \(287521\),
+when that slot faces \(461\) in high-to-low chart \(6\)
+and the preceding spoke faces a non-low. This entry and
+\(z_1\) are both zero in the certificate.
+
+\subsection{A marked turn with one low neighbour}
+
+We give a common calculation for the quadrangles used
+in the observation tests and for longer faces. Only the
+marks at an owner are known when computing its bill.
+We therefore take an upper bound over the possible
+openings of each mark, using the actual neighbours where
+they are specified.
+
+Suppose a high turn has one low neighbour and one non-low
+neighbour in radial order. The given low touches the turn
+through radial side \(s\) of a marked low turn \(i\).
+Define
+\[
+ j_i=\lceil X_i^+/2\rceil,\qquad f_i=Q_0+j_i,\qquad
+       q(Y)=\min\{9\,100\,000,Q_0+\lceil Y^+/2\rceil\}.
+\]
+Try every eligible low-low extension through the other
+slot of turn \(i\) on this side. For each extension let
+\(Y\) be the sum of the two default amounts and the signed
+low-low fee, using the extension's native turns. There
+are no marked overrides. Set
+\[
+  \mathrm{basic}_s=(f_i-K)^+,\qquad
+  m_s=\max\big(\{\mathrm{basic}_s\}\cup
+                      \{q(Y):\text{such an extension}\}\big).
+\]
+By Lemma~\ref{lem:marked-high},
+\(X_i\le7\,499\,259\) and \(Y\le18\,199\,429\).
+In particular \(f_i<9\,100\,000\).
+
+Here is a compatibility test for an extension. In a
+quadrangle, if the extension ends at a second low, the
+fourth position faces the outer spoke there and the
+remaining spoke of the given high turn. Transport the
+two records into the high frame and exchange each.
+A fourth high position requires these two records at
+consecutive slots of a marked high turn in some chart.
+Test both orders against the set of all such pairs in
+the high register, admitting all \(96\) charts. The
+resulting set of normalized ordered pairs has \(47161\)
+members. A failed test excludes a fourth high position
+on this extension. A fourth exterior position remains
+possible.
+
+For a particular high reading on this radial, form
+the following upper charge:
+\begin{equation}\label{eq:donors-markcharge}
+ A=\min\left\{K+h',
+       \max\left(\{f_i\}\cup
+             \{K+d(Y):\text{such an extension}\}\right)\right\}.
+\end{equation}
+Ordinarily \(d(Y)=Q_0+\lceil Y^+/2\rceil\). For the
+\(16437\) distinguished rows of \file{q139.allow} set
+\(d(Y)=0\) on failed tests. These rows are processed
+first. On them let \(w\) be \(A-K\) clipped to
+\([0,9\,100\,000]\). Form two arrays by taking minima,
+using \(2147483647\) for a missing value.
+\begin{itemize}
+ \item In \file{q139.he} enter \(w\) at side \(s\).
+ \item For every passing extension enter \(w\) in
+ \file{q139.hh} at its raw contact side. Put the
+ entry at the end adjacent to the given high position,
+ with the following conventions for a tie in the raw
+ contact order. At a fixed direct reversal enter it
+ at both ends of both sides. At a fixed reflected
+ reversal retain the particular side and enter the
+ value at the first end for either traversal.
+\end{itemize}
+The arrays have \(1309814\) and \(13817258\) entries,
+respectively. The latter uses the \(6908629\) eligible
+marked class sides in increasing order of \(2k+b\),
+then the two ends in class order.
+
+For a marked contact side exposing the same radial
+side index at both ends, use the smaller of its two
+stored entries at \emph{each} end. Indeed a reflected
+change of endpoint keeps the side. In particular, if
+\((i,i,g)=(i,i,g^{-1})\) with \(g\) reflected, then
+both traversals test the same native slot with the same
+chart and side. A reading at either occurrence can
+therefore contribute to the first entry. The second
+entry alone gives no bound there. The minimum at both
+ends includes every contribution on that side and
+does not pool distinct sides. For a fixed direct reversal the
+side switches, which explains the four entries
+used above. In the register the \(937\) marked sides
+with equal exposed indices are all fixed reflected
+reversals. At \(38\) of them the common minimum is
+strictly smaller than \(m_s\) at an end with no
+separate entry. The calculation in \file{selfkk.rs}
+of \file{audit/reflections}
+verifies these cases directly.
+
+Off the distinguished list there is one optional
+decrease in \eqref{eq:donors-markcharge}.
+If no extension passes, replace \(A\) by
+\[
+        \min\{A,\max(f_i,K+\text{\texttt{q139.he}}[s])\}.
+\]
+
+\begin{lemma}\label{lem:donors-marks}
+Write \(e_s=\min(m_s,\text{\texttt{q139.he}}[s])\).
+A quadrangle with consecutive low positions and a high
+adjacent to an exterior position can use \(K+e_s\) at
+that high corner. For consecutive low positions and two
+high positions define \(h_s\) at each exposed side as the
+minimum of \(m_s\) and the entry of \file{q139.hh}
+read with the preceding convention.
+On a fixed direct reversal replace \(h_s\) by its maximum
+with \(\mathrm{basic}_s\), or with \(m_s\) if no marked
+spoke of any distinguished row can match this radial
+record. Then \(K+h_s\) is available at this high corner,
+and \(h_s\ge q(Y)\) on the actual extension.
+
+When the given low is the only low position on the
+quadrangle, the adjacent high can give
+\[
+ M_s=\begin{cases}
+       \max(f_i,K+e_s)&\text{if there is an eligible extension},\\
+       f_i&\text{otherwise}.
+     \end{cases}
+\]
+The indicated amount includes the opposite payment
+whenever it applies.
+\end{lemma}
+
+\begin{proof}
+Every bound \eqref{eq:donors-markcharge} covers \(f_i\)
+and, with any extension, at least \(K\). A distinguished
+row therefore covers \(K+e_s\) in the latter case.
+For ordinary rows the initial charge covers \(K+m_s\)
+by \(h'\ge9\,100\,000\), and the optional decrease still
+leaves \(K+e_s\). These facts give the first and last
+claims.
+
+In the case of two high corners the actual extension
+passes, so the optional decrease is unavailable. For
+each distinguished reading giving a passing extension
+the recorded value covers \(q(Y)\), by the same lower
+bound on \(h'\). On a fixed direct reversal, the two
+sides agree under exchange and have the same \(Y\).
+At a reflected contact with equal radial side indices,
+the two entries being pooled concern the same raw side,
+so their \(Y\) also agrees.
+The entries pooled in that case still cover \(q(Y)\).
+The universal bound \(f_i\) and the presence of an
+extension give at least \(\mathrm{basic}_s\) beyond
+\(K\). If there is no distinguished match, the actual
+high must be ordinary, so the amount beyond \(K\)
+can be raised to \(m_s\). These statements justify
+the two possible strengthenings. The resulting
+inequalities are for the actual high readings even
+when distinct extensions share an index.
+\end{proof}
+
+\subsection{Other marked turns}
+
+A high corner with no low spoke pays \(Q_0\), plus \(K\) on
+a quadrangle if opposite a low. On a longer face \(Q_0\)
+suffices as the corner payment for any high corner.
+The direct sides are still paid by \eqref{eq:donors-direct}.
+It remains to discuss a high corner of a quadrangle with
+both adjacent positions low.
+
+\paragraph{Opposite non-low.}
+If the opposite corner is exterior use \(Q_0\) at the high turn.
+With two opposite high corners write \(J=j_i+j_{i'}\)
+for the two low turns. Use \(Q_0+J\) at each high position
+except in the following case. When one high turn is turn
+\(4\) of row \(199323\) and the opposite is on a
+\emph{different} high row, pay respectively
+\begin{equation}\label{eq:donors-alternate}
+         Q_0+(J-1\,300\,000)^+,\qquad
+         Q_0+J+1\,300\,000 .
+\end{equation}
+Their sum is at least \(2Q_0+2J\), covering the
+positive parts of the two low default values together.
+Both values fit under \(h'\), since the larger is at
+most \(8\,799\,807\). This redistribution is made
+per quadrangle. When both high corners have row
+\(199323\), the ordinary amounts apply.
+
+\paragraph{Opposite low.}
+This is a run \(W\). Write \(R\) for the run and
+\(Y=X_R\), using the two internal contact fees.
+Put \(c_*=j_i+j_{i'}\) at the two adjacent low turns
+except that \(c_*=0\) at high row \(199323\). A request
+for this run is indexed by the middle low turn and the
+two directed contact codes there and at the next slot.
+A code \(2k\) uses the retained presentation of a
+low-low class, \(2k+1\) the reciprocal. If identical
+use \(2k\). The first field \(q\) and the fifth field
+\(s_*\) of a marked request specify the payment.
+Including \(K\) for the opposite low, use
+\begin{equation}\label{eq:donors-wall}
+\begin{aligned}
+ A_0&=K+\min\{h',Q_0+Y-\lfloor b(F)\rfloor\},\\
+ A_W&=\begin{cases}
+    \max(A_0,Q_0+c_*) &\text{without a request},\\
+    K+Q_0+Y-\lfloor b(F)\rfloor+s_*+B[q]
+                                      &\text{with a request}.
+      \end{cases}
+\end{aligned}
+\end{equation}
+The specified formula uses the saved amount on that
+particular triple, even if the duty key occurs in
+several requests. The integer test includes \(A_0\)
+as an alternative in every case. Using the ordinary
+additional amount \((Q_0+c_*-A_0)^+\) and the
+specified change on the same occurrence is forbidden
+by this single-payment rule.
+
+\subsection{Verification on the entire high register}
+
+\begin{lemma}\label{lem:donors-high}
+The stated high payments are available simultaneously.
+Their sum over all face and contact occurrences, with
+the deductions of Lemma~\ref{lem:donors-trade}, is at
+most
+\[
+                   \sum_{v\in H} a(v)+2\,200\,000\,n_{EH},
+\]
+where \(n_{EH}\) counts the transfers of
+\eqref{eq:donors-transfer} received from exterior owners.
+\end{lemma}
+
+\begin{proof}
+We describe the bound used by \file{check.rs}. It
+maximizes the high bill separately at each declaration
+and keeps a common choice of neighbour on the two
+sides of each slot. Maximizing each corner separately
+would lose this constraint.
+
+\paragraph{States.}
+At a high slot take a non-low symbol \(\bot\) and one
+state for every possible low slot and relative chart.
+Apply the eligibility test of
+Section~\ref{subsec:closed-contacts} also to a low-high
+contact. It uses the actual records, their D4 tags, and
+the same physical conditions on triangular sides.
+In particular, a record at one end must be the exchange
+of the record at the other, in the same chart.
+
+To enumerate these choices, map the exchanged first
+record to its least image, trying direct and reflected
+charts, and take every map carrying the second record
+to that image. Composing with the inverse of the first
+map gives every relative chart, including ties from
+symmetries. The calculation generates \(230922404\)
+low-low and low-high classes before eligibility,
+retaining \(155341586\). In the low-low subsequence
+there are \(28997078\) raw classes, with \(19354374\)
+eligible. The raw indices are assigned before testing
+eligibility. Use both directed views with reversal of
+the side on a direct change of endpoint. The signed fee \(p_D\) is applied once per internal low-low side. The
+program uses the \(13603\) nonzero contact labels and
+\(123112\) override entries from the low data for
+unmarked turns.
+
+\paragraph{Direct charges.}
+For state \(x\) at slot \(j\) of a fixed high owner
+let \(d_j(x)\) include both sides in \eqref{eq:donors-direct}
+if low. At \(\bot\) deduct \(2\,200\,000\) at a
+designated receiving slot and add \(2\,200\,000\)
+wherever the high slot record could be the exchange
+of any designated receiving record in any chart.
+A deduction is thus made only for an actual receipt.
+An outgoing obligation may be overcounted. Only the
+one neighbour can receive on this contact.
+
+\paragraph{Turn charges.}
+Let \(C_j(x,y)\) bound the charge at turn \(j\),
+given consecutive states \(x,y\), including the
+opposite amount if applicable. At a triangle the two
+low states, if both present, determine the needed
+low-low contact. If the maps from the two low frames
+to the high frame are \(a,b\), the map from the second
+low frame to the first is \(a^{-1}b\). Require this
+contact in the eligible list with the prescribed
+slots, and recover \(12r_F\) by negating the sum of
+the three D4 side amounts. Compute \(Y\) from the
+actual contact labels. These steps determine
+\eqref{eq:donors-pair}. A triangle with one low uses
+\eqref{eq:donors-single}. Both cases include the
+applicable conditional amount of Lemma~\ref{lem:donors-links}.
+Include all signed bill entries from the test of
+Lemma~\ref{lem:donors-trade}. The turn may be omitted
+only if a necessary contact fails.
+
+At a mark, two non-low states admit \(Q_0+K\), and
+with exactly one low state use
+\eqref{eq:donors-markcharge} as adjusted in
+Lemma~\ref{lem:donors-marks}. Both bounds also cover
+a long face. With two low states take the maximum over
+the following alternatives.
+\begin{itemize}
+ \item Allow \(Q_0\) for a long face or an exterior
+ opposite. For a possible high opposite, take the
+ remaining marked contact at each adjacent low,
+ exchange the records and read the second extension
+ before the first in the common chart. Check the
+ required ordered pair at a marked high turn, reversing
+ the order on reflection.
+
+ At row \(199323\), if such a high match exists, allow
+ \(Q_0+J\), with the decrease in
+ \eqref{eq:donors-alternate} at turn \(4\) only when
+ the pair cannot occur at either marked turn of row
+ \(199323\). At all other high rows allow \(Q_0+J\)
+ unconditionally. Where a match with that particular
+ turn \(4\) is possible, allow the increase in
+ \eqref{eq:donors-alternate} too. The test of the
+ increase includes all \(96\) images. Hence every
+ decrease made in this upper bound is justified and
+ every actual increase is covered.
+
+ \item For a low opposite, extend each of the two
+ low states by every eligible low-low exchange through
+ its other marked spoke. Require the same opposite
+ low turn and the same chart into the high frame
+ from both extensions. A matching pair determines
+ the two internal codes and all four side amounts.
+ It gives \(2U b(F)\) by adding, on each side, its
+ contact allowance less twice the D4 side amount.
+ Apply \eqref{eq:donors-wall} in full. When a
+ specified request is present retain its own signed
+ amount as one alternative. It cannot be combined
+ with the gain of another alternative.
+\end{itemize}
+The separable bound \(Q_0+j_i+j_{i'}\) at an ordinary
+row can be processed by maximizing over the first
+low slot and adding the term for the second.
+At row \(199323\) the ordered pairs are instead
+handled individually.
+
+\paragraph{Closure.}
+For \eqref{eq:donors-qq} let \(z_j(x)\) be its table
+entry at slot \(j\) with low state \(x\), zero when
+absent or at \(\bot\). A bit \(\eta\) records whether
+the preceding state was non-low. Start at a layer of
+smallest width and fix an initial state and bit.
+Give that pair value zero and all others value
+\(-\infty\). At each turn advance from \((x,\eta)\)
+to \((y,[x=\bot])\) by adding
+\[
+       d_j(x)+ C_j(x,y)+\eta[y=\bot]\,z_j(x)
+\]
+and taking the maximum for each destination.
+On completing a circuit keep just the value at the
+initial pair, then maximize over all starts. If the
+row has no possible positive compensation the bit
+can be omitted. Every real reading follows a closed
+path in this calculation. Each incident face
+position and each direct side is counted once.
+An assignment used in this upper bound need not
+extend to a cover.
+
+Let \(B_v\) be this maximum multiplied by \(D_1\).
+The exact comparison, made by signed integer
+arithmetic with overflow checks, is
+\begin{equation}\label{eq:donors-check}
+    D_1\big(12S'(v)+209000\,U c(v)\big)-U B_v\ \ge\ 0 .
+\end{equation}
+The first register field is already \(12S'(v)\).
+For the recurrence, the value \(-2^{100}\) representing
+\(-\infty\) is separated from every finite sum. The
+unscaled integer turn amounts fit in signed \(64\)
+bits, \(D_1<2^{25}\), the finitely many signed table
+entries have absolute numerator less than \(2^{64}\),
+and a path has at most \(24\) steps. These bounds
+give absolute value below \(2^{96}\) for any finite
+partial sum.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+High declarations tested & \(542\,030\)\\
+High turn positions & \(3\,463\,089\)\\
+Largest width at the starting layer & \(171\)\\
+Positive compensation entries tested & \(2\,662\)\\
+Negative differences in \eqref{eq:donors-check} & \(0\)\\
+Smallest difference, at high row \(32485\)
+   & \(34\,077\,196\,800\,000\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The simultaneous claim now follows by summing the
+individual comparisons. Transfers between high
+owners cancel. Lemma~\ref{lem:donors-trade} accounts
+for the signed triangular entries. The remaining
+receipts are exactly the stated transfers from
+exterior owners.
+\end{proof}
+
+\paragraph{Reproduction.}
+The driver \file{stages/arms.sh}
+checks the four triangle transfers, verifies the
+conditional dictionary and runs the high and
+exterior comparisons. The radial calculation first
+produces the charges in \file{qq.txt} without using
+either output of the marked test. The high comparison
+generates \file{q139.he} and \file{q139.hh}, then
+the full radial computation checks that its list of
+compensations is identical. The file \file{high.tsv} gives
+the row number, minimum width, number of compensations and
+exact balance numerator at every high owner. This order is useful
+because it avoids any dependence of the high maxima
+on a presumed marked allowance. The independent
+check repeats the cyclic comparison and resolves the
+conditional claims by direct enumeration in the low
+chart. The programs in
+{\small\file{audit/donors}}
+use the same data and give the same minimum.

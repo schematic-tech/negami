@@ -1,0 +1,45 @@
+raw triple 1200816 slot total 219384
+input owners lines 16285
+input angles lines 901144
+input marks lines 9853
+input roles lines 47680
+input skew lines 766572
+input extra lines 674
+explicit mark bound twice -8376614242 wing 0
+outside minimum mark -8376614241 listed twice -8376614243 missing twice -12532977283
+guard 8376614241 outside loss 201038741784
+minimum [-201038741780, -201038741782]
+cold and active [3016987, 176942] tags 14487 triangle requests 656478 marked steps 15961 doubly marked 3439
+d=4 cold and active minima [-160350878392, -199242485779]
+d=5 cold and active minima [-201038741778, -201038741780]
+d=6 cold and active minima [-201038741779, -201038741782]
+d=7 cold and active minima [-201038741780, -201038741782]
+d=8 cold and active minima [-201038741780, -201038741781]
+d=9 cold and active minima [-166397597584, -170402775916]
+d=10 cold and active minima [120092527935291, 576460752303423488]
+A Q L J Z F E [274078, 46541, 53240, 13228, 25572, 122978, 25580] signed 60838 joint 172901
+arm ceiling ties 4426
+positive compatible tight by marks [[1574570, 759241, 48844], [151122, 103617, 10909], [193860, 193860, 5667]] excess [0, 0, 0]
+projected mark steps 92896 edges 9107993 short maxima [292646067436800, 528053602044823, 777267296422534]
+twice long rate 224532000000000 potential peak 201082270292596
+maximum double marked join with positive Z 270466212049892
+marked joins 9126507 endpoint pairs 5051233 heavy halves 2682
+four joins 2319753 ties 14572 max 0
+five prefixes 337422 returns 57557 ties 2 tested max 389897680506708
+T walks 3949220 returns 595214 ties 63922 open peak 93804480000000 extra 244227
+arm costs 53240 tags 13228 pairs 46209 owe 28448 fees 1655
+Q exact two-step paths 9107993
+Q actual paths [295857271, 10365939, 1266044, 31489, 19] extra 19340
+endpoint restore 4862 affected fees 4813
+normalized angular states 180830
+doubly marked 1903663 largest deficit 2781608566
+quadrangles 12954342 trials counts [945088, 820227, 82074] max [87040978967, 87040978968, 87040978968]
+triangle forms 466203
+single positive offers tests 5759477 max 45737095613
+triangles tests [5759477, 29197492, 50750059] max [45737095613, 45737095614, 45737095615]
+ledger 292513400000 n >= 4790198948800000 + 665200000 f4 + 86242661093292 f5 + 376792304800000 f6, increment 461981963200000
+minimum 16380 residual 1170543200000, additional quadrangles up to 1759
+minimum 16380 residual 1123314000000, additional quadrangles up to 1688
+minimum 16674 residual 879592506708, additional quadrangles up to 1322
+minimum 17670 residual 1673295200000, additional quadrangles up to 2515
+PASS

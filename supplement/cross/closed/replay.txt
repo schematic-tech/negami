@@ -1,0 +1,26 @@
+Row counts by degree {4: 95, 5: 9375, 6: 63539, 7: 23921, 8: 7269, 9: 91}
+Active rows 91947, minimizing placements {1: 103531, 2: 710, 3: 15, 4: 27, 6: 3, 12: 4}
+Slots on rows with multiple placements 4671
+Records 89983, directed solutions 57976200, fixed 17956, representatives 28997078
+Slots by stabilizer order {1: 645857, 2: 8956, 4: 94}, affected directed solutions 2106040
+Listed directed steps 640826, initial states 235355, arms 53240
+Oriented skew keys 3066032
+Original scores verified, unlisted steps [24419, 6984], distinct 19111, positive deductions 27899, native windows 24504
+Counts by after + 2 before validity [1561056, 4122210, 3959438, 19354374]
+Eligible by mark mask [14987308, 899352, 926151, 2541563]
+Half-integral sides 11233110, contacts with pi 2931842, contacts with z 1341207
+Owner numerator range 0 to 179625000000, zero 14004, smallest positive 1500000
+Ordinary, direct fixed and reflected fixed [19339746, 13076, 1552], both selected 1159587
+Reflected fixed with nonzero combined price 697
+Directed side readings 77388240, largest departure list 5335
+Doubled side cost range -357050009978430900000 to 295721295398158459420
+Triangles rooted 200492629, least-root 66855559, zero 2075511
+  Doubled excess -591648668938126800000 to 0, greatest negative -3059788
+  Symmetric owner 5349027, repeated row 794053, turn 118870, contact 436
+  With direct fixed 206943, reflected fixed 104502
+Quadrangles rooted 1134916871, least-root 284304865, zero 544344
+  Doubled excess -905848843589323200000 to 0, greatest negative -930530548800
+  Symmetric owner 77963584, repeated row 22979507, turn 4873407, contact 100287
+  With direct fixed 1018912, reflected fixed 1228026
+Diagonal counts [1133110108, 1354463, 452300], implied pair count 568022592
+PASS

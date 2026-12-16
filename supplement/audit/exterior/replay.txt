@@ -1,0 +1,12 @@
+low 104290 slots 654907 pair fees 1613732 gamma 123112
+supplemented singleton sides [64314, 0]
+supplemented two-low sides 3008401
+units 28800000 raw 28997078 sides [30152778, 1605594, 41747] directed 63577223
+round 1 raised 9825
+round 2 raised 81
+round 3 raised 14
+round 4 raised 0
+marks 0 peak 2014214400000000 at 654903 slack 0
+marks 1 peak 2014214400000000 at 654733 slack 0
+marks 2 peak 2014214400000000 at 654867 slack 0
+PASS

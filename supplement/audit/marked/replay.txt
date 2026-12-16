@@ -1,0 +1,8 @@
+entries 104290, all slots 654907, marked corners 37489, sparse pairs 1613732, peak x 7499259 |p| 11558373
+initial Q46541 P172901 Z25572 ordered 2-steps 9171877, D4 Q4988 V4865 R47680 D11 B663
+fit 237173 12662
+mates, admitted, QQ, hotQQ, arcs, h-arcs [9798025, 8730713, 5080304, 2731155, 13811017, 1178454] mincredit 0 maxarc 2105980495360830
+contact classes [0, 899352, 926151, 2541563], fixed 3419, direct fixed 2652
+half paths 443704628 440457676, completions 27064537 worst -1310326764 limit 71850240 path [6356, 6410, 6411, 6453, 35, 64, 30, 93]
+corners [(20677, 0), (20866, 0), (20866, 1), (21013, 1)]
+PASS

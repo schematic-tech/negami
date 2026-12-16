@@ -1,0 +1,12 @@
+# Local verification runs and packaged supplement
+/.verify.*/
+/negami-supplement.tar.gz
+
+# LaTeX build files
+/*.aux
+/*.fdb_latexmk
+/*.fls
+/*.log
+/*.out
+/*.synctex.gz
+/*.toc

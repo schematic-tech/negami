@@ -1,0 +1,21 @@
+Fee rows 374, names 291, slots 64
+Physical windows 1200816 22711152
+fees {"A": 274078, "E": 25580, "F": 122978, "J": 13228, "L": 53240, "P": 172901, "Q": 46541, "Z": 25572}
+owners {"E": 16046, "G": 239}
+angles {"H": 321964, "Y": 579180}
+extra {"B": 663, "D": 11}
+roles {"R": 47680}
+marks {"Q": 4988, "V": 4865}
+skew {"P": 766572}
+Price keys and supports checked
+arm directed pair excesses 92223, positive deltas 56877 / mirror classes 28448
+A directed paths 3948052 complete 594808 exact max 0 open peak 93804480000000 returns 488340/244227 mirrored
+B directed paths 9107993 three 584636704 cycles 2319745 peak 0 returns 38552/19340 mirrored
+Valid triangles 277, marked names 14, repeated exposures 0
+Named turns incident with a distinguished slot: 22
+Omitted declarations: 123 constraints
+Registered step keys 15888
+Register, touched, exterior [15655409, 116553, 103574]
+Matched turns, placements, exact triangle trials, retained [109161, 162674, 161326, 128568]
+Registered systems and constraints [7807, 9661]
+Exterior potentials PASS

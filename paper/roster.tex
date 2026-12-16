@@ -1,0 +1,422 @@
+\section{Certifying the lists of owners}\label{sec:roster}
+\begingroup
+\setlength{\emergencystretch}{2em}
+\def\UrlBreaks{\do\-\do\/\do\.\do\_}
+
+We enumerate all declarations requiring individual price tests.
+The cutoff depends on the degree and on the number of slots
+with either of two specified records. This dependence gives
+a lower bound on the amount available at such slots in every
+omitted declaration.
+
+\subsection{Which declarations have to be listed?}
+
+Use \(S_0\) from \eqref{eq:initial-base}, the activity rule
+\eqref{eq:initial-activity} and \(S,S'\) from
+\eqref{eq:ledger-owner}. For a declaration of degree \(d\) put
+\[
+        \eta=\frac{12S'}{Ud},\qquad
+        \mathcal R_s=\{\,\text{declarations with }
+                         S_0<sD_0d/1000\,\}.
+\]
+Here and below, enumeration of declarations uses the necessary
+conditions from Section~\ref{sec:domain}. Each list includes
+representatives up to a change of initial slot and chart. Use
+the lexicographically least alternating list \(T_0,Y_0,\ldots,
+T_{d-1},Y_{d-1}\), with the word numbers of
+Section~\ref{sec:domain-check}. For the reflected order, the
+successive entries at the image of slot \(i\) are
+\(\overline{T_i},\overline{Y_{i-1}^*}\). Sort each \(\mathcal R_s\)
+by \(S_0\) and then by this alternating list.
+
+Let \(j\in\{0,1\}\), with \(\gamma_0=783\), \(\gamma_1=733\). Put
+\begin{equation}\label{eq:roster-pattern}
+ a_j=(\gamma_j,473,219,582,814,897).
+\end{equation}
+Call a slot \emph{distinguished}
+if its six-field record is a signed permutation of \(a_j\)
+or \(Ia_j\) for either \(j\). Write \(N_D\) for the number
+of distinguished slots on a declaration. Each position is
+counted only once. The weighted register \(\mathcal R^*\)
+uses the same representatives and order as above, with the
+strict cutoff
+\begin{equation}\label{eq:roster-cutoff}
+ S_0< \tau d+\beta N_D,\qquad
+ \tau=\frac{140175D_0}{10^6},\quad
+ \beta=\frac{34D_0}{1000}.
+\end{equation}
+Both coefficients are integers. In particular
+\(\mathcal R_{140}\subseteq\mathcal R^*\).
+
+\begin{lemma}\label{lem:roster-lists}
+The files \file{d/low.txt} and \file{d/high.txt} give complete lists
+of the low and high declarations, respectively. The file
+\file{d/ex140.txt}, denoted by \(E_{140}\), lists exactly the
+exterior declarations with \(\eta<55\,000\,000\).
+They all belong to \(\mathcal R_{140}\).
+Every exterior declaration outside \(E_{140}\) has
+\(\eta\ge55\,000\,061\).
+Table~\ref{tab:roster} counts the rows and slots in
+\(\mathcal R^*\), retaining every position in each row.
+There are exactly \(231\) active exterior declarations, including
+one outside \(E_{140}\).
+\end{lemma}
+
+\begin{table}[htbp]
+\centering
+\caption{The three lists and the rest of \(\mathcal R^*\).
+The mark and slot counts sum over all rows in the indicated class.}
+\label{tab:roster}
+\begin{tabular}{lrrrr}
+\toprule
+Class & Cold rows & Active rows & Slots & Marks\\
+\midrule
+\(L\)          & \(12\,343\) & \(91\,947\) & \(654\,907\)   & \(37\,489\)\\
+\(H\)          & \(457\,266\) & \(84\,764\) & \(3\,463\,089\) & \(241\,968\)\\
+\(E_{140}\)    & \(638\,778\) & \(230\)     & \(4\,117\,892\) & \(279\,178\)\\
+Remaining rows & \(14\,370\,080\) & \(1\) & \(96\,137\,504\)& \(6\,507\,493\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The programs of this appendix are in
+\file{supplement/checks/register}.
+The search uses the physical word tables and initial prices
+of Section~\ref{sec:domain} and Appendix~\ref{sec:initial}.
+
+\subsection{Carrying the third words}\label{sec:roster-graph}
+
+Begin with the \(68\) scaffold representatives and their graphs
+of successive pairs of words in Section~\ref{sec:domain-check}.
+At a pair \(a,t\) retain an additional choice \(x\). This can
+be a blank, or any word such that \(x,a^*\) and \(t^*,x^*\)
+are possible successive pairs at the other two corners of a
+triangle. There are \(219\,384\) nonblank choices in total
+over the \(49\,560\) pairs. A transition
+\[
+                  (a,t,x)\longrightarrow(t,c,y)
+\]
+uses an underlying transition appending \(c\). If \(x,y\) are
+both present, require \(\operatorname{Fit}_3(y,t^*,x^*)\).
+The record on the transition is \(e=(a,t,c,y,t^*,x^*)\),
+blanking \(a\) if \(x\) is blank and \(c\) if \(y\) is blank.
+The displayed states still carry their underlying graph nodes.
+Lift the starts to all choices of \(x\). Require a return
+to the same start with the same \(x\).
+Lemmas~\ref{lem:contact-words} and~\ref{lem:contact-records}
+show that these walks cover every actual owner. The lifted
+graphs have \(83\,343\) starts, \(1\,847\,894\) states and
+\(82\,241\,386\) transitions. A walk advances around the
+crossing positions, so the graph between starts is acyclic.
+
+\paragraph{A lower bound using only successive transitions.}
+For a record \(e\) write \(-\lambda(e)\) for the default
+value of \(P(e,\ell,r)\). Put \(\chi_D(e)=1\) if the slot
+is distinguished and zero otherwise. Give the transition
+the preliminary cost
+\begin{equation}\label{eq:roster-cost}
+ \Gamma(e)=2D_0+D_0[\,y\text{ blank}\,]+q(e)-\lambda(e)
+                -\tau-\beta\chi_D(e).
+\end{equation}
+The two least representatives for testing \(\chi_D\), up to
+direct charts and reflection, are
+\[
+ (0,175,1046,145,844,1283),\qquad (0,175,1036,145,844,1283).
+\]
+A left endpoint key in the lifted search already specifies the
+whole record up to a direct chart, so it fixes this cost too.
+For successive records \(e,f\), price the join by the step
+\(u=Xe,v=f\), with value \(A(u,v)\) or \(B(u,v)\) as appropriate.
+Make the following two provisional deductions from the steps.
+
+\begin{enumerate}
+\item For each listed centred value \(P(e,\ell,r)\) with
+\(z=-\lambda(e)-P(e,\ell,r)>0\), request a deduction
+\(\lceil z/2\rceil\) at this end of each of its incident
+steps. The function \texttt{prepaid} checks that both steps are listed.
+Use the maximum request at each end, including zero.
+Specifically, for the two requests use the directed keys
+\((Xe,r)\) and the reversal of \((X\ell,e)\), up to direct
+charts. Deduct at a step the amounts at its directed key
+and its reverse key.
+\item At a triangular step deduct the maximum \(\delta\)
+over the two outer records with this step. This is computed
+by the same enumeration as the full deduction in
+Appendix~\ref{sec:initial}, keeping also the maximum at the
+two middle records.
+\end{enumerate}
+
+Write \(\Gamma_2(e,f)\) for the resulting join price. On a closed
+walk of length \(d\) we have
+\begin{equation}\label{eq:roster-restoration}
+    S_0-\tau d-\beta N_D=\sum_i\bigl(\Gamma(e_i)+\Gamma_2(e_i,e_{i+1})\bigr)
+                  -12D_0+\Delta,\qquad \Delta\ge0 .
+\end{equation}
+Indeed, to restore the exact sum, add back both provisional
+deductions, add \(P(e_i,e_{i-1},e_{i+1})+\lambda(e_i)\) at each
+centre, and subtract the actual \(\delta\) at each triangle.
+The two halves cover any loss at a centre and the maximum
+covers the actual deduction at a triangle. This proves the
+sign of the total restoration \(\Delta\).
+
+\paragraph{Nonnegative joining costs.}
+We describe the shift in \file{Path::build}, since the order
+in which successors are tested uses its sign. Keep oriented
+endpoints modulo direct charts. For a step \(u,v\) the two
+endpoint keys are \(Ru,v\). At both keys reserve at least
+half the loss rounded up for every listed step after the
+provisional deductions. Do the same for each missing step
+with an explicit additional loss from a return path.
+Use also the path maxima of \eqref{eq:initial-A}
+and \eqref{eq:initial-B}, including the empty path and using
+the initial step costs. These include the interior root price
+on a two-step marked path. At each triangular key \(w\) reserve
+at least \(\lceil p^A_1(w)/2\rceil\), and at each marked key
+at least \(\lceil p^B_2(w)/2\rceil\). Use the maximum of these
+requirements. The endpoint parts of the missing-step rules
+of Appendix~\ref{sec:initial} are covered. In particular the
+sum of the two marked reserves dominates
+\(\lceil(p^B_1(Ru)+p^B_1(v))/2\rceil\) as well as either
+individual half of \(p^B_2\).
+
+Let \(b_L(e),b_R(e)\) be these reserves at \(e,Ie\),
+respectively. The latter key is \(R(Xe)\). Thus replacing
+\(\Gamma(e)\) by \(\Gamma(e)-b_L(e)-b_R(e)\) and \(\Gamma_2(e,f)\) by
+\(\Gamma_2(e,f)+b_R(e)+b_L(f)\) preserves the cyclic sum and makes
+all joins nonnegative. For a triangular join the two records
+share the three words \(T_i,T_{i+1},Y_i\). The implementation
+uses the same signed permutation on this triple at both ends.
+For each listed join it takes both readings and all signed
+images carrying their shared triple to the chosen frame.
+At a mark both ends can retain their
+literal frame. This ensures that even a triple with a nontrivial
+stabilizer uses the price for the actual pair of records.
+
+\paragraph{Pruning the search.}
+Denote shifted costs by \(c_i\) on transition \(i\) and
+\(j_{ik}\) on joining \(i\) to \(k\). Work backwards from the
+returns to compute a bound \(h_i\). At a return use
+\(c_i+\min_k j_{ik}\), over all starting transitions \(k\)
+there. Otherwise put \(h_i=c_i+\min_k(j_{ik}+h_k)\).
+An empty minimum gives infinity. With successors ordered by
+\(h_k\) the scan may stop when \(h_k\) alone is at least the
+best suffix found, since \(j_{ik}\ge0\).
+Start a walk at cost \(h_i\). Continuing from \(i\) to \(k\)
+adds
+\[
+                  j_{ik}+h_k-h_i+c_i\ge0 .
+\]
+Discard a continuation if even the least cost of arriving
+there would exceed \(12D_0-1\). The traversal then fixes the
+start and uses only states from which it is reachable. At a
+return replace the provisional minimum by the join to the
+actual first transition, then use \eqref{eq:roster-restoration}.
+
+One further saving records unsuccessful prefixes. A failure
+may be reused for the same start and last transition at a
+cost at least as large, with at least three transitions
+already used in both attempts. Then any next return has
+length at least four. A prefix counts as failed only when
+it has no return meeting the provisional test. In particular
+a return rejected only by the final join or the restoration
+prevents recording a failure. The continuation test thus
+depends on no earlier flank. No degree cutoff below the
+physical maximum of \(24\) is imposed.
+
+The integer \(2^{59}\) used as infinity is separated from every
+finite suffix. Indeed, direct inspection of the first tables
+gives absolute values below \(2D_0\) for each summand of \(q\)
+and below \(D_0\) for each other listed price. Thus \(\lambda\),
+\(\delta\) and the sum of the two rounded requests at a step
+are each at most \(D_0\), using that \(D_0\) is even. A listed
+step after deductions has magnitude at most \(3D_0\).
+The missing-step bounds use at most three listed steps and
+two intervening \(Z\)'s, or the shorter triangular rule, so
+\(5D_0\) suffices. Each endpoint reserve is at most \(3D_0\).
+Consequently \(|c_i|\le16D_0\) and \(0\le j_{ik}\le11D_0\).
+There are at most 24 charged positions to the next cut.
+Even \(25(16+11)D_0<2^{59}\), including the additional
+slot deductions in \eqref{eq:roster-cost}.
+
+\subsection{Reading the register}\label{sec:roster-prices}
+
+\begin{proof}[Proof of Lemma~\ref{lem:roster-lists}]
+The search in \file{search.rs} made \(4\,510\,190\,657\)
+visits. Of \(54\,804\,810\) returns before the closing tests,
+\(32\,075\,326\) met \eqref{eq:roster-cutoff}.
+Sort by \(S_0\) and canonical declaration and
+remove duplicates. The \(15\,655\,409\) rows in the resulting
+\(\mathcal R^*\) have the following degree counts.
+\[
+\begin{array}{c|rrrr}
+d&4&5&6&7\\ \hline
+\#&251&113\,228&7\,067\,296&6\,531\,397\\[2pt]
+d&8&9&10&11\\ \hline
+\#&1\,807\,205&135\,272&755&5
+\end{array}
+\]
+No higher degree occurs in the register. Applying the
+strict filters in the initial score gives
+\[
+\begin{array}{c|rrrr}
+s&85&95&125&140\\ \hline
+|\mathcal R_s|&3\,193\,929&4\,404\,885&10\,441\,830&15\,578\,986 .
+\end{array}
+\]
+
+The checker \file{verify.rs} with \file{model.rs} verifies
+canonical order. It checks \eqref{eq:roster-cutoff} by forming
+the signed and reflected images in \eqref{eq:roster-pattern}
+directly. The respective counts at \(N_D=0,1,2\) are
+\(15\,620\,476\), \(34\,915\) and \(18\), with none larger.
+The checker matches all \(176\,942\) active declarations, with
+\(14\,487\) different tags. It requires a unique match with the
+prescribed \(S_0\) in the strict list \(\mathcal R_{85}\)
+for every active entry. Different rows can share a tag.
+In particular tag zero is active. An owner keeps its chosen
+representative at all its slots, including when a symmetry of
+the declaration permutes those slots. The subsequent tests
+retain all positions in each representative.
+
+For the D4 substitution, each price key is an ordered tuple of
+records, with a tag where required. The centre word of the first
+record begins with two labels of distinct parts. For each allowed
+orientation of the key, enter both direct charts carrying that
+ordered pair of labels to \((0,2)\). These differ by just the
+remaining part exchange. Consequently one such lookup on a query
+tests its full direct orbit. The checker rejects collisions of
+distinct price entries and inconsistent values within an orbit.
+Exchange negates the endpoint price \(E(e)\). Reflection takes
+a step to \((Rv,Ru)\), and a key \((\ell,u,v,r)\) to
+\((Ir,Rv,Ru,I\ell)\). The two \(V\) arguments at an active marked
+turn are \((u,v,\ell)\) and \((Rv,Ru,Ir)\), with only direct
+charts applied to either one. At a cold slot between two marks
+deduct \(2d_0(e)\). These rules evaluate
+\eqref{eq:ledger-step} and \eqref{eq:ledger-ends}, grouping
+the two active \(V\) terms by turn. With \(m\) marks and
+\(h\) as in \eqref{eq:ledger-owner}, use the integer
+\[
+                  12S'=12S-4T(d-m)-3Qm-6L_0h .
+\]
+The count \(h\) vanishes at a cold owner and is local to this
+owner at an active one. No test of the other endpoint occurs
+in it.
+
+The direct comparison with \(Ud\) times the cutoffs
+\(9\,650\,000\), \(39\,000\,000\) and \(55\,000\,000\)
+gives Table~\ref{tab:roster}, assigning equality to the
+higher interval. The respective least values of
+\(\lfloor\eta\rfloor\) in its four rows are
+\[
+                -365\,570,\quad 9\,650\,152,\quad
+                      39\,000\,005,\quad 55\,000\,061.
+\]
+
+Number the slots of each list from zero, taking the declarations
+in list order and the slots of each declaration in native cyclic
+order. The low and high files use the header fields
+\(12S'\), tag, active index, register index and \(S_0\),
+then the alternating words. Both activity fields are \(-1\)
+for cold declarations. The register indices, starting at zero,
+refer to \(\mathcal R_{95}\) for the low file and
+\(\mathcal R_{125}\) for the high file. For the low list, the
+register index identifies the block of turn prices in
+\file{certificate/defaults/turns.txt.zst}. A row of this file
+gives the index, the first slot number and a pair of integers
+for each slot in native order. The pairs form the corresponding
+rows of \file{slots.txt}. The verifier requires one block for
+each low declaration, of the correct degree, and no others.
+Their intervals must partition the slots \(0,\ldots,654906\).
+Reading the blocks by first slot number gives the low list.
+The high list follows the register order. The checker compares
+every field of both lists with the enumeration.
+It emits \(E_{140}\) in \(\mathcal R_{140}\) order
+with register field \(-1\). The \(76\,423\) additional rows of \(\mathcal R^*\)
+outside \(\mathcal R_{140}\) have
+\(\lfloor\eta\rfloor\ge75\,051\,462\).
+
+It remains to bound the declarations omitted from
+\(\mathcal R^*\). They are cold by the match above.
+Lemma~\ref{lem:initial-guard} bounds the loss beyond
+\(85D_0d/1000\) in passing from \(S_0\) to \(S\)
+by \(8\,376\,620\,000\) per turn. At a cold owner the
+double-mark adjustment in \(S'\) vanishes. Applying
+\eqref{eq:roster-cutoff} on its omitted side gives
+\begin{equation}\label{eq:roster-guard}
+ \begin{aligned}
+ Ud\eta
+   &\ge d\bigl(12(\tau-85D_0/1000-8\,376\,620\,000)
+                  -\max(4T,3Q)\bigr)+12\beta N_D\\
+   &\ge U(55\,024\,001d+34\,000\,000N_D).
+ \end{aligned}
+\end{equation}
+In the last line we rounded the coefficient of \(d\) down
+after dividing by \(U\), and used \(12D_0=10^9U\).
+Together with the direct tests on \(\mathcal R^*\), this
+proves the list and rate assertions.
+
+Finally, removing the active low and high rows leaves precisely
+the \(231\) rows in \file{outside-active.txt}. Of these, \(230\)
+occur in \(E_{140}\). The other has active index \(132995\),
+tag \(0\), degree \(5\) and \(\lfloor\eta\rfloor=62\,696\,235\).
+Thus a test using an arbitrary exterior endpoint must allow all
+\(231\) active cases in addition to the cold rule.
+\end{proof}
+
+\subsection{The exterior reserve}
+
+The per-turn allowance \(\alpha_v\) and the reserve \(\Xi_v\)
+are defined in \eqref{eq:exterior-rate}. We verify that they
+can be used together.
+
+\begin{lemma}\label{lem:roster-reserve}
+For every exterior owner of degree \(d\),
+\[
+ 12S'(v)/U+2\,508\,000
+       \ \ge\ d(39\,278\,666+\alpha_v)+\Xi_v .
+\]
+\end{lemma}
+
+\begin{proof}
+On \(\mathcal R^*\) we have \(\Xi_v=0\). The checker subtracts
+the right side from the left after multiplying by \(U\).
+On \(E_{140}\) the score cancels exactly, leaving
+\(U(2\,508\,000-278\,666d)\). Elsewhere in the exterior
+class use \(\alpha_v=15\,849\,001\). The least difference
+over all registered exterior declarations is
+\(14\,370\,048=6U\).
+
+On an omitted declaration the term \(34\,000\,000N_D\) of
+\eqref{eq:roster-guard} supplies \(\Xi_v\). Since
+\(39\,278\,666+15\,849\,001=55\,127\,667\), the remaining
+difference in parts per billion is at least
+\[
+      2\,508\,000-(55\,127\,667-55\,024\,001)d
+        \ \ge\ 20\,016
+\]
+by \(d\le24\).
+\end{proof}
+
+\subsection{Checking the enumeration}\label{sec:roster-replay}
+
+The script \file{rebuild.sh} runs \file{search.rs} from
+\file{checks/register} to write
+\(\mathcal R^*\) to \file{one/register}. The program
+\file{generators/owners.rs} evaluates the prices, matches
+the turn blocks by register index and writes the low and
+high lists.
+In the \file{verify} phase of \file{one.sh}, \file{verify.rs}
+checks both lists against the register and writes
+\(\mathcal R_{85}\) and \(\mathcal R_{140}\)
+to \file{one/strict85} and \file{one/strict}. It also writes
+\file{one/ex140.txt} and \file{one/outside-active.txt}.
+The exterior calculation in Appendix~\ref{sec:potentials} reuses
+the same register. The scripts
+compare the results with \file{search.txt} and \file{generate.txt}.
+The separate script
+\file{cross/one-register/replay.sh} conducts
+a reverse enumeration and a further test starting at
+distinguished slots. The latter compares all \(34\,933\)
+rows with at least one such slot. All programs are compiled
+with integer overflow checks.
+\endgroup

@@ -1,0 +1,8 @@
+vocabulary by length [24, 552, 432, 192, 96], 96 verified actions
+scaffolds 4096, representative partition 68
+residual nodes 3552 single steps 23146 two-step states 163469 three-step transitions 1138726 roots 8594 three-step returns 0
+raw arcs 49560 signed triples 1200816 normalized triples 12662
+eligible four-step occurrences 8000301 distinct before symmetries 2161306 normalized 237173
+literal rows 104290 slots 654907 marked 37489 full 585005 degree histogram [95, 9375, 63539, 23921, 7269, 91, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+literal rows 542030 slots 3463089 marked 241968 full 2997890 degree histogram [82, 21789, 331937, 144554, 42696, 972, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+PASS

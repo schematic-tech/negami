@@ -1,0 +1,358 @@
+\section{Payments at exterior owners}\label{sec:exterior}
+
+A contact with a low neighbour can cost more on one side
+than on the other. We choose amounts on the two sides
+with a prescribed sum. First we make one choice that covers
+the ordinary payments for every cyclic list of neighbours.
+For the signed fees of Appendix~\ref{sec:potentials} we use
+the same calculation with the turns of an exterior declaration
+taken together.
+
+\subsection{The ordinary payments}
+
+Fix \(v\in E\). We use the same absolute slot indices, low contact
+indices \(k\), and set \(\mathcal T\) of 877 low declarations as in
+Sections~\ref{sec:closed} and~\ref{sec:donors}. Write \(E[j]\) for the
+entry with letter \(\mathtt e\) and index \(j\) in \file{duty.txt},
+divided by \(D_1=28800000\), with omitted entries zero. In a condition
+on a low slot, membership in \(\mathcal T\) means membership of its
+declaration.
+
+For each contact with a low neighbour, let \(i\) be its slot at that
+neighbour. The payment is
+\begin{equation}\label{eq:exterior-direct}
+ K+d_E(i),\qquad
+ d_E(i)=
+ \begin{cases}
+ E[i] & i\in\mathcal T,\\
+ 1657500 & i\notin\mathcal T .
+ \end{cases}
+\end{equation}
+Use half on each side. Also pay \(K=2060000\) at a quadrangular
+corner of \(v\) opposite a low position. The ordinary corner payment
+at each mark is \(E_0=32700000\). These three amounts are separate.
+In particular the opposite payment is made once even if both positions
+adjacent to the corner are low.
+
+For the additional amounts on triangles let \(t_E\) and \(e\) be
+the signed integer arrays \file{ee85.bin} and \file{e37single.bin},
+of respective lengths \(59309814\) and \(1309814\). The program
+\file{generators/exterior-grants.rs} obtains them by iteration
+from the preliminary prices. The checks below use the resulting
+amounts with the final prices. The arrays use
+zero-based indices and little-endian signed 32-bit entries, in parts
+per billion. The radial side at low slot \(i\) has code \(s=2i+a\),
+where \(a=1\) after the slot and \(a=0\) before it.
+
+On a triangle with a single low position the contact of that position
+with \(v\) specifies one such side \(s\). On a triangle with two low
+positions let \(s,t\) be the sides at their contacts with \(v\).
+Let \(k\) be the raw index of the contact joining the two lows, and
+write \(r_c=2k+b\) with \(b=0\) after the first slot of the retained
+reading and \(b=1\) before it. Use \(b=0\) on both sides for a fixed
+direct reversal. In that case reversing the reading interchanges the
+two exposed sides and leaves their sum unchanged.
+
+Write \(i_s=\lfloor s/2\rfloor\) and let \(n_{\mathcal T}\) count
+the two low positions in \(\mathcal T\), with multiplicity. The signed
+triangle increments are
+\begin{equation}\label{eq:exterior-triangle}
+\begin{aligned}
+ z_E(s)&=e[s]+
+ \begin{cases}
+ E[210000000+s] & i_s\in\mathcal T,\\
+ t_E[58000000+s] & i_s\notin\mathcal T,
+ \end{cases}\\
+ u_E(r_c)&=e[s]+e[t]+
+ \begin{cases}
+ E[300000000+r_c] & n_{\mathcal T}=2,\\
+ t_E[r_c]-[n_{\mathcal T}=1] & n_{\mathcal T}<2 .
+ \end{cases}
+\end{aligned}
+\end{equation}
+Here and below brackets around a condition denote its indicator.
+In particular the subtraction in the last line applies also at a
+zero entry. Of the \(1309814\) radial sides, the \(64314\) with
+\(e[s]\ne0\) are all triangular sides outside \(\mathcal T\).
+This can be checked by scanning the slots in order and testing the
+mark and membership bits for each nonzero entry. Thus the singleton
+calculation can read \(e[s]\) just outside \(\mathcal T\).
+
+Denote the ordinary corner payment including any such increment
+by \(P_v(F)\), indexing by the occurrence of \(v\) on \(F\).
+It is \(E_0\) on a mark and \(T_0\) on a triangle with no low position.
+On a triangle with one low turn \(i\) it is
+\(T_0+X_i^++z_E(s)\), where \(x^+=\max(0,x)\).
+On a triangle with two low turns it is \(T_0+Y^++u_E(r_c)\).
+Here \(T_0=103\), and \(Y\) is the sum of the two applicable
+\(X_i^*\) and the signed \(p_D\) on the low-low contact.
+The ordinary direct and opposite payments are outside \(P_v(F)\).
+
+\subsection{Balancing opposite sides}
+
+Put \(\tau=34969000\) and \(\delta_i=d_E(i)-1657500\).
+A low contact with \(v\) has two sides labelled by the two radial
+codes at the low end. Write \(\bar s\) for the other side of \(s\).
+We shall use the following elementary observation twice.
+
+\begin{lemma}\label{lem:side-balance}
+Suppose that opposite sides are to receive amounts of sum \(2h\).
+Prescribe a lower bound on each amount and a list of requirements
+\(\lambda_s+\lambda_t\ge D\), allowing repeated sides.
+Start \(\ell_s\) at its prescribed lower bound. For every requirement
+raise the two bounds as necessary to satisfy
+\begin{equation}\label{eq:exterior-raise}
+   \ell_s\ge D-2h+\ell_{\bar t},\qquad
+   \ell_t\ge D-2h+\ell_{\bar s}.
+\end{equation}
+If the bounds stabilize with
+\(\ell_s+\ell_{\bar s}\le 2h\) for every \(s\), the amounts
+\[
+       \lambda_s=h+\tfrac12(\ell_s-\ell_{\bar s})
+\]
+satisfy all the requirements.
+\end{lemma}
+\begin{proof}
+The two amounts on opposite sides sum to \(2h\).
+The bound on \(\ell_s+\ell_{\bar s}\) gives
+\(\lambda_s\ge\ell_s\). Adding the two inequalities in
+\eqref{eq:exterior-raise} gives \(\lambda_s+\lambda_t\ge D\),
+also when \(s=t\).
+\end{proof}
+
+The ordinary payments use \(h=\tau\). We include an extra
+\(\tau-E_0=2269000\) per mark for use at quadrangular corners.
+
+\begin{lemma}\label{lem:exterior-side}
+For \(v\in E\) of degree \(d\) with \(m\) marks,
+\[
+ \sum_{F\text{ at }v}P_v(F)
+   +\sum_{i\text{ facing }v\text{ at a low end}}\delta_i
+   +2269000m\ \le\ \tau d .
+\]
+\end{lemma}
+
+\begin{proof}
+For each radial side \(s\) at a low slot \(i_s\) initialize a number
+\(\ell_s\). On a mark set it to \(\tau+\delta_{i_s}\). On a triangle
+whose low turn is \(i\), set it to
+\[
+             2(T_0+X_i^++z_E(s))-\tau+\delta_{i_s}.
+\]
+This covers a triangle with one low position when the other
+incident side at \(v\) supplies \(\tau\). On each eligible
+triangular side of a low-low contact let \(s,t\) be the
+exposed sides. For \(P=T_0+Y^++u_E(r_c)\) require
+\[
+           \lambda_s+\lambda_t\ge 2P+\delta_{i_s}+\delta_{i_t}.
+\]
+
+Here is the finite verification of these requirements. Enumerate
+the low-low contacts as in Section~\ref{sec:closed}, before taking
+the selection of any subsets of low owners. Test the two physical
+flanks and keep both directions of every eligible reading,
+with a single copy at a fixed reversal.
+If the joining slot at one end is \(j\) and the triangle is after
+\(j\), the radial slot at that end is \(\operatorname{next}(j)\)
+and its side is before it. For a triangle before \(j\) take
+\(\operatorname{prev}(j)\) and its after side. At the other end
+the triangle is on the opposite native side for a direct chart
+and the same native side for a reflection. These rules determine
+the two side indices and the two low turns. To obtain \(Y\) use
+the contact label for the joining slot, zero for the exterior
+slot, and the sign of \(p_D\) at the retained reading.
+Every actual two-low case occurs in this enumeration.
+
+There are \(28997078\) raw contacts. On eligible triangular sides
+the counts by \(n_{\mathcal T}=0,1,2\), before adding reverse
+directions, are respectively
+\(30152778,1605594,41747\).
+Of these, \(23015\) have a fixed reversal. For a reflection
+the two exposed side indices coincide, so the reverse
+inequality is identical. For a direct chart the opposite
+triangular side gives the reverse inequality, since \(p_D=0\)
+by \eqref{eq:closed-reversal} and the two terms of the tagged
+sum are exchanged.
+Raise the left sides of \eqref{eq:exterior-raise} to the maximum
+of their current values and all required right sides.
+The independent verification uses the previous sweep throughout
+each update and checks all inequalities again after stabilization.
+The exact results are
+\[
+\begin{array}{lr}
+ \text{directed comparisons} &63577223\\
+ \text{positions raised in successive sweeps}&9825,\ 81,\ 14,\ 0\\
+ \max_s D_1(\ell_s+\ell_{\bar s})&2014214400000000 .
+\end{array}
+\]
+The maximum is \(2D_1\tau\), attained separately for slots incident
+with zero, one and two marks. Both of the following supplement directories
+contain a \file{check.rs} and a \file{replay.txt}.
+\begin{center}\small
+\file{checks/donors}\\
+\file{audit/exterior}
+\end{center}
+The first program updates in place. The second gives the
+synchronous counts above. Both use integer numerators
+on denominator \(D_1\).
+
+Lemma~\ref{lem:side-balance} therefore gives the required
+amounts \(\lambda_s\) on contacts with lows.
+At a contact of \(v\) with a non-low neighbour assign \(\tau\)
+to both sides. For a corner at \(v\) take half the sum of the two
+incident side amounts. On a two-low triangle we have
+\(\lambda_s+\lambda_t\ge 2P+\delta_{i_s}+\delta_{i_t}\).
+With just one low the initial bound plus \(\tau\) suffices.
+With no low both side amounts are \(\tau\).
+At a mark each low side supplies at least \(\tau+\delta_{i_s}\).
+Thus each corner covers its payment, half the adjustment for
+each incident low slot, and the claimed extra at a mark.
+The half sums total \(\tau d\) around \(v\), proving the lemma.
+No positivity assumption on the adjustments was used.
+\end{proof}
+
+\subsection{Transfers and the remaining amount}
+
+Write \(r\) for the number of contacts of \(v\) with lows,
+\(s=d-r\), and \(t\) for the number of quadrangular corners at \(v\)
+opposite a low. Let \(k\) count the outgoing transfers of \(2200000\)
+in \eqref{eq:donors-transfer}. Such a transfer is made on a contact
+to a specified high slot, so \(k\le s\), and \(t\le m\).
+Include all these outgoing transfers in the expense \(C(v)\) at \(v\),
+along with the ordinary direct, opposite and corner payments.
+In the global account they are received at the high ends.
+
+Write \(\eta(v)=12S'(v)/(Ud)\). Appendix~\ref{sec:roster}
+defines the weighted register \(\mathcal R^*\), its sublist
+\(E_{140}\) of exterior declarations with
+\(\eta<55\,000\,000\), and the number \(N_D\) of distinguished
+slots. Put \(B_0=15\,849\,001\) and set
+\begin{equation}\label{eq:exterior-rate}
+\begin{aligned}
+ \alpha_v&=
+ \begin{cases}
+ \eta(v)-39\,000\,000 & \text{on }E_{140},\\
+ B_0 & \text{otherwise},
+ \end{cases}
+ &
+ \Xi_v&=
+ \begin{cases}
+ 0 & \text{on }\mathcal R^*,\\
+ 34\,000\,000N_D & \text{otherwise}.
+ \end{cases}
+\end{aligned}
+\end{equation}
+The allowance \(\alpha_v\) is available at each turn.
+The reserve \(\Xi_v\) belongs to the whole owner. In particular,
+a registered declaration outside \(E_{140}\) has the constant
+allowance \(B_0\) and zero reserve.
+
+\begin{lemma}\label{lem:exterior-budget}
+All ordinary payments at \(v\) and its outgoing transfers can
+be made simultaneously. Their total satisfies
+\begin{equation}\label{eq:exterior-sharing}
+ \begin{aligned}
+  a(v)-C(v)&\ge d(\alpha_v+174166)+\Xi_v+1517500s\\
+           &\qquad{}+2200000(s-k)+2060000(m-t).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:exterior-side} gives
+\[
+ C(v)\le \tau d-2269000m+1657500r+K(r+t)+2200000k .
+\]
+Subtract this from \(12S'(v)/U+209000(12-2d-m)\).
+Substitution of \(r=d-s\) gives
+\[
+ a(v)-C(v)\ge
+ \frac{12S'(v)}U+2508000-39104500d
+   +1517500s+2200000(s-k)+2060000(m-t).
+\]
+Apply Lemma~\ref{lem:roster-reserve} and use
+\(39278666-39104500=174166\).
+\end{proof}
+
+\subsection{When the transfer cannot occur}
+
+The term \(2200000(s-k)\) in \eqref{eq:exterior-sharing}
+allows an extra payment when a non-low contact does not send
+the specified transfer. In a short face this can often be
+certified by the reading at a nearby low slot.
+
+\begin{lemma}\label{lem:exterior-masks}
+Suppose that on the same short face a high position is
+adjacent on one side to \(v\) and on the other to a low
+position. At the low slot facing this high position take the
+bit of \file{e119exc.txt} for the side on this face. The
+bit values for triangle before, triangle after, mark before
+and mark after are \(1,2,4,8\), respectively. A missing
+entry means a zero mask. If the bit is clear the contact
+from \(v\) to this high position sends no transfer.
+\end{lemma}
+
+\begin{proof}
+At each of the four possible high receiving slots in
+\eqref{eq:donors-transfer}, consider both adjacent slots in
+the high reading. The preceding slot has the common face
+after it, the following slot before it. Map the adjacent
+slot record into the low reading by each of the 96 charts,
+exchange its two triples and mark every low slot giving
+that record. The native side switches for a direct chart
+and is preserved for a reflection. The mark is determined
+on that side. This includes every possible placement of
+the required low contact if the transfer occurs.
+The union of the indicated bits gives \(2156\) nonempty
+masks with counts \(17,31,1011,1180\) in the stated bit
+order. In the two directories cited in the proof of
+Lemma~\ref{lem:exterior-side}, \file{cancel.rs} in the first
+generates the masks. The independent test \file{adjacent.rs}
+in the second maps the low records into the high frame and
+gives exactly the same masks.
+\end{proof}
+
+\subsection{Division among incident faces}
+
+We specify how to use \eqref{eq:exterior-sharing}. The terms
+in the following list refer to distinct parts of its right
+side. All counts are of incidences, including on a walk that
+visits an owner more than once.
+
+\begin{itemize}
+\item Give each corner \(\alpha_v\). This is the exterior
+contribution used in the face minima in Appendices~\ref{sec:gains}
+and~\ref{sec:walls}. On a named face the exterior fee
+calculation uses only the remainder \(\Delta_F\) of
+\eqref{eq:potentials-residual} after allowing for the amount
+already taken from the rate and the face slack together.
+\item The separate \(174166\) at a corner can be used once
+on a triangle with a low, or on a quadrangle with two adjacent
+lows or three lows. On a quadrangle with one low or two
+opposite lows, give \(87083\) to each adjacent low occurrence.
+\item On each side of a non-low contact allow \(758750\).
+If the contact does not send a transfer, allow another
+\(1100000\) on each side. This is automatic for an
+exterior-exterior contact. At a high neighbour one may use
+Lemma~\ref{lem:exterior-masks}. In the absence of a
+justification for this second payment it is omitted.
+Each such use is attached to the particular side, for
+example at the triangle with one low or the quadrangle
+with two adjacent lows.
+\item A quadrangular corner opposite a non-low can supply
+\(1030000\) to each adjacent singleton low run. This
+uses at most \(2060000\) at that corner from the last
+term of \eqref{eq:exterior-sharing}. In the same situation
+the ordinary \(E_0\) payment may be split equally,
+giving \(16350000\) per adjacent singleton. Both halves
+may be required on an alternating face.
+\item Reserve \(\Xi_v\) for the exterior fees of
+Appendix~\ref{sec:potentials}. Each distinguished slot of an
+omitted declaration can supply \(17\,000\,000\) to each of
+its two turns.
+\end{itemize}
+
+Any unused nonnegative allowance can be discarded. This
+applies, in particular, to a marked corner on a longer
+face. The signed direct changes still apply at its incident
+low contacts.

@@ -1,0 +1,55 @@
+\section{Conclusion}\label{sec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:apex}]
+Take the contact map of Section~\ref{sec:domain}. Use
+one fixed reading at each vertex. The first redistribution
+gives \eqref{eq:ledger-main} and \(b(F)\ge0\) by
+Section~\ref{sec:ledger} and Appendices~\ref{sec:initial}
+and~\ref{sec:marked}. The classification in
+Section~\ref{sec:criterion} covers all owners, by
+Appendix~\ref{sec:roster}.
+
+For the second redistribution, Proposition~\ref{prop:closed-comparisons}
+gives \eqref{eq:criterion-low}, the required signed reversals and
+the comparison on short all-low faces. Lemma~\ref{lem:levels-contact}
+gives a nonnegative sum of the boundary charges on each exposed
+contact. Proposition~\ref{prop:openings-certificate} gives
+\eqref{eq:criterion-bill}--\eqref{eq:criterion-long} using these
+same charges. In particular its bound on the bill is for the
+simultaneous expenditure on the entire map. Finally
+Lemma~\ref{lem:marked-long} gives \eqref{eq:criterion-long-X}.
+All hypotheses of Proposition~\ref{prop:criterion-test} now
+hold, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By the reduction in Section~\ref{sec:intro}, the existence
+of a non-projective graph with a finite planar cover implies
+the existence of a finite planar cover of \(\base\), contrary
+to Theorem~\ref{thm:apex}. The inverse image construction of
+the same section proves the converse.
+\end{proof}
+
+The comparison can be summarized numerically. The integer
+in the second column below is the excess of the negative
+term available from \eqref{eq:ledger-main} over the greatest
+allowed expenditure on long faces, multiplied by
+\(\Lambda\). The first row is present once, regardless of
+the number of faces. Put \(A=86\,057\,632\).
+\[
+\begin{array}{lr}
+\toprule
+\text{Term} & \text{Scaled amount}\\
+\midrule
+24c_0 & 4\,310\,113\,397\,990\,400\,000\,000\\
+W_5-5A & 193\,670\,729\,866\,800\,000\\
+W_6-6A & 246\,096\,839\,622\,124\,800\,000\\
+W_{k+1}-W_k-A\quad(k\ge6) &400\,192\,256\,436\,220\,800\,000\\
+\bottomrule
+\end{array}
+\]
+The length-five comparison leaves the least room per position.
+The non-strict bounds at the low owners and on closed short
+walks are sufficient. No positive error per owner could
+simply be discarded here, since the number of owners is
+unbounded.

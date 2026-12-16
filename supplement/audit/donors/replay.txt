@@ -1,0 +1,18 @@
+loaded P 21350 W 145980 I 315 trade 170 QQ 2662 directed LL 38694120 high spokes 135987212 high mark keys 47161
+high 542030 charged QQ 2662 widest minimum 171 within one unit 1
+H 32485 slack 34077196800000 width 3 QQ 0
+H 12252 slack 69190848000000 width 1 QQ 0
+H 6025 slack 107930534400000 width 2 QQ 0
+H 10204 slack 135142041600000 width 12 QQ 0
+H 59422 slack 161583436800000 width 15 QQ 0
+H 270515 slack 226226419200000 width 7 QQ 0
+H 8839 slack 264869568000000 width 1 QQ 0
+H 26740 slack 318359808000000 width 1 QQ 0
+H 279614 slack 581442854400000 width 11 QQ 0
+H 279615 slack 581442854400000 width 11 QQ 0
+H 13978 slack 4360375873889280 width 15 QQ 0
+H 45101 slack 9134622007050240 width 1 QQ 0
+query one 1309814 differences 0
+query both 13817258 differences 0
+negative 0
+PASS

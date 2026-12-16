@@ -1,0 +1,742 @@
+\section{Signed levels at the ends of low runs}\label{sec:levels}
+
+A contact between a low and a non-low position separates two
+turns at the low end. We can move cost from one turn to the
+other by adding a number to the first and subtracting it from
+the second. There is a useful refinement. The two amounts can
+depend on the records visible on their respective sides,
+provided their signed sum is nonnegative. For example, if two
+ends of a run meet a common high position, that position must
+give compatible records at \emph{both} ends. We will maximize
+the sum of the charges subject to this requirement.
+
+Here and below we fix the readings of the owners once. We
+count positions of walks with multiplicity. We use the lists of
+Lemma~\ref{lem:roster-lists}, with the partition of the lows into
+\(S\) and \(O\) as in Section~\ref{sec:closed}. No restriction is
+placed on which of these lists the successive lows belong to.
+In parts per billion use
+\[
+         K=2\,060\,000,\qquad T_0=103,\qquad Q_0=547 .
+\]
+For a real number \(x\) put \(x^+=\max\{x,0\}\).
+
+\subsection{Observations at a contact}
+
+Write \(i^-,i^+\) for the predecessor and successor of a slot
+in its own cyclic list. At the low end of a contact let \(t=0\)
+mean the side before the slot and \(t=1\) the side after it.
+Its contribution is \(\chi_t=2t-1\) times the chosen level.
+In particular the levels themselves may have either sign.
+The records \(e_i\) and the exchange \(X\) are as in
+Lemma~\ref{lem:contact-records}.
+
+A \emph{presentation} of a high at a low slot \(i\) is a
+high declaration \(h\), a local slot \(k\) there and a chart
+\(g\) into the low frame such that
+\begin{equation}\label{eq:levels-match}
+                 g e_{h,k}=X e_i .
+\end{equation}
+In the low frame the two observations are
+\[
+       r_0=g e_{h,k+\sigma(g)},\qquad
+       r_1=g e_{h,k-\sigma(g)} .
+\]
+Thus \(r_0\) is the next high record in the common reading.
+It is on the side \emph{before} \(i\) since passage across
+the contact interchanges sides in that reading.
+
+We retain a presentation only if the triangular sides pass the
+following tests. For the side before \(i\), if unmarked, use
+the cyclic triple
+\[
+                   (e_i,r_0,Xe_{i^-}).
+\]
+For the side after \(i\), if unmarked, use
+\[
+                   (Xe_i,e_{i^+},Xr_1).
+\]
+For each successive pair \(u,v\) in the indicated triple take
+\(u[3],u[4],u[5],v[2]\). Test \(\operatorname{Fit}_4\) when
+complete, \(\operatorname{Fit}_3\) on the remaining triple
+if one outer word is blank, and impose no test when both
+are blank. These are exactly the three corners one obtains
+by following the triangle. Their necessity follows from
+Lemma~\ref{lem:contact-records}. In particular a test on one
+side may be used when choosing the level for the other side.
+
+A slot is called \emph{enabled} if it belongs to \(S\) or
+has a before wildcard in \file{passive.txt}, as specified
+below. The latter additions are all at \(O\) slots between two
+unmarked turns. To enumerate presentations, put \((i,g)\) in
+the list indexed by \(g^{-1}Xe_i\) for each enabled \(i\)
+and all 96 charts \(g\). Read this list at every slot of
+every high. This gives the following counts, retaining all
+chart ties.
+\[
+\begin{array}{lr}
+\text{Enabled slots in } S,\ O&87\,243,\quad 7\,364\\
+\text{Matches in \eqref{eq:levels-match}}&45\,286\,674\\
+\text{Rejected by triangle tests}&15\,327\,958\\
+\text{Retained at } S,\ O&27\,879\,239,\quad 2\,079\,477
+\end{array}
+\]
+At a disabled slot the high level is zero. When such a slot
+is needed in a joint test, we may still require its chart
+and triangular sides to agree.
+
+\subsection{Choosing the two levels}
+
+Here are the complete rules for the level data. The numbers
+are in parts per billion, stored as integer numerators with
+denominator \(D_1=28\,800\,000\). The table \file{values.txt}
+has a denominator line and then a letter, an index and a
+numerator on each line. The three arrays are \(V,J,v\), with
+unlisted values zero. Slots used to index tables are absolute
+low slot numbers, starting at zero. Write \(n_L=654\,907\)
+for the number of such slots.
+
+On a contact with \(E\) use the same level on both sides,
+\(V_{n_L+i}\) at an \(S\) slot and \(v_{2i+1}\) at an \(O\)
+slot. The latter is zero whenever either turn at \(i\) is
+marked. This is checked on reading the prices in
+Section~\ref{sec:openings}. Disabling the high level at a
+slot leaves its exterior level in force.
+
+For a contact with \(H\) we first specify \emph{ordinary}
+levels \(A,B\), before and after. A record of six blanks in
+a level table is a wildcard matching every record. At an
+enabled \(O\) slot use \file{passive.txt}, with rows giving
+a \(v\) index, slot, side \(t\) and record. Set both \(A\)
+and \(B\) equal to the greatest matching value for \(i,0,r_0\),
+including the wildcard.
+
+For an \(S\) slot use the following rule.
+\begin{enumerate}
+\item Seek an entry \((j,i,h,k,g)\) of \file{levels.txt}
+for the actual presentation. Failing that, seek the same
+tuple pattern in \file{literal.txt}. If the latter gives
+two indices use the last for the level. If neither search
+succeeds, seek a unique entry of \file{levels.txt} for
+this \(i\) and ordered pair \((r_0,r_1)\), computing the
+observations from its listed high presentation. If an
+index \(j\) is obtained set \(A=B=J_j\).
+\item Otherwise use the following lists for \(t=0,1\).
+Take each \(V\) value in \file{parts.txt} matching slot
+\(i\), sign \(\chi_t\) and record \(r_t\), including the
+wildcard. Add to the list each \(J\) value specified for
+\(i,t,r_t\) in \file{synthetic.txt} and each specified
+for \(i,\chi_t,Xr_t\) by a line beginning with
+\(\mathrm I\) in \file{updates.txt}. Set \(A\) equal to
+the maximum of the before list and \(B\) to the minimum
+of the after list.
+\end{enumerate}
+The lists in the second rule are nonempty since each has
+a \(V\) wildcard. These are choices of numbers for the given
+presentation. The extra lists used to choose a number impose
+no further restrictions on the high owner.
+
+For a quadrangle with two adjacent lows and two highs we
+use \emph{paired} levels instead. Form a separate list on
+each side using the rows \((\mathrm Q,j,l)\) of
+\file{updates.txt}. When \(V_l\) matches \(i,\chi_t,r_t\)
+in \file{parts.txt}, include \(J_j\). Take the greatest
+before value and the least after value, each clipped to
+\([A,B]\). On a side with no replacement keep its ordinary
+level. Write \(A',B'\) for these choices. At \(O\) slots
+the paired levels agree with the ordinary ones.
+
+\begin{lemma}\label{lem:levels-contact}
+For every actual contact the signed sum of the two charges
+can be made nonnegative by the payments in \file{radial.qq}.
+A positive payment is required only between two marked turns
+when the two neighbouring high spokes both face highs.
+\end{lemma}
+\begin{proof}
+The test of the ordinary levels gives \(A\le B\) on every
+retained presentation. There are \(2\,583\,779\) uses of
+the first rule for \(S\) and \(25\,295\,460\) of the second.
+The verifier rejects an inverted interval. When at
+least one side is ordinary the signed sum is one of
+\[
+                     B-A,\quad B'-A,\quad B-A',
+\]
+all nonnegative. The exterior contribution cancels exactly.
+
+For two paired sides define \(z=(A'-B')^+\).
+The program lists every positive case
+by \(h,k,i,g\) and the numerator of \(z\). It finds
+\(2\,662\) such cases and checks that both turns are marked.
+When a payment is needed, each face actually has a pair of
+adjacent lows and two highs. On each side the next spoke
+at the high therefore goes to a high. Add \(z\) to the charge
+on the after side and to the payment to that face. This
+leaves its price inequality unchanged and gives the required
+sum. Each occurrence uses just its actual presentation and
+at most one such payment, covered by \eqref{eq:donors-qq}.
+\end{proof}
+
+\subsection{What the radial bounds remove}
+
+For a low run \(R\) write \(D_R^0\) for the sum of the signed
+levels at its two ends before the compensation of
+Lemma~\ref{lem:levels-contact}. Thus \(D_R-D_R^0\) is paid
+in full. We give the comparisons of Section~\ref{sec:openings}
+upper bounds \(C_R\) satisfying
+\begin{equation}\label{eq:levels-upper}
+                       D_R^0-P_R\le C_R .
+\end{equation}
+Here \(P_R\) denotes exactly the terms already absorbed
+in this bound. For example, a test \(Z_R+C_R\le L_R\)
+implies
+\[
+        Z_R+D_R\le L_R+P_R+(D_R-D_R^0).
+\]
+Some \(P_R\) include the subtraction of a default low cost.
+We specify those subtractions to allow the remaining face
+account to include each term once.
+
+For individual high ends retain the largest \emph{signed}
+ordinary charge for each \(i,t,r_t\), and also the largest
+over all observations at each \(i,t\). The file
+\file{radial.bands} stores \(i,t\), six record fields and
+the signed numerator. Six blanks denote the unrestricted
+maximum on the side. A maximum over the empty set is
+flagged as impossible. The unrestricted bound applies in
+particular on a long face. Use zero at a disabled slot.
+For paired sides compute the analogous maxima internally.
+The maximizations give valid upper bounds even if the
+individual choices cannot occur together.
+
+The further conditional high payments refer to the first
+rule for \(S\) above. Retain both names if there are two
+entries in \file{literal.txt}, as occurs 18 times. For
+each line of \file{active.links} the four fields give the
+index of a duty, the kind of run \(\mathrm I\) or
+\(\mathrm P\), a side index and a \(J\) name. The duty
+is a nonnegative high payment on the indicated occurrence
+by Lemma~\ref{lem:donors-links}, which also checks the
+use by observation pairs of a unique entry of
+\file{levels.txt}. Match the kind, side index and any
+retained name. Take the greatest matching payment at
+the high turn, zero if there is none. A tie consumes only
+one payment.
+
+\subsection{When the two ends meet the same owner}
+
+Use the direction and side conventions of
+Section~\ref{subsec:closed-contacts}. In a two-low run \(P\)
+with internal contact \(k\), order the two ends as in its
+representative. The side bit \(b\) is zero after the first
+contact slot and one before it. At the second slot reverse
+the native choice for a direct relative chart and preserve
+it for a reflected one. A face after a contact exposes the
+\emph{next} slot with sign negative, a face before it the
+\emph{previous} slot with sign positive. Thus the side bit
+at either contact end equals the digit \(t\) at the exposed
+slot there, despite the different meanings of the two digits.
+
+For a three-low run \(W\) let \(i\) be the middle marked
+turn and \(p,q\) the directed contacts leaving the middle
+at \(i,i^+\). Let \(a,b'\) take the two outside frames
+into this middle frame. The first outer sign is positive
+when \(a\) is direct, the second when \(b'\) is reflected.
+The chart taking the second outer frame to the first is
+\(a^{-1}b'\).
+
+\begin{lemma}\label{lem:levels-common}
+On a triangle with a two-low run, take \(P_R\) in
+\eqref{eq:levels-upper} to be the largest applicable
+conditional payment at the common high turn, or zero
+for an exterior. On a quadrangle with a three-low run
+take \(P_R=0\). Then one can take the common high maxima
+in \file{radial.pwb} for a triangle with at least one
+enabled exposure and for a quadrangle with all three lows
+in \(S\). In the other high cases the individual upper
+bounds suffice. For an exterior take the two signed
+exterior levels.
+\end{lemma}
+
+\begin{proof}
+For either pattern let \(u,v\) be the two exposed slots
+in the order just specified, \(t,s\) their sides, and
+\(f\) the relative chart from the second to the first.
+At a common high position the two observations must be
+\[
+             r_t(u)=fXe_v,\qquad r_s(v)=f^{-1}Xe_u .
+\]
+Indeed, these are consecutive spokes at the high position,
+each seen as a neighbour of the other. Starting from a
+presentation \((h,k_0,g)\) at \(u\), the other high slot is
+\(k_0-\chi_t\sigma(g)\) in row \(h\) and its chart into
+the frame at \(v\) is \(f^{-1}g\). Test this presentation
+at \(v\) too. One may start at either enabled end, interchanging
+the ends and inverting \(f\) when needed. If only one end is
+enabled, check the record and triangular sides at the other
+one and use its zero charge.
+
+For a triangle use kind \(P\) and side index \(2k+b\) in
+\file{active.links}, with \(2k\) for both sides of a fixed
+direct reversal. A fixed reflected reversal retains \(2k+b\).
+Use both ends to seek a payment and take the maximum,
+since there is just one high corner.
+Maximize the two signed ordinary charges less this
+payment over the common presentations. One can stop
+on reaching the sum of the two individual upper bounds,
+as the payment is nonnegative. Both disabled ends give
+zero without using any payment. Other parts of the
+triangle account, in particular \eqref{eq:donors-pair},
+remain to be included.
+
+For a quadrangle with three lows in \(S\) form
+\file{mkeys.all} by pairing every eligible directed choice
+at \(i\) with every such choice at \(i^+\) for the marked
+middle turn, using the \(1\,159\,587\) eligible contacts
+within \(S\). The common presentation test applies with
+no deduction. Elsewhere one may use the individual
+maximum for the specified record or the unrestricted
+maximum at each end. The remaining quadrangular account
+is in Appendix~\ref{sec:walls}.
+\end{proof}
+
+\subsection{One low turn in a run}
+
+On a run \(I\) at \(i\), write \(j=i^+\). The exposed
+sides are \(i\) after and \(j\) before. For both \(I\)
+and \(P\), record the types of the two non-low positions
+by a mask, with the first exposure in the units bit,
+a zero for high and a one for exterior. On a triangle
+with two lows the two exposures have the same type.
+Use \(\rho_F=12r_F/U\) throughout this section. This
+excludes the contact slacks in \(b(F)\).
+
+\begin{lemma}\label{lem:levels-single}
+The maxima for \(I\) in \file{radial.hh} and
+\file{radial.iq} satisfy \eqref{eq:levels-upper} with
+the deductions below. On a triangle with one high and
+one exterior the maximum may be conditioned on the
+specified opposite record only when the high-facing
+low slot occurs in \file{levels.txt}. On a quadrangle
+the deductions can be used simultaneously for all
+low singletons.
+\end{lemma}
+
+\begin{proof}
+Use the ordinary levels. At a triangular turn let
+\(c_i,c_j\) be the conditional payments of kind \(I\)
+with side indices \(2i+1,2j\), respectively, taking zero
+at an exterior. Each refers to its own high turn.
+There is also a possible debit \(d\), the entry
+\(B_{720}[461]\) of Section~\ref{sec:donors}. Use it
+only at \(i=461\) in the following two cases.
+\begin{itemize}
+\item Both neighbours are high and the presentation
+at \(i\) is \((287521,0,6)\).
+\item The first neighbour is high and the second exterior.
+\end{itemize}
+Elsewhere set \(d=0\). This entry happens to vanish.
+
+\paragraph{Two highs on a triangle.}
+Set \(a=T_0+\lceil X_i^+/2\rceil\). Use
+\begin{equation}\label{eq:levels-triangle}
+ P_R=\rho_F+\min\{h'_1,a\}+\min\{h'_2,a\}-X_i
+                       +c_i+c_j-d .
+\end{equation}
+This uses the two capped terms in \eqref{eq:donors-single}
+and the triangle slack. It leaves the separate changes
+\(I_h\) in that equation to Section~\ref{sec:openings}.
+
+For a turn with either slot enabled take the presentation
+lists at both slots, adding the required disabled-slot
+lists by the same search. At \(i\) a high slot \(k\)
+uses the native high turn beginning at \(k-1\) for a
+direct chart, at \(k\) for a reflected chart. At \(j\)
+interchange these choices. Reflect each turn when
+required and carry it into the low frame. If the low
+step is \((u,v)=(Xe_i,e_j)\), then the high steps
+at \(j,i\), in that cyclic order, are \((v,w),(w,u)\),
+where \(w=r_0(j)=Xr_1(i)\).
+
+Group each list by the ordered step, its two outside
+records and the activity tag used in \eqref{eq:ledger-step}.
+Within each group keep the largest signed charge less
+the relevant capped term and conditional payment, adding
+the debit on the first list when due. This is an upper
+bound for the actual choice. The corner costs \(\alpha\)
+and the side amounts \(w_s\) of \eqref{eq:ledger-sides}
+depend only on the retained data. Match the lists at
+the common record \(w\), checking all three contacts
+for the triangular windows, including those on the
+opposite side when triangular. Compute
+\[
+              12r_F=6\left[2\left(T-\sum\alpha\right)
+                                  +\sum_s(-2w_s)\right]
+\]
+as in \eqref{eq:initial-direct}. Maximize the sum of the
+two retained values plus \(X_i-\rho_F\). This gives
+the required bound without separating the choice of
+a large charge from that of a small slack. The calculation
+has the following counts.
+\[
+\begin{array}{lr}
+ \text{Raw high choices}&54\,144\,953\\
+ \text{Groups}&29\,403\,895\\
+ \text{Joins tested}&167\,935\,759\\
+ \text{Joins admitted}&131\,073\,764
+\end{array}
+\]
+With neither slot enabled both charges vanish. Write
+\(v_i\) for entry \(i\) of \file{valHHfull.bin}.
+Use the unconditioned bound
+\[
+      P_R=\max\{v_i/U,T_0+(-X_i)^+\},\qquad C_R=-P_R
+\]
+from Lemma~\ref{lem:gains-hi}, without conditional payments.
+
+\paragraph{Exterior on a triangle.}
+Use only \(P_R=c_i+c_j-d\) here.
+In a mixed pair let \(u\) be the slot facing the high
+and \(t\) its exposed side. The exterior record facing
+the high in the low frame is \(Xr_t(u)\), by contact
+exchange. If there is any row of \file{levels.txt}
+with low slot \(u\), group the presentations by the
+zero-based index of this record in \file{reach.bin}.
+Maximize separately in each group. This condition on
+\(u\) concerns that file alone, irrespective of the
+name actually used for the level. Otherwise take a
+single maximum and store observation index zero without
+any condition on the record. With two exteriors use
+the signed levels directly. The further payments are
+treated separately, including those of
+Lemma~\ref{lem:gains-ei}.
+
+\paragraph{Quadrangle.}
+No conditional \(J\) payment is taken. With an exterior
+neighbour take \(P_R=0\), using an individual maximum
+at the high end if present. With two high neighbours
+write \(p=r_1(i)\), \(q=r_0(j)\). On \(S\) use the rows
+\((i,p,q,g)\) of \file{q1exact.bin} from
+Lemma~\ref{lem:gains-q1}. In particular \(g\le\rho_F/2\).
+Check for a possible opposite low by forming, at
+\emph{every} marked low turn \(k\), the pairs
+\[
+                   (fXe_{k^+},fXe_k)
+\]
+over all charts \(f\), swapping the entries for a
+reflection. Indeed the opposite position must meet
+the high at \(i\) by its second spoke in the common
+order and the high at \(j\) by its first spoke. This
+test has \(1\,105\,968\) distinct pairs and matches
+\(1\,284\,802\) of the \(29\,290\,023\) rows.
+
+The deduction is
+\begin{equation}\label{eq:levels-square}
+ P_R=
+ \begin{cases}
+       g & \text{on a match},\\
+       2g+M_{2i+1}+M_{2j}-X_i^+ & \text{otherwise},
+ \end{cases}
+\end{equation}
+where \(M_s\) is the high payment of
+Lemma~\ref{lem:donors-marks}. The difference \(P_R-g\)
+is stored in \file{q145.bin}. Take the two individual
+signed maxima for these records less \(P_R\), then the
+maximum over all rows at \(i\).
+
+To see why these allowances suffice, recall that the
+remaining account includes \((-X_i)^+\). On a failed
+match there is only one low position. Then
+\[
+             P_R+(-X_i)^+
+               =2g+M_{2i+1}+M_{2j}-X_i .
+\]
+This uses at most the full slack and the two indicated
+payments. No further opposite payment at either of
+these high corners is included. On a match with just
+one low, the two neighbours can cover its positive
+default by \(M_{2i+1}+M_{2j}\). If there are two lows,
+both tests where used must match. The two half slacks
+then fit in \(\rho_F\), and the high payments together
+cover the two positive parts by
+\eqref{eq:donors-alternate}. At any singleton in \(O\)
+the two charges on this quadrangle vanish and we
+use \(C_R=P_R=0\). With two high neighbours its
+positive default is covered by the same simultaneous
+payment argument.
+\end{proof}
+
+\subsection{Two adjacent lows on a quadrangle}
+
+The two high positions, when present, use the same
+high--high contact. Keeping its record can give a better
+slack bound than minimizing over all high completions
+before accounting for the charges. We explain how this
+restriction is made and how the high payments enter.
+
+\begin{lemma}\label{lem:levels-pair}
+On a quadrangle with two adjacent lows, let \(s,r\)
+be the radial side indices of the two exposures in
+contact order, with index \(2u+t\) at slot \(u\) on
+side \(t\). Write \(Y_0=X_R\). Use \(q_2\) of
+Lemma~\ref{lem:gains-q2}, or the conditional replacement
+\(q_2'\) described below for two highs. Write \(q_2'=q_2\)
+when there is no replacement. With the high allowances
+of Lemma~\ref{lem:donors-marks} take
+\begin{equation}\label{eq:levels-pair}
+ P_R=q_2'+
+  \begin{cases}
+     h_s+h_r-Q_0-Y_0^+ & HH,\\
+     e_r & EH,\\
+     e_s & HE,\\
+     0 & EE .
+  \end{cases}
+\end{equation}
+Here the scalar allowances \(e_s,e_r\) are indexed by
+radial sides. The entries for \(P\) in \file{radial.iq}
+satisfy \eqref{eq:levels-upper} on all such runs with at
+least one end in \(S\). If both ends are in \(O\), use
+zero signed levels.
+\end{lemma}
+
+\begin{proof}
+For \(HH\) the separate account retains \(2K\) and
+\(Q_0+(-Y_0)^+\). Together with the high increment \(P_R-q_2'\) in
+\eqref{eq:levels-pair} these total
+\[
+                (K+h_s)+(K+h_r)-Y_0 .
+\]
+This is exactly the two high allowances less the low
+defaults and their signed contact fee. With one high
+the account already includes the opposite payment \(K\)
+and subtracts \(Y_0\), so the increment is just the
+additional amount at that high end.
+For each of the \(6\,908\,629\) eligible marked sides
+the calculation of \file{q139.bin} records the three
+increments for \(HH,EH,HE\) in that order. When \(s=r\)
+use the lesser of the two \file{q139.hh} entries for
+\emph{both} ends before taking the minimum with \(m_s\).
+Indeed a fixed reflected reversal identifies the two
+endpoint readings without changing the face side. The
+donor calculation can record both contributions to
+the minimum in just the first column. With any other
+equal indices the same convention can only decrease
+the allowances. Either column still bounds \(q(Y_0)\)
+from below by Lemma~\ref{lem:donors-marks}, since this
+signed default sum is the same at both ends. This
+pooling lowers the final \(HH\) increment at \(38\)
+contact sides.
+
+To implement the fixed direct reversal rule of
+Lemma~\ref{lem:donors-marks}, test the marked spokes of
+the \(16\,437\) specified high rows in all charts.
+There are \(28\,121\) low slots with a possible match.
+The strengthening changes \(78\) entries for \(HH\).
+All three increments are checked to be nonnegative.
+
+For a mask with any exterior, use ordinary charges
+and take the two individual maxima, retaining the exact
+value at an exterior. With two exteriors there is the
+following additional exclusion test. Write \(u,v\)
+for the exposed slots and \(f\) for the chart taking
+the second low frame to the first. Form
+\[
+                   a=X e_u,\qquad b'=f X e_v .
+\]
+Interchange them exactly when the shared low--low
+contact has side bit \(b=1\), meaning the face precedes
+its first slot and follows the first \emph{exposed}
+slot \(u\).
+Take \(a\) and \(I b'\), with \(I\) the record reflection.
+These are the two exterior records facing lows, each
+read so that the quadrangle follows it. Their third fields
+are blank. For either record \(c\) form the set of \(z\)
+such that \((c[0],c[1],z)\) passes \(\operatorname{Fit}_3\),
+allowing any first word in place of a blank. A choice
+\(z\) in the first set requires \(\overline{z^*}\)
+in the second. Indeed the next slot is on the contact
+between the two exteriors and the second reading has
+been reflected. This is necessary by
+Lemma~\ref{lem:contact-words}. It excludes \(533\,704\)
+cases among the tested \(EE\) entries.
+
+For \(HH\) use the paired charges before compensation.
+With \(p,q\) the respective observations, the common
+contact requires
+\begin{equation}\label{eq:levels-chord}
+                        p=X(fq).
+\end{equation}
+In the cyclic steps \((u',v'),(v',w),(w,t'),(t',u')\)
+of Lemma~\ref{lem:gains-q2}, \(w=p\) on the side
+after the first low contact slot and \(w=Xp\) on
+the side before it. Holding \(w\) fixed, require the
+ordered record pairs \(Xv',w\) and \(Xw,t'\) at the
+two high turns in the common frame. Use the same two
+low activity bits and try all available high activity
+bits at those pairs. Set the conditional bound to the
+minimum of
+\[
+                  \min\{10^9,\lfloor 12r_F/U\rfloor\}
+\]
+over these choices. This restricts the minimization of
+Lemma~\ref{lem:gains-q2} and includes the actual reading.
+The result is at least \(q_2\) and can replace it,
+using the same face slack once.
+
+\paragraph{Both lows in \(S\).}
+Use the following lookup for a conditional bound.
+Each actual observation has a record-specific \(V_l\)
+name in \file{parts.txt} at the exposed slot and sign.
+When there is a replacement of this name by \(J_j\)
+in a \(\mathrm Q\) row of \file{updates.txt}, use the
+replacement as the name, regardless of any clipping in
+the price calculation. Encode these names by \(l+1\)
+and \(20\,000\,001+j\), respectively, multiplied by
+the exposed sign. Use the sorted pair of signed names,
+replacing a cancellation by two zeros. The index of
+the contact side is retained.
+
+The program \file{observations.rs} joins the two lists
+at matching chord records and writes the requests to \file{obs.bin}. A relevant row has fields
+\((\mathrm P,k,i,j,0,l_1,l_2)\), giving a contact
+index, the two marked low turns, the mask and two
+signed names. Check both turn indices against the
+contact and the side they describe. Decode a nonzero
+name through its slot, sign and record, following a
+replacement back to its \(V\) row. Use a record only
+when the slot and sign match the exposure and the
+record is specified. Recover \(w\) from either record
+as above. For no prediction, disagreement, or no
+allowed high completion, give no increase. Otherwise
+record the conditional bound less \(q_2\). These are
+the increases in \file{extra.bin}, omitting zeros.
+
+This procedure remains sound if the two exposures
+have identical slot and sign. The lookup may then
+use the last matching record for both predictions.
+If they agree, the record satisfies
+\eqref{eq:levels-chord} with itself. Since the map
+\(q\mapsto X(fq)\) is bijective, the other actual
+record must equal it. A cancelled pair gives no
+prediction. Thus no gain can depend on an ambiguous
+ordering. The use of a list of requests is harmless
+because an absent key gets no increase, and for
+multiple occurrences of a key we use the least increase.
+Of \(1\,285\,490\) requests, \(1\,218\) have disagreeing
+predictions and \(1\,120\,532\) keys have a positive
+increase.
+
+Now take every pair of observations admitted by
+\eqref{eq:levels-chord} and the two presentation lists.
+Use the sum of their individual signed paired maxima
+less \eqref{eq:levels-pair}, with \(q_2'\) equal to
+\(q_2\) plus the indicated increase. The maximum of
+these results gives \(C_R\).
+
+\paragraph{Exactly one low in \(S\).}
+At the \(O\) end a marked side has zero charge.
+For the \(3\,587\) contact sides in \file{mq.select},
+compute the conditional bound directly for each
+available \(w\). Index it by the observation at \(S\)
+using \eqref{eq:levels-chord} and the orientation above.
+There are \(42\,505\) such rows in \file{mqprice}.
+The least over the observations on each requested side
+agrees with \(q_2\). Maximize the signed paired charge
+at \(S\) less \eqref{eq:levels-pair} with this conditional
+value. On other sides use the unrestricted paired
+maximum and \(q_2\). With two lows in \(O\) take
+\(q_2'=q_2\) and \(C_R=-P_R\) at each possible mask.
+This covers the remaining cases.
+\end{proof}
+
+\subsection{Files and counts}\label{subsec:levels-files}
+
+The computed bounds in \eqref{eq:levels-upper} have
+denominator \(2\Lambda=359\,251\,200\,000\) in parts
+per billion, divisible by \(U\) and \(D_1\). Each binary
+row consists of four unsigned 32-bit fields and one
+signed 128-bit numerator, all little-endian. The first
+field is the ASCII code of the indicated letter.
+A numerator \(-2^{120}\) means no candidate survived.
+For the ordinary bounds the analogous value is \(-2^{63}\).
+The input checks bound the absolute numerators of the
+\(V,v,J\) prices by \(3\,069\,697\,215\,286\,560\) and
+of a conditional payment by \(1\,286\,821\,216\,778\,120\)
+in units of \(1/D_1\). Thus a pair of signed levels less
+a conditional payment is separated from \(-2^{63}\).
+Scaling a signed 64-bit field by either \(2\Lambda/U\) or
+\(2\Lambda/D_1\) gives magnitude below \(2^{81}\).
+The marked adjustments use 32-bit fields scaled by
+\(2\Lambda\). Even the sum of a hundred such terms of
+either kind cannot reach the 128-bit sentinel.
+For the binary searches the program checks strict order
+by \((h,k,g)\) at each slot. It also checks that neither
+the synthetic nor the \(\mathrm I\) records have six blanks.
+
+In the following table \(m\) is the mask and \(l\) the
+observation index, zero when unused.
+\[
+\begin{array}{llrr}
+ \toprule
+ \text{File}&\text{Key}&\text{Requests}&\text{Finite}\\
+ \midrule
+ \texttt{radial.pwb}&(W,i,p,q)&10\,055\,267&2\,157\,960\\
+                    &(P,k,b,0)&13\,202\,458&8\,532\,588\\
+ \texttt{radial.hh} &(I,i,0,0)&97\,724&96\,240\\
+ \texttt{radial.iq} &(I,i,m,l)&690\,763&690\,207\\
+                    &(P,k,b,m)&6\,967\,514&6\,428\,084\\
+ \bottomrule
+\end{array}
+\]
+The file \file{radial.hh} covers high pairs on triangles
+with at least one enabled exposure. For \(I\) with a
+low in \(S\), all other masks and face types are
+covered by \file{radial.iq}. At a triangular \(O\) turn
+this last file is needed only for exterior masks with
+an enabled slot or a nonzero exterior level at one of
+the two slots. At \(P\) on a quadrangle the file covers
+all positive \(q_2\) masks with at least one low in \(S\).
+Unlisted cases use the elementary bounds stated above
+or the exclusions supplied by the corresponding
+completion tests. Individual ordinary bounds in
+\file{radial.bands} have denominator \(D_1\) and use
+\(-2^{63}\) to flag an absent maximum.
+
+The following directories are under \file{supplement/}.
+\begingroup\raggedright
+\begin{itemize}
+\item \file{certificate/observations} supplies \file{updates.txt}.
+In \file{generators/}, \file{paths/marked.rs} generates the selected
+paths. The program \file{radial.rs} enumerates high readings in
+the low frames to construct \file{levels.txt}, \file{literal.txt}
+and \file{parts.txt}. It includes the addresses obtained from
+the marked singleton and three-low comparisons. Additional marked
+singleton addresses are numbered in lexicographic order by slot,
+side and record.
+The program \file{observations.rs} constructs \file{reach.bin}
+from chart matches and \file{obs.bin} from the level names,
+contacts, paths and word windows.
+The \file{marked.inc} calculation under
+\file{checks/chords}
+gives \file{extra.bin}. The check of the two marked
+turn coordinates is \file{marked-requests.rs} under
+\file{stages}.
+\item \file{certificate/radial} supplies the prices in
+\file{values.txt} and the passive addresses in \file{passive.txt}.
+The program \file{generators/synthetic.rs} derives \file{synthetic.txt}
+from eligible contacts and the triangular high bounds.
+The presentation, pricing and common corner tests in \file{lib/radial}
+are in \file{levels.inc}, \file{prices.inc} and \file{paired.inc}.
+\item \file{checks/radial}
+contains \file{assemble.rs}. Its three choices
+\(\mathtt Q,\mathtt M,\mathtt R\) build the marked
+increments, the conditional mixed-pair prices, and the
+full radial calculation, respectively. The high bill
+is first verified using the compensation rows of the
+presentation calculation alone. The complete run uses
+the resulting high bounds and is required to give the
+identical compensation and individual maximum files.
+The release driver \file{arms.sh} also stages the latter
+as \file{bands.txt} and the compensation rows as
+\file{qq.txt}.
+\end{itemize}
+\endgroup

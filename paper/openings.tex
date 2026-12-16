@@ -1,0 +1,612 @@
+\section{Checking the openings of a low run}\label{sec:openings}
+
+On a face containing both low and non-low positions, cut the walk at
+its non-low positions. The pieces we must pay for are the maximal
+nonempty runs of low positions. Each has exactly two exposed sides,
+one at each end. The cost already fixed by the low tables is
+\(X_R+Z_R\) on a run \(R\). We will see which of the payments in
+Sections~\ref{sec:donors} and~\ref{sec:exterior} cover that cost
+together with the charges at the two openings. The calculation is
+particularly sensitive to the signs at an opening, and to the one
+case where two low runs use the same face allowance.
+
+\subsection{An inequality for a run}
+
+Use the same reading of an owner throughout, including its chart.
+Recall the constants \(K=2\,060\,000\), \(E_0=32\,700\,000\),
+\(T_0=103\) and \(Q_0=547\), in parts per billion.
+At a low radial slot \(u\) write \(\chi=+1\) for the side after
+the slot and \(\chi=-1\) for the side before it. Let
+\(\Omega(u,\chi)\) be the direct amount assigned to this side for
+its actual neighbour. For \(H\) take \eqref{eq:donors-direct},
+with the whole \(B_{740}\) deduction on the triangle side. For
+\(E\) take the half in \eqref{eq:exterior-direct}. In particular,
+outside \(\mathcal T\) these are \(K/2\) and
+\((K+1\,657\,500)/2\), respectively. Let \(\Omega_R\) be the sum
+of the two amounts, even when both exposures face one corner.
+
+Write \(D_R^0\) for the sum of the two signed levels before the
+compensation in Lemma~\ref{lem:levels-contact}. For each of the
+realized observations Section~\ref{sec:levels} supplies a bound
+\[
+                         D_R^0-P_R\le C_R .
+\]
+As in \eqref{eq:levels-upper}, \(P_R\) is the amount already used.
+It may contain a deduction of \(X_R\), payments at specific
+non-low turns, or a share of the face slack. The formulas below
+specify the \emph{remaining} allowance \(M_R\). For a term left
+out of the observation table we specify the bound \(C_R\)
+directly.
+
+Two more signed costs enter the comparison. Write \(F_R\) for
+the wing costs less credits of Appendix~\ref{sec:wings}, and
+\(A_R\) for the sum of the signed exterior fees of
+Appendix~\ref{sec:potentials} at the exposures facing \(E\).
+Use the actual fees here. The potentials of that appendix
+serve only to bound their sum at an owner. A debit increases
+the left side of the test
+\begin{equation}\label{eq:openings-test}
+              Z_R+C_R+F_R+A_R\ \le\ \Omega_R+M_R .
+\end{equation}
+Together with \(D_R^0-P_R\le C_R\), this gives
+\begin{equation}\label{eq:openings-lift}
+ X_R+Z_R+D_R^0
+ \ \le\ \Omega_R+X_R+P_R+M_R-F_R-A_R .
+\end{equation}
+The term \(X_R+P_R+M_R\) makes explicit what must be funded in
+addition to the direct payments. When a bound supplies two
+alternatives for the same amount we may use the larger one,
+once.
+
+The following conventions apply in all the checks.
+\begin{itemize}
+\item An isolated low turn \(i\) has exposures \((i,+1)\) and
+\((\operatorname{next}(i),-1)\). For a pair of lows, read
+their contact in the order of Section~\ref{sec:closed}. At
+each end a side after slot \(s\) exposes
+\((\operatorname{next}(s),-1)\), and a side before it exposes
+\((\operatorname{prev}(s),+1)\). Switch the choice of side
+between the two internal ends on a direct chart, and preserve
+it on a reflected chart. The same rule at the outer lows of a
+three-low run determines its exposures.
+\item Number the exposed slots in this order. In a two-bit
+mask \(m\) a set bit indicates \(E\), with bit of weight one
+for the first exposure and bit of weight two for the second.
+If the two openings meet the same non-low corner its class is
+used twice as a label. Payments at that corner which are due
+once are taken only once.
+\item The correction \(Z_R\) uses each \(y_i\) on the run and
+the signed \(p\) once on each internal low-low side. The sign
+of the latter is positive after the first native slot of the
+retained contact, negative before. Use the same signs on
+\(p_D\) in \(X_R\). The tagged sum \(Y\) used by some donors
+can differ from \(X_R\) only at a pair on a triangle. We use
+the two actual tags there.
+\end{itemize}
+
+We will use the following extra at an exterior corner of a
+triangle with one low or a quadrangle with two adjacent lows.
+In these cases each \(E\) has one neighbouring non-low on
+the face. Put
+\begin{equation}\label{eq:openings-extra}
+  \epsilon_R=174\,166+758\,750+
+        1\,100\,000[\text{the outgoing transfer is excluded}].
+\end{equation}
+The last term applies at both ends for \(EE\). With a single
+\(E\), check the bit at the \emph{high-facing} low slot of
+Lemma~\ref{lem:exterior-masks}. In the file
+\file{e119exc.txt}, test bit value \(1\) before or \(2\)
+after for a triangle, \(4\) before or \(8\) after for a
+quadrangle. Use the extra when the bit is zero. A missing row
+has zero mask. In particular on a pair with \(m=1\) the slot
+is at the second end, and we test \(4\) for an internal side
+after its slot and \(8\) otherwise. This reversal of side is
+precisely the exposure rule above. Use the first end when
+\(m=2\). Lemma~\ref{lem:exterior-budget} supplies the first
+summand per corner and the other two on the indicated side
+of the non-low spoke. All are separate from the exterior
+rate available to a face or a conditional comparison.
+
+\subsection{Triangles}
+
+\paragraph{One low.}
+Set \(x=X_i\), \(j=\operatorname{next}(i)\) and \(x^+=\max(x,0)\).
+Both radial labels at the low end face non-lows, so \(X_R=x\).
+Let \(I_R\) be the sum of the two signed singleton additions,
+one per opening. At an \(H\) end take \(I_h(u,\chi)\) of
+\eqref{eq:donors-single}, including its substitution on
+specified sides. On \(O\) this addition is zero. At an \(E\)
+end take the addition \(z_E(s)\) for \(s=2u+[\chi=+1]\) of
+\eqref{eq:exterior-triangle}, including \file{e37single.bin}.
+From this sum subtract
+\[
+ B_{700}[0]\,[(i,m)=(34371,2)]+
+ B_{700}[1]\,[(i,m)=(20865,1)] .
+\]
+These are the single-ended cases in
+\eqref{eq:donors-trade}. With two high
+positions the transfer cancels within the face.
+
+Use Lemma~\ref{lem:levels-single} for \(C_R\). At \(HH\)
+the term \(P_R\) already includes the two capped high
+payments, \(12r_F/U-x\), and the conditional payments with
+their prescribed debit. Thus \(M_R=I_R\). At an omitted
+\(O\) turn neither high slot is enabled, so the signed sum
+of levels is zero. There we use
+\[
+  C_R=-\max\{\text{\texttt{valHHfull.bin}}[i]/U,\ T_0+(-x)^+\},
+       \qquad M_R=I_R .
+\]
+Here we set \(P_R=-C_R\), justified by both bounds on the
+same allowance in Lemma~\ref{lem:gains-hi}. No conditional high receipt is needed
+in this case.
+
+With at least one \(E\), \(C_R\) retains any conditional
+high receipt and debit specified by
+Lemma~\ref{lem:levels-single}. For the other terms put
+\(a=\min(4\,100\,000,T_0+x^+/2)\), and let \(n_E\) count
+the exterior corners. Use
+\begin{equation}\label{eq:openings-I3}
+\begin{split}
+ M_R={}&I_R+\text{\texttt{ei3exact.bin}}[i,m]+n_E\epsilon_R\\
+       &+\begin{cases}
+         a+T_0+x^+-x &\text{one } E,\\
+         2(T_0+x^+)-x &\text{two } E .
+       \end{cases}
+\end{split}
+\end{equation}
+Indeed each exterior corner pays \(T_0+x^+\), and the high
+corner if present supplies at least \(a\) by
+\eqref{eq:donors-single} and its cap bound. Both expressions
+in braces dominate \(T_0+(-x)^+\). They have spent no triangle
+slack. The increment of Lemma~\ref{lem:gains-ei} uses that
+slack and the applicable exterior rates. If the other corner
+is high and a record is observed there, take its reach index
+with this same \(C_R\) for the wing lookup. Otherwise use
+the unspecified record as in Appendix~\ref{sec:wings}.
+
+\paragraph{Two lows.}
+Write \(Y_0=X_R\), \(\delta=Y-Y_0\). At each of the two
+turns the actual tag on the internal side is paired with
+zero on the exposed side. Use the default for two zero tags,
+and the indexed value in \file{gamma.txt} otherwise. Put
+\(r=2k+b\) for raw contact \(k\), with \(b=0\) after its
+first slot and \(b=1\) before. At a fixed direct reversal use \(2k\) on both
+sides for \file{e3exact.bin} and the donor key. Use the
+actual side for \file{minhighfull.bin} and the paying labels
+of Appendix~\ref{sec:wings}. For all \(10\,424\) eligible fixed
+direct triangle contacts, \file{audit/openings} checks that
+the two side entries coincide in each binary table.
+
+With \(H\), take \(C_R\) from Lemma~\ref{lem:levels-common}.
+Its \(P_R\) takes just the one conditional receipt available
+for the common high turn. Write \(t_*\) for the corresponding
+entry of \file{minhighfull.bin} divided by \(U\), reduced
+to at most \(30\,000\,000+v_r\) on a specified pair of
+\eqref{eq:donors-pair}. Then
+\begin{equation}\label{eq:openings-P3H}
+ M_R=U_h(r)+\max\{T_0+\delta,\ t_*-30\,000\,000-Y_0\}.
+\end{equation}
+Here \(t_*\le 12r_F/U\). For an ordinary high payment the
+lower truncation gives the second bound, and the cap
+inequality of Lemma~\ref{lem:gains-hp} gives the first.
+For a specified pair the payment before \(U_h(r)\) is
+\(\max(T_0+Y,v_r)-\lfloor 12r_F/U\rfloor\). Adding the
+slack and subtracting \(Y_0\) again gives both bounds. The
+signed term \(U_h(r)\) uses the specified payment in place
+of the ordinary one.
+
+With \(E\) take \(C_R\) equal to the signed sum of the levels
+and \(P_R=0\). Use \(u_E(r)\) from \eqref{eq:exterior-triangle},
+including both radial additions, and \(e_3\) from
+\file{e3exact.bin} at \(r\). Put
+\begin{equation}\label{eq:openings-P3E}
+ M_R=u_E(r)+T_0+\max(\delta,-Y_0)
+          +e_3+174\,166 .
+\end{equation}
+The elementary part is \(T_0+Y^+-Y_0\). The increment \(e_3\)
+uses the triangle slack and exterior allowance by
+Lemma~\ref{lem:gains-ep}. A triangle with two selected
+positions uses its actual pair label in the wing accounts.
+With exactly one selected position, use the singleton
+paying label on that side, both bits set for \(E\), both
+clear for \(H\). The exterior observation is unspecified
+in this substitution. It receives no wing credit.
+Appendix~\ref{sec:wings} justifies its use. With both
+positions in \(O\) the wing cost is zero.
+
+\subsection{Quadrangles}
+
+\paragraph{Isolated lows.}
+At an isolated low turn \(i\) use \(x=X_i\) and
+Lemma~\ref{lem:levels-single}. The two possibilities give
+\begin{equation}\label{eq:openings-I4}
+ M_R=\begin{cases}
+       (-x)^+ & HH,\\
+       n_E(E_0/2+1\,030\,000+87\,083)-x & n_E>0 .
+     \end{cases}
+\end{equation}
+For \(HH\) the observation calculation takes the increment
+of Lemma~\ref{lem:gains-q1} plus any permitted additional
+amount in \file{q145.bin}. If a second low opposite this
+one has not been excluded, the face slack used at this run
+is at most \(6r_F/U\). If the opposite is proved non-low,
+the amount retained in \(P_R\) may instead include twice
+that slack bound and the two high payments less \(x^+\).
+Adding \((-x)^+\) then subtracts exactly \(x\). No other
+run occurs in that case.
+
+On an alternating face each of the two low turns sees
+the same two non-low positions, possibly interchanged.
+With \(HH\), each opposite-low test made must admit the
+actual other low. Together the two increments use at most
+\(12r_F/U\), and the two high payments cover the sum of
+the two \(x^+\)'s, including the redistribution at high row
+\(199323\) in \eqref{eq:donors-alternate}. With an
+\(E\) neighbour, the position opposite this \(E\) is
+non-low. It can pay \(E_0\), the \(2\,060\,000\) available
+there, and \(174\,166\), each in two halves by
+Lemma~\ref{lem:exterior-budget}. This suffices also for
+a single low. In this latter comparison no high payment
+or face slack is required. These divisions explain why
+the two singleton inequalities can be added.
+
+\paragraph{Adjacent lows.}
+A quadrangle with a pair of adjacent lows has a single
+run. Both non-low positions are opposite a low. Use
+Lemma~\ref{lem:levels-pair} and set
+\begin{equation}\label{eq:openings-P4}
+ M_R=2K+
+ \begin{cases}
+ Q_0+(-X_R)^+ & HH,\\
+ n_E(E_0+\epsilon_R)-X_R & n_E>0 .
+ \end{cases}
+\end{equation}
+For example, if the additional high payments beyond \(K\)
+are \(h_1,h_2\) in the first case, \(P_R\) includes the
+adjustment \(h_1+h_2-Q_0-X_R^+\). Combining this with
+the first line gives \(h_1+h_2-X_R\) in addition to the
+two opposite payments. With just one high, \(P_R\) includes
+its appropriate addition, while the second line above
+already subtracts \(X_R\). The bounds in
+Lemma~\ref{lem:donors-marks} apply to these payments at
+the actual turns. In particular, if both exposed radial
+side indices agree, use the smaller entry of the two
+columns of \file{q139.hh} at both ends. A fixed reflected
+reversal can put either occurrence in the first column.
+
+In each case \(P_R\) also takes the appropriate amount
+from \file{q2expanded.bin} of Lemma~\ref{lem:gains-q2}.
+Any refinement at a pair of high observations replaces
+the unconditional bound on the same slack. For a pair
+in \(O\) both marked levels are zero, and the calculation
+uses the mask allowance together with the addition from
+\file{q139.bin} directly. Positive entries are tested at
+every supported mask. A zero mask entry in the first
+file is an exclusion certified in the construction of
+that file.
+
+\paragraph{Three consecutive lows.}
+Use the name \((i,p,q)\) of Appendix~\ref{sec:walls}, with
+middle turn \(i\) and directed contacts \(p,q\) through
+\(i,\operatorname{next}(i)\). In both \(X_R\) and \(Z_R\)
+the two internal signs are \(\tau(p),-\tau(q)\), where
+\(\tau\) is \(-1\) for an odd code with a direct chart and
+\(+1\) otherwise.
+
+For \(H\), \(C_R\) is the common upper bound of
+Lemma~\ref{lem:levels-common} on three selected lows.
+Otherwise use the sum of the two individual upper bounds
+with the transported records of the opposite ends, or
+their wildcard bounds where specified. They hold on the
+same actual presentation. For \(E\), \(C_R\) is the signed
+sum. Here \(P_R=0\). The allowance is
+\begin{equation}\label{eq:openings-W}
+ M_R=K+\begin{cases}
+ Q_0+s_R & H,\\
+ E_0-X_R+174\,166+\omega_R & E .
+ \end{cases}
+\end{equation}
+Use \(s_R\) and \(\omega_R\) as in Lemma~\ref{lem:walls-bound}.
+At a high corner take for \(s_R\) a lower bound on the ordinary
+saving or, on a specified run, the prescribed adjustment even
+if it is negative. This test uses \(b(F)\), including all four
+half-contact slacks, as in \eqref{eq:donors-wall}. At an
+exterior corner \(\omega_R\) uses the face slack, the two
+internal half-contact slacks and the exterior allowance.
+
+For every triple facing \(E\) use \((i,p,q)\) at both
+exposures. If any low lies in \(O\), then \(F_R=0\) and
+Appendix~\ref{sec:walls} checks \eqref{eq:openings-test} after
+subtracting the common terms.
+
+\subsection{Long walks}
+
+\begin{lemma}\label{lem:openings-long}
+The long comparison \eqref{eq:criterion-long} holds with
+the assigned direct amounts and any exterior debits.
+\end{lemma}
+\begin{proof}
+At a marked side of a low slot \(u\) use the amount
+\[
+       q(u,\chi)=
+       \begin{cases}
+        V[2n+2u+[\chi=+1]] & u\in S,\\
+        33\,000\,000 & u\in O ,
+       \end{cases}
+       \qquad n=654907 ,
+\]
+where \(\mathtt V\) is the array in \file{values.txt}.
+For each marked turn \(i\) with \(j=\operatorname{next}(i)\)
+the verifier checks
+\begin{equation}\label{eq:openings-longturn}
+             y_i+q(i,+1)+q(j,-1)\le 67\,000\,000 .
+\end{equation}
+On a marked low-low side with signs \(\chi,\psi\) at
+the two ends it checks that \(q(u,\chi)+q(v,\psi)\)
+covers \(\chi p(u,v,g)\), reading from the first end \(u\). For an exposure
+to a non-low it checks
+\[
+ q(u,\chi)+\Omega(u,\chi)
+       \ \ge\ \text{signed level}+\text{exterior debit}.
+\]
+Use the ordinary wildcard upper bound for \(H\), and
+the signed scalar and the default exterior charge
+for \(E\). No compensation is needed on a long side.
+Summing \eqref{eq:openings-longturn} counts the two
+ends of each internal side and exactly one low end
+of each opening. The number of low turns is at most
+the length \(k\) of the walk. Thus \(Z(F)+D(F)\)
+costs at most \(67\,000\,000 k\) plus the indicated
+payments less the debits. A walk with no lows has
+zero such cost. By Lemma~\ref{lem:marked-long} adding
+\(X(F)\) raises the length coefficient to at most
+\(86\,057\,632\). No \(b(F)\) has been spent on
+this walk.
+\end{proof}
+
+\subsection{The finite comparisons}
+
+\begin{lemma}\label{lem:openings-runs}
+Every actual run on a mixed short face satisfies
+\eqref{eq:openings-test}. All the local comparisons in
+Lemma~\ref{lem:openings-long} hold.
+\end{lemma}
+
+\begin{proof}
+We describe the verification and give the least margins.
+Use the register of Section~\ref{sec:closed}, so even a
+role used only as an endpoint of a run has an absolute
+slot index. The registers are complete by
+Appendix~\ref{sec:roster}. No restriction is made on whether
+a low belongs to \(S\) or \(O\). The rules in
+Sections~\ref{sec:levels}, \ref{sec:donors} and
+\ref{sec:exterior} apply at every occurrence of its chosen
+reading. We use all four masks on a singleton or on a
+quadrangular pair, and the two common-corner possibilities
+on a triangular pair or a run of three. Here are details
+of the enumeration, including the use of omitted entries.
+
+\begin{enumerate}
+\item Scan the bounds in \file{radial.hh}, \file{radial.iq}
+and \file{radial.pwb}. For every finite observation use
+the low slots, chart and side to recover the low terms of
+\eqref{eq:openings-test}. Retain all refinements, in
+particular separate observations used for the exterior wing
+of a singleton triangle. The signed adjustments of the
+donor tables have the supports of
+Sections~\ref{sec:donors} and~\ref{sec:exterior}. At a
+triangle involving a high position the conditional payment
+is accounted for in the observation even if there is also
+a signed substitution in the duty table. The only charge
+using the special index \(B_{720}[461]\) is the debit
+specified in Lemma~\ref{lem:levels-single}. Its value is
+zero. A sentinel for impossibility is used only with the
+exclusion test of the corresponding lemma.
+\item Complete the singleton tests by scanning all \(654907\)
+turns. Each remaining case is in \(O\), with both required
+levels zero. At an \(HH\) triangle this uses the passive
+bound given above, at an \(HH\) quadrangle only the
+elementary bound, and otherwise the stated exterior
+payments. An additional positive marked allowance can
+always be omitted. There is no inference of feasibility
+from a missing low price.
+\item For each eligible contact check both sides. In a
+triangle use the exterior levels directly. Complete
+the high comparisons at disabled \(O,O\) slots using
+zero levels and no conditional high receipt, retaining
+all the other signed terms of \eqref{eq:openings-P3H}.
+A missing high minimum excludes the high reading by
+Lemma~\ref{lem:gains-hp}. For a quadrangle scan the
+eligible side and mask list of Lemma~\ref{lem:gains-q2}.
+The only required extra cases beyond the observation
+list are \(O,O\). All three choices of classes \(S,S\),
+\(S,O\) and \(O,O\) thus receive their own price test.
+\item At a run of three selected lows, the two directed
+arms and the fourth-corner status suffice. Use the
+finite common high entries, and for an exterior
+corner the corresponding products of the directed
+arms passing the window test of
+Appendix~\ref{sec:walls}. Of \(3\,800\,280\) exterior
+entries, \(3\,785\,596\) are distinct keys. Repetitions
+have the same terms. Lemma~\ref{lem:walls-bound} includes
+the \(1\,434\,665\,773\) remaining candidate products
+containing an \(O\) and proves the bound at every
+compatible fourth corner there.
+\item For the long tests use all \(37\,489\) marked turns
+and \(6\,908\,629\) eligible marked contact sides. Test both
+endpoints of each turn for each non-low class with its own
+price. Six high exposures are absent by the matching test
+of Section~\ref{sec:levels}. No claim depending on the length
+of the rest of the walk enters these computations.
+\end{enumerate}
+
+The program \file{checks/openings/check.rs} evaluates the
+wing costs and uses \file{checks/openings/fees.rs} to recover
+the exterior fee addresses. The table lookup in
+\file{lib/openings/fees.rs} is shared with the three-low
+comparison of Appendix~\ref{sec:walls}. The program
+\file{lib/openings/mixed.rs} applies the run inequalities.
+The scale is \(2\Lambda=359\,251\,200\,000\) integer units
+per part per billion. Fractions used to bound an available
+amount from below may be rounded down as specified in
+their respective tests. The stored prices themselves have
+exact denominators dividing this scale.
+
+The counts below are the actual comparisons of
+\file{mixed.rs}, including repeated entries. The last column
+is the minimum of right side minus left side multiplied by
+\(2\Lambda\). For the last row take the least among the turn,
+contact and exposure tests for long walks.
+\[
+\begin{array}{lrr}
+ \toprule
+ \text{case}&\text{comparisons}&\text{least numerator}\\
+ \midrule
+ I\text{ on a triangle}    &  2\,850\,806 &34\,881\,648\\
+ I\text{ on a quadrangle}  &     149\,824 &128\,159\,820\\
+ P\text{ on a triangle}    & 49\,543\,661 &5\,520\,828\\
+ P\text{ on a quadrangle}  & 16\,342\,383 &48\,170\,386\,101\,596\\
+ W\text{ with all lows in }S &5\,958\,240 &56\,138\,914\,342\,392\\
+ \text{long walks}          &7\,096\,068 &238\,636\,647\,184\,320\\
+ \bottomrule
+\end{array}
+\]
+The least numerator in these rows is \(5\,520\,828\), on
+the before side of raw contact \(2530519\) with one low
+in each of \(S,O\) and the third position high. The proof
+requires only nonnegative margins. This completes the
+finite tests.
+\end{proof}
+
+\paragraph{A close comparison.}
+Here is a calculation of the smallest displayed mixed margin
+directly from the prices. For contact \(2530519\) the two slots
+are \(10117,24943\), with reflected chart \(95\).
+Use the before side at the first end. The face is then on the
+before side at the second end as well. Its two exposures and
+the record seen at the second are shown below.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick,
+    low/.style={circle,draw=articleblue,fill=articleblue!7,minimum size=22pt},
+    high/.style={circle,draw=urlgreen,fill=urlgreen!7,minimum size=22pt}]
+  \node[low] (a) at (-2.9,0) {\(O\)};
+  \node[low] (b) at (2.9,0) {\(S\)};
+  \node[high] (c) at (0,1.9) {\(H\)};
+  \draw (a)--node[below,near start,font=\small]{\(10117\)}
+       node[above,font=\small]{\(g=95\)}
+       node[below,near end,font=\small]{\(24943\)}(b);
+  \draw (a)--node[left,midway,font=\small]{\(10116,+\quad\)}(c)
+       --node[right,midway,font=\small]{\(\quad24942,+\)}(b);
+  \node[below,font=\small,align=center] at (0,-.5)
+        {After observation at \(24942\)\ \(\ (462,1228,741,42,479,301)\)};
+\end{tikzpicture}
+\end{center}
+The first exposure has a disabled high level, hence supplies
+zero. The second has no named high entry. With the observed
+record exchanged from the first low and transported to the
+second frame, the after rule takes the minimum of
+\[
+  -467840361404040,\quad -278969225163160,\quad -481891195592440
+\]
+over \(D_1\). The last is the synthetic entry. Thus the
+sum \(D_R^0\) is at most \(-481891195592440/D_1\).
+Here \(X_R=4905213\), the tag is zero and
+\(\Lambda Z_R=4272586588897687866\), including the negative
+of the listed contact correction. There is no wing cost or exterior
+fee, no conditional claim and no substitution. The two
+direct amounts sum to \(K\) and \(U_h=4993631\). The first
+branch \(T_0=103\) in \eqref{eq:openings-P3H} suffices.
+The resulting surplus, multiplied by \(2\Lambda\), is
+\[
+ \begin{split}
+  2\bigl(& (2060000+4993631+103)\Lambda\\
+         &{}-4272586588897687866+481891195592440\cdot6237\bigr)
+     = 5520828.
+ \end{split}
+\]
+In particular this comparison would be sensitive to the
+rounding of even a single turn price to an integer number
+of parts per billion.
+
+\subsection{Combining the payments}
+
+\begin{proposition}\label{prop:openings-certificate}
+There are simultaneous grants \(G(F)\) satisfying
+\eqref{eq:criterion-bill}, \eqref{eq:criterion-short}
+and \eqref{eq:criterion-long}. In these inequalities the
+boundary charges are the ones of
+Lemma~\ref{lem:levels-contact}, including the compensation.
+\end{proposition}
+
+\begin{proof}
+Let \(H_F\) denote the amount supplied to \(F\) by \emph{all}
+non-low positions, before the boundary compensation. Include
+the signed direct, opposite and turn payments just used,
+with each triangular transfer accounted for as in
+Lemma~\ref{lem:donors-trade}. For every exterior turn include
+its ordinary allowance \(\alpha_v\), its \(174\,166\), and the
+applicable shares of the three last terms of
+\eqref{eq:exterior-sharing}. In particular the two
+half-payments on an alternating face can use only their
+actual parts of this account. Keep the exterior reserve \(\Xi_v\)
+outside \(H_F\). Write \(c_F\) for the
+compensation actually required on \(F\) in
+Lemma~\ref{lem:levels-contact}. It is added to the positive
+side of the pertinent contact and to the payment for the
+same face. The high bill allowed for this expense. Thus
+Lemmas~\ref{lem:donors-high} and~\ref{lem:exterior-budget}
+give
+\begin{equation}\label{eq:openings-source}
+ \sum_F (H_F+c_F)+\sum_{v\in E}\Xi_v
+                  \le \sum_{v\in N}a(v).
+\end{equation}
+Transfers between owners cancel, including the transfers
+from exterior to high in \eqref{eq:donors-transfer}. It
+suffices here to use the amounts paid on actual occurrences,
+even where a donor check reserved more.
+
+With \(\Delta_F\) as in Appendix~\ref{sec:potentials}, on
+every mixed short face the allowances satisfy
+\begin{equation}\label{eq:openings-reserve}
+  \sum_{R\text{ on }F}(\Omega_R+X_R+P_R+M_R)+\Delta_F
+                    \le b(F)+H_F.
+\end{equation}
+Indeed, a named face has a single exterior corner, say at \(v\).
+On a triangle \eqref{eq:openings-P3E} uses \(e_3\) out of the
+face slack and \(\alpha_v\). On a quadrangle \eqref{eq:openings-W}
+uses \(\omega_R\) out of the face slack, the two internal
+half-contact slacks and \(\alpha_v\). In either case the amount
+left is precisely \(\Delta_F\) in \eqref{eq:potentials-residual}.
+The separate \(174\,166\) occurs only in the run allowance.
+On the other faces \(\Delta_F=0\), and the claim follows from
+the run calculations, with the explicit division in
+\eqref{eq:openings-I4} on the sole pattern having two runs.
+
+Write \(T_F\) for the sum of \(F_R+A_R\) on a short face,
+or of the default exterior fees on a long face. Put
+\[
+                    G(F)=H_F+c_F-\Delta_F-T_F .
+\]
+Then \eqref{eq:openings-lift} and
+\eqref{eq:openings-reserve} prove
+\eqref{eq:criterion-short} for mixed faces, since the
+charges after compensation sum to
+\(\sum_R D_R^0+c_F\). On a short face consisting entirely
+of lows the grant is zero and Section~\ref{sec:closed}
+applies. On a short face without lows the demand is zero,
+and the non-low corner amounts and \(b(F)\) are
+nonnegative. On long faces \(\Delta_F=c_F=0\), and
+Lemma~\ref{lem:openings-long} applies. Any further
+non-low turn payments on such faces are nonnegative.
+
+On summing Lemma~\ref{lem:potentials-total} over the exterior
+owners we count each nonzero \(\Delta_F\) once and every
+exterior fee with its multiplicity. Thus by
+Lemma~\ref{lem:wings-sum},
+\[
+        \sum_F(\Delta_F+T_F)\ \ge\ -\sum_{v\in E}\Xi_v .
+\]
+Together with \eqref{eq:openings-source} this proves
+\eqref{eq:criterion-bill}.
+\end{proof}
