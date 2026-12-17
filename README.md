@@ -5,7 +5,7 @@ This repository contains two computer-assisted proofs of Negami’s planar cover
 | Manuscript | Date | Length | Verification |
 | --- | --- | --- | --- |
 | [Original proof](negami-proof.pdf) | 15 December 2026 | 80 pages | [Rust supplement](supplement/CLAIMS.md) |
-| [Simplified proof](simplified/negami-proof.pdf) | 16 December 2026 | 9 pages | [C++ supplement](simplified/supplement/README.md) |
+| [Simplified proof](simplified/negami-proof.pdf) | 16 December 2026 | 9 pages | [C++ supplement](simplified/supplement/README.md) · [Lean proof](simplified/lean/) |
 
 In 1988, [Seiya Negami](https://doi.org/10.1016/0012-365X(88)90090-8) proved that a connected graph has a finite regular planar cover if and only if it embeds in the projective plane. He conjectured that the equivalence holds without the regularity assumption. [Work by Archdeacon, Fellows, Negami and Hliněný](https://thomas.math.gatech.edu/PAP/cover.pdf#page=4) reduced the problem to ruling out a finite planar cover of a single graph, $K_{1,2,2,2}$.
 
@@ -22,6 +22,12 @@ bash simplified/supplement/verify.sh
 ```
 
 The command requires Bash and a C++20 compiler. It generates the colours and prices from the graph rules, then checks the resulting integers independently. The [build and verification instructions](simplified/README.md) and [LaTeX source](simplified/negami-proof.tex) are in `simplified/`.
+
+The [Lean proof](simplified/lean/) establishes Theorems 1.2 and 1.3 of the short manuscript. It rules out a finite planar cover of $K_{1,2,2,2}$ and proves the stronger obstruction for balanced corners. The passage from this graph to the full conjecture uses the [published reduction](simplified/notes/literature.md). To regenerate the assignment and check both theorems, run
+
+```sh
+bash simplified/lean/verify.sh
+```
 
 ## Original proof
 

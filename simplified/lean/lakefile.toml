@@ -1,0 +1,10 @@
+name = "negami"
+version = "0.1.0"
+defaultTargets = ["Negami"]
+
+[[lean_lib]]
+name = "Negami"
+precompileModules = true
+
+[[lean_lib]]
+name = "Claim"

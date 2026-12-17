@@ -1,6 +1,6 @@
 # Finite planar covers and the projective plane
 
-[Manuscript](negami-proof.pdf) · [LaTeX](negami-proof.tex) · [Literature notes](notes/literature.md)
+[Manuscript](negami-proof.pdf) · [LaTeX](negami-proof.tex) · [Lean proof](lean/) · [Literature notes](notes/literature.md)
 
 Theorem 1.3 excludes a balanced choice of one corner at every vertex
 of a finite plane cover of the octahedral graph. Deleting the vertices
@@ -34,6 +34,20 @@ bash supplement/verify.sh angles.txt
 
 Use a fresh path for `--save`. The [supplement guide](supplement/README.md)
 describes the exact tests, assignment format and numerical search.
+
+## Check the proof in Lean
+
+With Lean 4.36.0 and Lake installed, run
+
+```sh
+bash lean/verify.sh
+```
+
+This regenerates the assignment, runs the C++ check, then checks
+Theorems 1.2 and 1.3 with an independent verifier written in Lean.
+To reuse the assignment saved above, run `bash lean/verify.sh --input angles.txt`.
+The [Lean guide](lean/) gives the formal statements, proof structure
+and trust assumptions.
 
 ## Build the manuscript
 
