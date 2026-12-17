@@ -1,0 +1,159 @@
+\section{The finite verification}\label{sec:check}
+
+\subsection{Assignments at a vertex}
+
+An assignment to a vertex list gives an outward symbol \(h_i\)
+at each port, with the turn \(t_i\) just before that port
+on the selected side. In the list \(yeP\) the third port starts
+with \(P_e\), since \(e\) precedes it. Initially
+allow every choice with the correct source ports. The two symbols at \(t_i\) are
+\(\sigma h_{i-1},h_i\), with indices modulo three.
+There are ten initial symbols each at \(y,\ell\),
+four at \(d\), twelve at \(e\), six at \(m\) and eight at
+\(P_e\). The number of initial assignments is therefore
+\[
+        2\cdot10^3+10\cdot12\cdot8+(10+4)\cdot6^2=3\,464.
+\]
+
+For one round, apply the colour rule at every turn of every
+assignment. At port \(i\) this gives the ordered pair
+\[
+  \bigl(C(t_i,h_i,\sigma h_{i-1}),\
+       C(t_{i+1},\sigma h_i,h_{i+1})\bigr).
+\]
+For \(h_i=h\), put this pair in \(\mathcal P(h)\) and the
+reversed pair in \(\mathcal P(\sigma h)\).
+The extended symbols
+are precisely the tuples
+\[
+        (h,(a,b),(c,d)),\qquad
+        (a,b)\in\mathcal P(h),\quad (c,d)\in\mathcal P(\rho h).
+\]
+The pairs are the near and far columns of~\eqref{eq:views},
+respectively, with the selected side first in each column.
+
+To extend an assignment keep the pair just computed at each
+port and use any allowed pair at the far end, independently at
+each port. This includes every actual assignment by induction.
+Indeed, the pair at the far end occurs at the other port of the
+link, possibly in reverse order. This argument applies also to a loop.
+It does not matter if some of the assignments cannot occur
+in a map.
+
+\subsection{Two tests}
+
+Take a positive even integer \(q\). Give an integer price
+\(p(t,h,k)\ge q/20\) to each turn and unordered pair occurring
+in the final assignments. We require the following.
+\begin{description}
+\item[Vertex test.] For every final assignment require
+\[
+         \sum_{i=0}^{2} p(t_i,\sigma h_{i-1},h_i)
+                            \ \le\ \frac q2.
+\]
+\item[Face test.] Make a directed graph on the final symbols.
+Each price \(p(t,h,k)\) gives the steps
+\(\rho h\to k\) and \(\rho k\to h\), both of that price and
+with turn \(t\). A step reads its source
+link, in its direction of travel, followed by the turn.
+Require total price at least \(q\) on every nonempty closed walk
+that returns its frame and passes the tests of Lemma~\ref{lem:counts}.
+\end{description}
+
+\begin{proposition}[Integer calculation]\label{prop:check}
+For some positive even \(q\), a finite sequence of colour
+functions admits prices passing both tests.
+\end{proposition}
+
+\begin{proof}[Verification]
+Run \texttt{bash supplement/verify.sh}. The command constructs
+colour functions and prices from the graph rules and passes them
+to a separate integer checker. The search fits prices to inequalities
+and uses the most violated inequalities to choose colours.
+For instance, an inequality at a vertex relates angles on
+opposite sides of a link, while a face inequality relates
+angles at opposite ends. A colour can transmit a distinction
+between angles from one of the four positions in~\eqref{eq:views}
+to the other three. The verification needs only the resulting
+integers.
+
+Here are the counts for a run with \(q=196\,608\).
+The prices range from \(9\,832\) to \(69\,246\).
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Round & Colour entries & Symbols & Vertex assignments & Distinct angles\\
+\midrule
+0 & -- & 58 & \(3\,464\) & 532\\
+1 & 490 & 716 & \(91\,152\) & \(10\,890\)\\
+2 & 237 & 906 & \(199\,920\) & \(15\,880\)\\
+3 & 262 & \(1\,094\) & \(297\,720\) & \(21\,045\)\\
+4 & 326 & \(1\,278\) & \(373\,196\) & \(26\,896\)\\
+5 & 87 & \(1\,398\) & \(413\,660\) & \(30\,247\)\\
+6 & 209 & \(1\,516\) & \(460\,124\) & \(33\,361\)\\
+7 & 189 & \(1\,630\) & \(545\,161\) & \(36\,544\)\\
+8 & 231 & \(1\,746\) & \(677\,940\) & \(39\,938\)\\
+9 & 160 & \(1\,866\) & \(849\,470\) & \(43\,931\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second column counts nonzero entries of the function in
+that round. The last column counts triples \((t,h,k)\) up to
+interchange of \(h,k\).
+
+The checker constructs all the assignments as triples of symbols.
+For each final triple it adds the three prices. The maximum is
+\(q/2\). Since every price is at least \(q/20\), a walk of
+price below \(q\) has at most 19 steps, however many corners
+they represent in \(Q\).
+
+For each symbol \(s\) we check walks starting at \(s\) and using
+only symbols at least \(s\) in a fixed order. Every closed walk
+can start at a least symbol. A state consists of a symbol and one
+of the 48 frames. A walk records the six dot counts, the set
+of repeatable triples and the number of corners capped at four.
+Records combine by addition of counts, union and capped addition,
+respectively. Each step induces a permutation of the frames,
+being a composition of the three operations of
+Section~\ref{sec:rim}.
+
+\begin{samepage}
+Start at \(r=(s,(0,2,4))\). Make two tables of walks of price
+strictly below \(q/2\), one from \(r\) and one to \(r\). Both
+start with the empty walk. Extend the first forwards and the second
+backwards, at most nine steps in either case. When prepending a
+step recover its starting frame by inversion and use that frame
+to read the step. At each state in a table keep only a cheapest
+walk for each record. Any further extension works just as well
+from the cheaper walk, since only the state and record matter.\par
+\end{samepage}
+
+Join the tables by one step. For each step \(u\to v\) use
+every entry at \(u\) in the first table with every entry at
+\(v\) in the second for which the total price, including the
+step, is below \(q\). None of the resulting records passes
+Lemma~\ref{lem:counts}.
+
+To see why these checks suffice, let \(w<q\) be the price
+of a violating walk. Take the first step that brings the running
+price to at least \(w/2\). The parts before and after that step
+each cost at most \(w/2<q/2\). The tables therefore include
+both records at prices no greater, and joining them by this
+step would give a violation.
+\end{proof}
+
+\begin{samepage}
+\begin{proof}[Proof of Theorem~\ref{thm:balanced}]
+In the map \(S\) constructed from \(Q\), colour the link views as
+in Proposition~\ref{prop:check}. At each vertex the actual
+assignment occurs in the vertex test. On a facial walk the incoming
+link, when viewed from the turn, is the reversal of the link in
+the direction of travel. Thus successive turns give the
+steps in the face test. Every face traverses at least one link. By Lemma~\ref{lem:counts} each
+qualifies. The two tests now give both inequalities
+in~\eqref{eq:contradiction}, which is impossible.
+\end{proof}
+
+Lemma~\ref{lem:deletion} proves Theorem~\ref{thm:apex}.
+The reduction of Section~\ref{sec:intro} gives Theorem~\ref{thm:main}.
+\end{samepage}

@@ -1,0 +1,132 @@
+\section{Prices at angles}\label{sec:angles}
+
+Suppose each turn of \(S\) can be given a price, with total
+at most \(q/2\) at each vertex and at least \(q\) around
+each face, where \(q>0\). Writing \(v,e,f\) for the numbers
+of vertices, links and faces, we would have
+\begin{equation}\label{eq:contradiction}
+ qf\ \le\ \sum_{\text{angles}}\text{price}\
+ \le\ qv/2=q(e-v)=q(f-2),
+\end{equation}
+since \(2e=3v\) and Euler's formula applies. It remains to
+give prices meeting these two local requirements.
+
+\subsection{Shortening the paths}
+
+Only the path links can require unboundedly many operations.
+Replace \(k-1\) in their rule by
+\[
+ r=0\quad(k=1),\qquad r=1+((k-2)\bmod 3)\quad(k\ge2).
+\]
+Thus \(0\le r\le3\), and a positive run of dots stays
+positive. Keep the extra dot on the \(y\)-\(y\) side, if any.
+
+If \(r>0\), record the set of labels in the frame as a
+\emph{repeatable triple}. Indeed the omitted corners come
+in groups of three. Each group records one occurrence of
+each label of this triple and preserves the frame, since
+\(\roll^3\) is the identity. For example, the paths of five and eleven
+triangles both use \(r=1\). Each has one retained dot on
+the \(e\)-\(e\) side and two on the \(y\)-\(y\) side. On
+each side of the longer path a triple has been omitted.
+
+\subsection{The face conditions}
+
+Call a face \emph{empty} if it has no dots and \emph{marked}
+otherwise. Traverse a facial walk of \(S\) starting in frame
+\((0,2,4)\). Use the links and turns to count dots of
+each label, and denote the resulting counts by \(c_0,\ldots,c_5\).
+Let \(\mathcal T\) be the collection of repeatable triples
+encountered.
+
+\begin{lemma}\label{lem:counts}
+The frame returns to its starting value. On an empty face at
+least four corners are read. On a marked face the following hold.
+\begin{enumerate}
+\item \(c_0+c_1=c_2+c_3=c_4+c_5>0\).
+\item If \(c_i<c_j\), some member of \(\mathcal T\) contains
+\(i\) but not \(j\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The shortened paths preserve the frame. No path on an empty
+face is shortened, so the assertion there follows from the
+length of the corresponding face of \(Q\).
+
+On a marked face at least one dot is retained, since a run
+of positive length stays positive. The actual counts are
+obtained by adding copies of triples in \(\mathcal T\). Each copy
+adds one to each part total, and the final counts are equal.
+If \(c_i<c_j\),
+at least one added triple must increase the count of \(i\)
+without increasing that of \(j\).
+\end{proof}
+
+\subsection{The information visible at an angle}
+
+To give a price to a turn we use its type and the two incident
+links. Each link is viewed from the vertex outwards, with the face
+of the turn as the selected side. Thus a link has four views,
+distinguishing its two ends and its two sides even in a loop.
+Denote reversal on the same side by \(\rho\), and change of
+side with the same source by \(\sigma\). They are commuting
+involutions.
+
+The initial symbol gives the two ports in order and the data
+for reading the link. At either end of a path link write
+\(P_e\) or \(P_y\) according as the selected side adjoins \(e\)
+or \(y\). At a port \(e\) on an edge of \(M\) write \(e_0\)
+or \(e_1\) according as the dot is on the other side or on
+the selected side.
+
+Reversal exchanges the ends with their data. Changing sides
+interchanges \(P_e,P_y\) and \(e_0,e_1\), and moves any dot on
+a short edge to the other side. There are 58 initial symbols.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Link & Ends & Further data & Count\\
+\midrule
+Short edge & Each \(y\) or \(\ell\) & Bend and dot bits & \(4\cdot4=16\)\\
+Short edge & One \(d\), one \(y\) or \(\ell\) & Bend bit & \(4\cdot2=8\)\\
+Edge of \(M\)& Each \(m,e_0\) or \(e_1\) & Switch bit & \(3^2\cdot2=18\)\\
+Path link & Each \(P_e\) or \(P_y\) & \(r\) & \(2^2\cdot4=16\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A link can record more of its surroundings in successive rounds.
+In a round choose a function \(C(t,h,k)\) of a turn and two
+current symbols, with values in the nonnegative integers.
+At a turn of type \(t\) with outward symbols \(h,k\), give
+the view of symbol \(h\) the colour \(C(t,h,k)\), and the other
+view the colour \(C(t,k,h)\). Append to \(h\) the four colours
+on its link, in the positions indicated by~\eqref{eq:views}.
+\begin{equation}\label{eq:views}
+\begin{tikzpicture}[baseline=-.5ex,line width=.6pt,>={Stealth[length=4.5pt]},font=\small]
+\draw (0,0) -- (5,0);
+\foreach \a/\b in {0/-.35,5/5.35}{
+  \draw (\b,.51)--(\a,0)--(\b,-.51);
+  \fill[articleblue] (\a,0) circle (2pt);}
+\draw[->,articleblue] (.07,.16)--(1.47,.16) node[midway,above=0pt]{\(h\)};
+\draw[->,articleblue] (4.93,.16)--(3.53,.16) node[midway,above=0pt]{\(\rho h\)};
+\draw[->,urlgreen] (.07,-.16)--(1.47,-.16) node[midway,below=0pt]{\(\sigma h\)};
+\draw[->,urlgreen] (4.93,-.16)--(3.53,-.16) node[midway,below=0pt]{\(\rho\sigma h\)};
+\node[articleblue] at (2.5,.32) {\footnotesize selected side};
+\node[urlgreen] at (2.5,-.32) {\footnotesize other side};
+\end{tikzpicture}
+\end{equation}
+Reversal interchanges the columns and changing sides interchanges
+the rows. These are colours of individual views. Two views
+of the same symbol may receive different colours. All views
+can be coloured simultaneously since the rule uses the symbols
+at the start of the round.
+
+For example, at \(P_e\) on a path link with \(r=0\) the
+first round gives colour 1 if the adjacent edge of \(M\)
+is a switch and colour 0 otherwise. This makes the
+information available even at the other end of the path.
+The price is a symmetric function \(p(t,h,k)=p(t,k,h)\)
+of the two final symbols at a turn of type \(t\). Through the colours this price can depend on turns further along
+the face and on the other side of a link.

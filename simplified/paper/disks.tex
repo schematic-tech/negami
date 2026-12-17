@@ -1,0 +1,78 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,line width=.6pt,line join=round,
+  port/.style={circle,draw=articleblue,fill=white,inner sep=1.1pt,minimum size=12pt},
+  inside/.style={circle,fill=articleblue,inner sep=1.6pt},
+  leg/.style={urlgreen,very thick}]
+\begin{scope}
+\coordinate (a) at (0,1.45);
+\coordinate (b) at (-.84,0);
+\coordinate (c) at (.84,0);
+\draw[fill=articleblue!6] (a)--(b)--(c)--cycle;
+\draw[leg] (a)--++(0,.44) (b)--++(-.38,-.22) (c)--++(.38,-.22);
+\foreach \v in {a,b,c}\node[port] at (\v) {\(y\)};
+\node at (0,-2.70) {One triangle};
+\end{scope}
+\begin{scope}[xshift=3.45cm]
+\coordinate (a) at (0,1.85);
+\coordinate (b) at (-1.25,-.31);
+\coordinate (c) at (1.25,-.31);
+\coordinate (u) at (-.625,.77);
+\coordinate (v) at (.625,.77);
+\coordinate (w) at (0,-.31);
+\draw[fill=articleblue!6] (a)--(b)--(c)--cycle;
+\draw (u)--(v)--(w)--cycle;
+\draw[leg] (a)--++(0,.37) (b)--++(-.31,-.18) (c)--++(.31,-.18);
+\foreach \v in {a,b,c}\node[port] at (\v) {\(y\)};
+\foreach \v in {u,v,w}\node[inside] at (\v) {};
+\node at (0,-2.70) {Three neighbours};
+\end{scope}
+\begin{scope}[xshift=5.83cm]
+\foreach \x in {0,...,5}\coordinate (p\x) at (.67*\x,{1.18*mod(\x,2)});
+\draw[fill=articleblue!6] (p0)--(p1)--(p5)--(p4)--cycle;
+\draw (p1)--(p2)--(p3)--(p4);
+\draw[leg] (p0)--++(-.42,-.09) (p1)--++(-.14,.46)
+           (p5)--++(.42,.09) (p4)--++(.14,-.46);
+\foreach \i/\t in {0/y,1/e,5/y,4/e}\node[port] at (p\i) {\(\t\)};
+\foreach \i in {2,3}\node[inside] at (p\i) {};
+\node at (1.675,-2.70) {Path of four};
+\end{scope}
+\begin{scope}[xshift=10.51cm]
+\foreach \x in {0,...,6}\coordinate (q\x) at (.67*\x,{1.18*mod(\x,2)});
+\draw[fill=articleblue!6] (q0)--(q1)--(q5)--(q6)--cycle;
+\draw (q1)--(q2)--(q3)--(q4)--(q5);
+\draw[leg] (q0)--++(-.42,-.09) (q1)--++(-.14,.46)
+           (q5)--++(.14,.46) (q6)--++(.42,-.09);
+\foreach \i/\t in {0/y,1/e,6/y,5/e}\node[port] at (q\i) {\(\t\)};
+\foreach \i in {2,3,4}\node[inside] at (q\i) {};
+\node at (2.01,-2.70) {Path of five};
+\end{scope}
+\foreach \u in {0,3.45}{
+  \begin{scope}[shift={(\u,-1.63)}]
+    \draw[leg] (0,.48) node[above,black] {\(y\)}--(0,0)
+          --(-.51,-.35) node[left,black] {\(y\)}
+          (0,0)--(.51,-.35) node[right,black] {\(y\)};
+    \node[inside] at (0,0) {};
+  \end{scope}}
+\foreach \u/\h/\a/\b in {7.505/.88/y/e,12.52/.98/e/y}{
+  \begin{scope}[shift={(\u,-1.63)}]
+    \draw[articleblue,line width=1.2pt] (-\h,0)--(\h,0);
+    \draw[leg] (-\h,0)--++(-.45,.43) node[left,black]{\(e\)}
+               (-\h,0)--++(-.45,-.43) node[left,black]{\(y\)}
+               (\h,0)--++(.45,.43) node[right,black]{\(\a\)}
+               (\h,0)--++(.45,-.43) node[right,black]{\(\b\)};
+    \node[inside] at (-\h,0) {}; \node[inside] at (\h,0) {};
+  \end{scope}}
+\foreach \a in {30,150,270}{
+  \fill (3.45,-1.63) ++(\a:.32) circle (1.25pt);}
+\foreach \c in {7.505,12.52}{
+  \fill (\c,-1.39) circle (1.25pt);}
+\foreach \c in {7.505,12.30,12.74}{
+  \fill (\c,-1.87) circle (1.25pt);}
+\end{tikzpicture}
+\caption{Triangle disks and their replacements. Above, the solid
+points are vertices of type \(R\), whose dots lie on the outside.
+Below, the horizontal edges are the path links and the small black
+dots indicate where the corners at the \(R\)'s are read.}
+\label{fig:disks}
+\end{figure}

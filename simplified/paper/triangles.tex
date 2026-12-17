@@ -1,0 +1,179 @@
+\section{A cubic plane map}\label{sec:triangles}
+
+We shall replace the triangles of \(Q\) by vertices and edges
+of a cubic plane map \(S\). Its facial walks will encode the
+nontriangular facial walks of \(Q\).
+
+\subsection{Splitting vertices}
+
+Write \(M\) for the edges of \(Q\) incident with no triangle.
+All switches are in \(M\). A triangle occupies a straight corner.
+At a vertex with two consecutive triangular corners all four
+corners are consequently straight. Leave such a vertex intact,
+calling it \(E\) if it belongs to two triangles and \(R\) if
+it belongs to three. At an \(E\) exactly one incident edge is
+in \(M\). At an \(R\) none is, and the only nontriangular
+corner has the dot.
+
+At every other vertex choose two opposite straight corners
+containing all the triangular corners. This is possible by
+Lemma~\ref{lem:sign}, since there are at most two triangles
+there, opposite if there are two. Replace the vertex by a
+short edge, grouping the two edge ends at each chosen corner
+at one end of the short edge. This takes place within a small
+vertex disk and preserves all faces.
+
+A chosen corner gives either a \emph{tip} of one triangle or
+a corner between two edges in \(M\). The other two corners
+of the original vertex now lie one on each side of the short
+edge. They are both straight or both bends. Exactly one of
+the four corners has the dot, and it cannot be at a tip.
+
+\subsection{Groups of triangles}
+
+Group triangles by adjacency across edges. A side of a group
+runs along the boundary between successive tips or vertices
+of type \(E\). Its length counts edges.
+
+\begin{lemma}\label{lem:disks}
+After the splits, each group is a disk. The distinguished
+vertices are its tips \(y\) and its vertices of type \(E\),
+denoted by \(e\). The following table gives them in cyclic
+order, with the first length taken from the first vertex to
+the second.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Group&Boundary order&Side lengths\\
+\midrule
+A single triangle&\(yyy\)&\(1,1,1\)\\
+A triangle with three neighbours&\(yyy\)&\(2,2,2\)\\
+A path of \(2k\) triangles, \(k\ge1\)&\(yeye\)&\(1,k,1,k\)\\
+A path of \(2k+1\) triangles, \(k\ge1\)&\(yeey\)&\(1,k,1,k+1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every internal position of a side is an \(R\).
+\end{lemma}
+
+\begin{proof}
+Consider the graph \(H\) of edges shared by two triangles,
+with just their endpoints. An \(E\) has degree one in \(H\)
+and an \(R\) has degree two. These are all its vertices.
+At an \(R\) the two shared edges bound the middle of the three
+triangles there. Hence two shared edges meeting at
+a vertex lie on a common triangle. Conversely, any two edges
+of one triangle meet. It follows that the components of \(H\)
+correspond to the groups with at least two triangles. A triangle with no shared
+edge has three tips, giving the first row.
+
+If a component is a three-cycle, its edges bound the middle
+triangle at all three vertices. Indeed the graph is simple
+and no three-cycle in \(Q\) bounds a face on both sides,
+since the vertices have degree four. Across each of the three
+edges is a triangle whose
+third vertex is a tip, since no further shared edge can meet
+the cycle. The three tips are distinct, each belonging to just
+one triangle after the splits. This gives the second disk.
+
+On a longer cycle, the middle triangles at the ends of each
+edge are distinct and account for both its sides. Thus every
+vertex of the group is an \(R\). All four edges at each such
+vertex occur in its triangles, so by connectedness the group contains
+all of \(Q\). Each nontriangular face then has only dotted
+straight corners and no switches. Its letters belong to one
+triple, contrary to balance.
+
+It remains to take a path \(v_1,\ldots,v_j\) in \(H\) with
+both ends of type \(E\). At each internal vertex we have its
+middle triangle. The two triangles still needed at the ends
+each have just one shared edge, hence a tip, say \(v_0\)
+and \(v_{j+1}\). For \(j=2\) these are the triangles on
+the two sides of the same edge. Thus the group consists of
+\[
+                   v_i v_{i+1}v_{i+2},\qquad 0\le i<j .
+\]
+The path vertices are distinct and the two tips, each
+in just one triangle, are distinct from them and each other. Each successive
+triangle attaches along one boundary edge and adds one vertex,
+giving a disk. Its boundary consists of the two paths advancing
+by two in the indices, joined by \(v_0v_1\) and \(v_jv_{j+1}\).
+This gives the last two rows.
+\end{proof}
+
+
+\input{paper/disks}
+
+\subsection{Replacing each disk by a tree}
+
+At each tip a short edge leaves the disk, and at each \(E\)
+an edge of \(M\) does. These are all the attachments.
+Replace a disk with three attachments by a single vertex.
+For four attachments use two vertices joined by a \emph{path link}, grouping the
+attachments at \(v_0,v_1\) at one end and those at
+\(v_j,v_{j+1}\) at the other. Each pair consists of one \(y\) and one \(e\).
+We keep the cyclic order of the attachments as in
+Figure~\ref{fig:disks}.
+
+The resulting map \(S\) is connected and cubic. Its faces
+correspond to the nontriangular faces of \(Q\), since each
+replacement collapses boundary arcs into points or onto the
+sides of a path link.
+
+The edges of \(S\), called \emph{links}, are the short edges,
+the edges in \(M\) and the path links. We allow loops, parallel
+links and repeated visits to vertices.
+
+Call the link ends at a vertex its \emph{ports}. A walk around
+a face alternates between traversing a link and making a
+\emph{turn} between consecutive ports. We record the operations
+of Section~\ref{sec:rim} partly on turns and partly on links.
+
+Use \(y,e\) for the ports coming from a tip and an \(E\),
+and \(P\) for either end of a path link. Away from the disks
+a vertex has two ports \(m\) on edges of \(M\) and one
+on a short edge. Call the latter \(d\) if the corner between
+the two \(m\)'s has the dot and \(\ell\) otherwise.
+In the following table \(\varnothing\) reads nothing,
+\(\circ\) reads a straight corner and \(\bullet\) reads a
+dotted straight corner. Each turn is listed just before its
+port in the indicated cyclic order. We may choose the direction
+of the order at each vertex.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Vertex & Ports & Turns\\
+\midrule
+One triangle & \(yyy\) & \(\varnothing,\varnothing,\varnothing\)\\
+A triangle with three neighbours & \(yyy\) & \(\bullet,\bullet,\bullet\)\\
+Either end of a path & \(yeP\) & \(\varnothing,\varnothing,\varnothing\)\\
+The \(mm\) corner without a dot & \(\ell mm\) & \(\varnothing,\varnothing,\circ\)\\
+The \(mm\) corner with a dot & \(dmm\) & \(\varnothing,\varnothing,\bullet\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three dots in the second row are at the three \(R\)'s
+on the sides of that disk.
+
+On the links read the following operations, using the side
+of the face being traversed.
+\begin{itemize}
+\item On a short edge read the corner on this side. If
+either end is \(d\), neither side carries a dot. Otherwise
+exactly one side does.
+\item On an edge of \(M\) read a straight corner if the source
+is \(e\), then \(\change\) if the edge is a switch, then a
+straight corner if the destination is \(e\). Each \(e\)
+has its dot on exactly one side of the link.
+\item For a path of \(j\) triangles put \(k=\lfloor j/2\rfloor\).
+On its path link read \(k-1\) dotted straight corners,
+with one more if the side runs from \(y\) to \(y\).
+Indeed these are the internal \(R\)'s on one of the two sides
+of lengths \(k,k\) or \(k,k+1\) in Lemma~\ref{lem:disks}.
+The sides \(v_0v_1\) and \(v_jv_{j+1}\) have no internal corners.
+\end{itemize}
+This reads each nontriangular corner exactly once and accounts
+for all possible switches. The cyclic sequence of operations
+on a face of \(S\) therefore reads the original walk in
+\(Q\), even though the number of links traversed can differ
+from the number of corners read.

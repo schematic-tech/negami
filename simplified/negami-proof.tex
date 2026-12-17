@@ -1,0 +1,107 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=26mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{newpxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxmath}
+\usepackage{array,booktabs}
+\usepackage{xcolor,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{articleblue}{RGB}{22,69,112}
+\definecolor{urlgreen}{RGB}{0,87,77}
+\newcommand{\manuscriptauthor}{Keeley Hoek}
+\author{\manuscriptauthor}
+\usepackage[unicode,colorlinks,linkcolor=articleblue,urlcolor=urlgreen,citecolor=articleblue,
+  pdftitle={Finite planar covers and the projective plane},
+  pdfsubject={A computer-assisted proof of Negami's planar cover conjecture},
+  pdfauthor={\manuscriptauthor}]{hyperref}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\-\do\_\do\/}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\base}{K_{1,2,2,2}}
+\let\file\nolinkurl
+\newcommand{\opp}[1]{\overline{#1}}
+\newcommand{\roll}{\mathsf R}
+\newcommand{\bend}{\mathsf B}
+\newcommand{\change}{\mathsf X}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Finite planar covers and the projective plane\par}
+\vspace{7pt}
+{\large A computer-assisted proof of Negami's conjecture\par}
+\vspace{8pt}
+{\large\manuscriptauthor\par}
+\vspace{4pt}
+16 December 2026\par
+\end{center}
+\begin{abstract}
+We prove that no finite plane cover of the octahedral graph
+admits a choice of one corner at each vertex such that, on
+each face, all six labels occur equally often at the chosen
+corners. A planar cover of the octahedral graph with an
+additional universal vertex would give such a choice by
+deletion. This proves Negami's planar cover conjecture by
+the published reduction to \(\base\).
+We replace groups of triangles by trees to obtain a cubic plane
+map. A finite calculation gives positive integer prices
+at its angles. The lower bound on their sum around each face
+and the upper bounds at vertices contradict Euler's formula.
+Periodicity of the labels along a group of triangles allows us to
+work without bounds on the sizes of the groups or the number of
+sheets.
+\end{abstract}
+\begin{center}
+\small This proof and manuscript was prepared with \href{https://schematic.tech}{Schematic}'s proof engine \href{https://github.com/schematic-tech/math}{Hydra}.
+\end{center}
+\input{paper/intro}
+\input{paper/rim}
+\input{paper/triangles}
+\input{paper/angles}
+\input{paper/check}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{ANP2}
+\small
+\bibitem[ANP1]{ANP1} D.~Y.~B. Annor, Y. Nikolayevsky and M.~S. Payne,
+\(\base\) has no \(n\)-fold planar cover for \(n<14\),
+\emph{Graphs and Combinatorics} \textbf{41} (2025), article 126.
+\href{https://doi.org/10.1007/s00373-025-02983-w}{Journal article}.
+\bibitem[ANP2]{ANP2} D.~Y.~B. Annor, Y. Nikolayevsky and M.~S. Payne,
+Three theorems on Negami's planar cover conjecture,
+\emph{Discrete Mathematics \& Theoretical Computer Science}
+\textbf{28}, no.~3 (2026), article 14.
+\href{https://dmtcs.episciences.org/en/articles/15167}{Journal article}.
+\bibitem[AR]{AR} D. Archdeacon and R.~B. Richter,
+On the parity of planar covers,
+\emph{Journal of Graph Theory} \textbf{14} (1990), 199--204.
+\href{https://doi.org/10.1002/jgt.3190140208}{Journal article}.
+\bibitem[C]{Correia} T. Correia,
+Every finite planar cover of \(\base\) has fold at least 30,
+preprint, 5 December 2026.
+\href{https://doi.org/10.5281/zenodo.24877091}{Zenodo record}.
+\bibitem[HT]{HT} P. Hlin\v en\'y and R. Thomas,
+On possible counterexamples to Negami's planar cover conjecture,
+\emph{Journal of Graph Theory} \textbf{46} (2004), 183--206.
+\href{https://doi.org/10.1002/jgt.10177}{Journal article}.
+\href{https://thomas.math.gatech.edu/PAP/cover.pdf\#page=4}{Authors' version, reduction on p.~4}.
+\bibitem[KK]{KK} P. Klav\'ik and K. Klav\'ikov\'a,
+Existence of admissible planar semicovers of \(\base\),
+preprint, December 2026.
+\href{https://arxiv.org/abs/2612.20189}{arXiv:2612.20189}.
+\bibitem[N]{Negami} S. Negami, The spherical genus and virtually
+planar graphs, \emph{Discrete Mathematics} \textbf{70} (1988), 159--168.
+\href{https://doi.org/10.1016/0012-365X(88)90090-8}{Journal article}.
+\end{thebibliography}
+\end{document}

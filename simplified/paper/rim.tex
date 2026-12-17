@@ -1,0 +1,90 @@
+\section{The marked rim}\label{sec:rim}
+
+Write the rim labels as \(0,1,2,3,4,5\), with parts
+\(\{0,1\},\{2,3\},\{4,5\}\), and write \(\opp a\) for
+the other label in the part of \(a\). We call the edges from
+the apices to the rim \emph{spokes}. A corner is a sector between
+successive edge ends in the rotation at a vertex. We count
+occurrences throughout. A vertex visited twice on a facial walk
+gives two different corners.
+
+\begin{lemma}\label{lem:deletion}
+If \(\base\) has a finite planar cover, then some connected
+plane cover of the octahedral graph has a balanced choice of dots.
+\end{lemma}
+
+\begin{proof}
+Take a plane drawing of such a cover of \(\base\).
+Delete the apices and draw any one remaining component \(Q\)
+by itself. It covers the octahedral graph by path lifting.
+Put a dot in the corner at each vertex of \(Q\) from which
+its unique spoke was removed.
+
+Consider a face of \(Q\) containing \(a\) apices in the original
+drawing. Each of these has one spoke to each rim label.
+A different rim component contained in the face takes exactly
+as many of these spokes to any given label as its fold. Indeed,
+every vertex of that component has one spoke and this spoke
+cannot leave the face. All remaining spokes from the \(a\)
+apices end in dotted corners of this face of \(Q\). Thus for
+every label the number of such corners is \(a\) minus the sum
+of the folds of the enclosed components.
+\end{proof}
+
+Suppose henceforth that \(Q\) is as in Theorem~\ref{thm:balanced}
+with a balanced choice of dots. Each of its vertices has four
+neighbours, one of each label outside its own part.
+The graph is simple and has no bridges, since all its degrees
+are even. A face with dots has length at least six. In
+particular, the triangular faces have no dots. All other faces
+have length at least four. From here on, a triangle means a
+triangular face of \(Q\).
+
+\subsection{Reading the labels}
+
+At a corner the two neighbours have different labels. Call
+the corner \emph{straight} if these labels belong to different
+parts and a \emph{bend} if they are opposite. Give the two
+labels in each part signs \(+1,-1\), respectively. At a straight
+corner put the product of the signs of the three labels there.
+
+\begin{lemma}\label{lem:sign}
+The signs extend uniquely to the bends so as to alternate
+around every vertex. On a given side of an edge, compare the
+corner signs at its two ends. Whether they differ is independent
+of the side. They agree on every edge of a triangle.
+\end{lemma}
+
+\begin{proof}
+The cyclic list of neighbours consists of two opposite pairs.
+If the pairs interleave, all four corners are straight and the
+product changes sign at every step. Otherwise the two straight
+corners are opposite and have equal products. This proves the
+first assertion. Changing sides negates both signs being compared.
+The three corners inside a triangle all have the same product.
+\end{proof}
+
+Call an edge with differing signs a \emph{switch}. The following
+three operations read the labels along a face. On arrival at a
+corner let \(a,b\) be the preceding and current labels. Complete
+them to a \emph{frame} \((a,b,c)\) by choosing the label in the
+remaining part for which the product has the sign of this corner.
+At a dot record \(b\) before applying the corner operation.
+\[
+\begin{array}{ccl}
+\roll &(a,b,c)\longmapsto (b,c,a)&\text{at a straight corner},\\
+\bend &(a,b,c)\longmapsto (b,\opp a,\opp c)&\text{at a bend},\\
+\change &(a,b,c)\longmapsto (a,b,\opp c)&\text{on crossing a switch}.
+\end{array}
+\]
+The first two operations give the ordered labels on departure
+and preserve the product. At a bend the outgoing neighbour must
+be \(\opp a\), forcing the other change to \(\opp c\).
+The edge operation then corrects the product for arrival at
+the next vertex. There is no operation on a nonswitch edge.
+
+The frame must return to its starting value. We may start with
+\((0,2,4)\), since permutations of the parts and interchanges
+within parts commute with the three rules and preserve all tests
+on the dot word. In particular, on a stretch of dotted straight
+corners without switches the letters repeat with period three.
